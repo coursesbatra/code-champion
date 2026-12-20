@@ -1,0 +1,4 @@
+/* The watermark is positioned over the whole page. */
+.protected {
+  position: relative;
+}

@@ -1,0 +1,100 @@
+export type Level = "Beginner" | "Intermediate" | "Advanced";
+
+export interface Project {
+  /** Project id, shared across languages (e.g. "crud"). */
+  id: string;
+  /** Which language this version of the project is for (see languages.ts). */
+  languageId: string;
+  title: string;
+  description: string;
+  level: Level;
+  status: "ready" | "coming-soon";
+}
+
+/**
+ * Every project, one entry per language version.
+ * The same project id (e.g. "crud") can exist for many languages.
+ * Code for each lives in demos/<projectId>/<languageId>/, the lesson in content/<projectId>/<languageId>.tsx.
+ */
+export const projects: Project[] = [
+  {
+    id: "crud",
+    languageId: "react",
+    title: "CRUD Task Manager",
+    description: "Create, read, update and delete tasks in React. No backend yet: data is saved in the browser.",
+    level: "Beginner",
+    status: "ready",
+  },
+  {
+    id: "crud",
+    languageId: "angular",
+    title: "CRUD Task Manager",
+    description: "Create, read, update and delete tasks in Angular. No backend yet: data is saved in the browser.",
+    level: "Beginner",
+    status: "ready",
+  },
+  {
+    id: "crud",
+    languageId: "nodejs",
+    title: "CRUD API: React + Express",
+    description: "Build a REST API with Express 5 + PostgreSQL and connect the React task manager to it.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
+    id: "crud-mongodb",
+    languageId: "nodejs",
+    title: "CRUD API: React + Express + MongoDB",
+    description: "Store tasks as MongoDB documents with Mongoose: schemas, validation and ObjectIds.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
+    id: "auth-rbac",
+    languageId: "nodejs",
+    title: "Authentication & RBAC: React + Express + MongoDB",
+    description: "Register, login, JWT access + refresh tokens, logout, and role-based access control for user, manager and admin.",
+    level: "Advanced",
+    status: "ready",
+  },
+  {
+    id: "crud",
+    languageId: "java",
+    title: "CRUD API: React + Spring Boot",
+    description: "Build a REST API with Spring Boot + Spring Data JPA + PostgreSQL and connect the React task manager to it.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
+    id: "auth-rbac",
+    languageId: "java",
+    title: "Authentication & RBAC: React + Spring Boot",
+    description: "Register, login, JWT access + refresh tokens, logout, and role-based access control with Spring Security.",
+    level: "Advanced",
+    status: "ready",
+  },
+  {
+    id: "crud",
+    languageId: "python",
+    title: "CRUD API: React + FastAPI",
+    description: "Build a REST API with FastAPI + SQLAlchemy + PostgreSQL and connect the React task manager to it.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
+    id: "auth-rbac",
+    languageId: "python",
+    title: "Authentication & RBAC: React + FastAPI",
+    description: "Register, login, JWT access + refresh tokens, logout, and role-based access control with FastAPI dependencies.",
+    level: "Advanced",
+    status: "ready",
+  },
+];
+
+export function getProjectsByLanguage(languageId: string | undefined): Project[] {
+  return projects.filter((project) => project.languageId === languageId);
+}
+
+export function findProject(languageId: string | undefined, projectId: string | undefined): Project | undefined {
+  return projects.find((project) => project.languageId === languageId && project.id === projectId);
+}

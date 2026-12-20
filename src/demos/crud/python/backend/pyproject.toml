@@ -1,0 +1,11 @@
+[project]
+name = "crud-backend"
+version = "0.1.0"
+description = "Task Manager REST API with FastAPI"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.115",
+    "pydantic-settings>=2.6",
+    "psycopg[binary]>=3.2",
+    "sqlalchemy>=2.0",
+]

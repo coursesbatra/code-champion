@@ -1,0 +1,17 @@
+<div class="app">
+  <h2 class="title">My Tasks</h2>
+
+  <app-task-form submitLabel="Add task" (submitted)="add($event)" />
+
+  <app-task-list
+    [tasks]="store.tasks()"
+    [editingId]="editingId()"
+    (edit)="editingId.set($event)"
+    (cancelEdit)="editingId.set(null)"
+    (save)="save($event)"
+    (toggle)="toggle($event)"
+    (remove)="store.remove($event)"
+  />
+
+  <p class="count">{{ store.doneCount() }} of {{ store.tasks().length }} done</p>
+</div>

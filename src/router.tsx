@@ -1,0 +1,67 @@
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import { LessonLayout } from "./layouts/LessonLayout";
+import { RootLayout } from "./layouts/RootLayout";
+import { authRoutes, MembersOnly } from "./modules/auth";
+import { oopsRoutes } from "./modules/oops";
+import { standardsRoutes } from "./modules/standards";
+import { statusCodeRoutes } from "./modules/status-codes";
+import { LegacyRedirect } from "./pages/LegacyRedirect";
+import { LessonStepPage } from "./pages/LessonStepPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { ProjectsPage } from "./pages/ProjectsPage";
+import { SelectLanguageHint, StackList } from "./pages/StackList";
+import { SelectStackHint, StackProjects } from "./pages/StackProjects";
+
+/**
+ * All routes of the site:
+ *
+ * /                                           → 1. languages (no language selected yet)
+ * /:languageId                                → 1. languages + 2. that language's stacks (same page)
+ * /:languageId/:stackId                       → 1 + 2 + 3. the stack's projects (same page)
+ * /learn/:languageId/:projectId               → redirects to the first step
+ * /learn/:languageId/:projectId/:stepId       → one lesson step (what, prerequisites, flow, ...); members only
+ * /login, /admin                              → log in, manage users     (modules/auth)
+ * /status-code                                → HTTP status codes       (modules/status-codes); members only
+ * /standards, /standards/:standardId          → coding standards        (modules/standards); members only
+ * /oops, /oops/:conceptId                     → OOP concepts            (modules/oops); members only
+ * /projects/*                                 → old links, redirected to the same path without /projects
+ */
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <RootLayout />,
+    errorElement: <NotFoundPage />,
+    children: [
+      {
+        element: <ProjectsPage />,
+        children: [
+          { index: true, element: <SelectLanguageHint /> },
+          {
+            path: ":languageId",
+            element: <StackList />,
+            children: [
+              { index: true, element: <SelectStackHint /> },
+              { path: ":stackId", element: <StackProjects /> },
+            ],
+          },
+        ],
+      },
+      ...authRoutes,
+      {
+        // Members only: visitors see the lock screen (modules/auth → MembersOnly).
+        element: <MembersOnly />,
+        children: [...statusCodeRoutes, ...standardsRoutes, ...oopsRoutes],
+      },
+      {
+        path: "learn/:languageId/:projectId",
+        element: <LessonLayout />,
+        children: [
+          { index: true, element: <Navigate to="what" replace /> },
+          { path: ":stepId", element: <LessonStepPage /> },
+        ],
+      },
+      { path: "projects/*", element: <LegacyRedirect /> },
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+]);

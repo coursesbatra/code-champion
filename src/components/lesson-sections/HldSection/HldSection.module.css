@@ -1,0 +1,22 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.scenario {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--subtle);
+  font-size: 14px;
+}
+
+.scenario h4 {
+  margin: 8px 0;
+}
+
+.scenario p,
+.scenario ol {
+  margin: 4px 0;
+}

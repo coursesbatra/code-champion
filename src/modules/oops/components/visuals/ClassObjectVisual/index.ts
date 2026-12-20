@@ -1,0 +1,1 @@
+export { ClassObjectVisual } from "./ClassObjectVisual";

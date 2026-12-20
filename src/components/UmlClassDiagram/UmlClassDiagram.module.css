@@ -1,0 +1,131 @@
+/* The canvas (DiagramViewport) draws the frame; this only stacks the canvas and the legend. */
+.wrapper {
+  display: grid;
+  gap: 12px;
+}
+
+.svg {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Class boxes */
+.box {
+  animation: appear 0.4s ease both;
+  cursor: default;
+}
+
+.body {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+  stroke-width: 1.5;
+  transition: stroke 0.2s;
+}
+
+.header {
+  fill: var(--primary-soft);
+}
+
+.boxActive .body {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+}
+
+.stereotype {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.name {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.divider {
+  stroke: var(--node-stroke);
+  stroke-width: 1;
+}
+
+.member {
+  fill: var(--text);
+  font-size: 12px;
+}
+
+/* Relations */
+.relation {
+  transition: opacity 0.2s;
+}
+
+.faded {
+  opacity: 0.15;
+}
+
+.solid,
+.dashed {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.dashed {
+  stroke-dasharray: 6 4;
+}
+
+.solid.highlight,
+.dashed.highlight {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.markerOpen {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.markerTriangle {
+  fill: var(--node-fill);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.labelBg {
+  fill: var(--flow-bg);
+  stroke: var(--border);
+}
+
+.label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    animation: none;
+  }
+}

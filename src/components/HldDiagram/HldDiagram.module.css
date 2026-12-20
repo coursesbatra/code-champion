@@ -1,0 +1,61 @@
+.diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+}
+
+.layer {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  text-align: center;
+  animation: rise 0.5s ease both;
+}
+
+.name {
+  font-weight: 800;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.items code {
+  padding: 3px 8px;
+  border: 1px solid var(--chip-border);
+  border-radius: 6px;
+  background: var(--chip-bg);
+}
+
+.layer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.arrow {
+  padding: 4px 0;
+  color: var(--primary);
+  font-size: 22px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

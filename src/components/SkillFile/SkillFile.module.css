@@ -1,0 +1,43 @@
+.skill {
+  padding: 20px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--subtle);
+}
+
+.label {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 2px 0 4px;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 18px;
+}
+
+.description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.steps {
+  margin: 16px 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.steps li {
+  margin: 4px 0;
+}
+
+.steps code {
+  padding: 1px 6px;
+  border: 1px solid var(--chip-border);
+  border-radius: 6px;
+  background: var(--chip-bg);
+}

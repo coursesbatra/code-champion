@@ -1,0 +1,17 @@
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding: 4px 0 4px 28px;
+}
+
+.list li::before {
+  content: "✓";
+  position: absolute;
+  left: 4px;
+  color: #22c55e;
+  font-weight: 800;
+}

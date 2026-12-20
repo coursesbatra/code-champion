@@ -1,0 +1,1 @@
+export { EncapsulationVisual } from "./EncapsulationVisual";

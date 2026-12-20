@@ -1,0 +1,1 @@
+export { ConceptVisual } from "./ConceptVisual";

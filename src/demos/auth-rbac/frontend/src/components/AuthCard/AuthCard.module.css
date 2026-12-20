@@ -1,0 +1,37 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+}
+
+.subtitle {
+  margin: 4px 0 24px;
+  color: #64748b;
+}
+
+.footer {
+  margin: 20px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.footer a {
+  color: #2563eb;
+  font-weight: 600;
+}

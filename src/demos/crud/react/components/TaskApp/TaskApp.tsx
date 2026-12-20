@@ -1,0 +1,37 @@
+import { useState } from "react";
+import { useTasks } from "../../hooks/useTasks";
+import { TaskForm } from "../TaskForm/TaskForm";
+import { TaskList } from "../TaskList/TaskList";
+import styles from "./TaskApp.module.css";
+
+/** Connects the CRUD logic (useTasks) to the UI (TaskForm + TaskList). */
+export function TaskApp() {
+  const { tasks, createTask, updateTask, deleteTask } = useTasks();
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const doneCount = tasks.filter((task) => task.completed).length;
+
+  return (
+    <div className={styles.app}>
+      <h2 className={styles.title}>My Tasks</h2>
+
+      <TaskForm submitLabel="Add task" onSubmit={(title) => createTask({ title, completed: false })} />
+
+      <TaskList
+        tasks={tasks}
+        editingId={editingId}
+        onEdit={setEditingId}
+        onCancelEdit={() => setEditingId(null)}
+        onSave={(task, title) => {
+          updateTask(task.id, { title, completed: task.completed });
+          setEditingId(null);
+        }}
+        onToggle={(task) => updateTask(task.id, { title: task.title, completed: !task.completed })}
+        onDelete={deleteTask}
+      />
+
+      <p className={styles.count}>
+        {doneCount} of {tasks.length} done
+      </p>
+    </div>
+  );
+}

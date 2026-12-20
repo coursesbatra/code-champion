@@ -1,0 +1,10 @@
+.image {
+  flex-shrink: 0;
+}
+
+.emoji {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  line-height: 1;
+}

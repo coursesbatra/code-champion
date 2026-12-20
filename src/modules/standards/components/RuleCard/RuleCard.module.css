@@ -1,0 +1,60 @@
+.rule {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--subtle);
+}
+
+.title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.number {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.why {
+  margin: 0 0 10px 34px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.examples {
+  display: grid;
+  gap: 12px;
+}
+
+.twoColumns {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.example {
+  min-width: 0;
+}
+
+.label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.good .label {
+  color: #16a34a;
+}
+
+.bad .label {
+  color: #dc2626;
+}

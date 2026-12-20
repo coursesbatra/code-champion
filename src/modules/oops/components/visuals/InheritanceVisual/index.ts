@@ -1,0 +1,1 @@
+export { InheritanceVisual } from "./InheritanceVisual";

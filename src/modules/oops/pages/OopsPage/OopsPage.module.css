@@ -1,0 +1,53 @@
+.header {
+  margin-bottom: 14px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+}
+
+.header p {
+  max-width: 900px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.pillars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pillar {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.compare {
+  margin-top: 32px;
+}
+
+.compare h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.compare p {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}

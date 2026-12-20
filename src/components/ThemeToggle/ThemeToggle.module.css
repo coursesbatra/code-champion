@@ -1,0 +1,19 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #334155;
+  border-radius: 50%;
+  background: #1e293b;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.toggle:hover {
+  background: #334155;
+  transform: rotate(15deg);
+}

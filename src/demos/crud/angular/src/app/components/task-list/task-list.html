@@ -1,0 +1,28 @@
+@if (tasks().length === 0) {
+  <p class="empty">No tasks yet. Add your first one above!</p>
+} @else {
+  <ul class="list">
+    @for (task of tasks(); track task.id) {
+      <li class="item">
+        @if (editingId() === task.id) {
+          <app-task-form
+            [initialTitle]="task.title"
+            submitLabel="Save"
+            [showCancel]="true"
+            (submitted)="save.emit({ task: task, title: $event })"
+            (cancelled)="cancelEdit.emit()"
+          />
+        } @else {
+          <label class="label" [class.done]="task.completed">
+            <input type="checkbox" [checked]="task.completed" (change)="toggle.emit(task)" />
+            {{ task.title }}
+          </label>
+          <div class="actions">
+            <button appButton variant="secondary" (click)="edit.emit(task.id)">Edit</button>
+            <button appButton variant="danger" (click)="remove.emit(task.id)">Delete</button>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+}

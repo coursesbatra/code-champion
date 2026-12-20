@@ -1,0 +1,117 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+/* Each group sets its own accent color */
+.success {
+  --accent: #22c55e;
+}
+
+.redirect {
+  --accent: #3b82f6;
+}
+
+.client-error {
+  --accent: #f59e0b;
+}
+
+.server-error {
+  --accent: #ef4444;
+}
+
+.group {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--subtle);
+  overflow: hidden;
+}
+
+.groupHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.range {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.groupDescription {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.used {
+  background: var(--primary-soft);
+}
+
+.code {
+  flex-shrink: 0;
+  width: 52px;
+  height: fit-content;
+  padding: 4px 0;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-weight: 800;
+  text-align: center;
+}
+
+.text {
+  min-width: 0;
+  font-size: 14px;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.usedBadge {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.text p {
+  margin: 2px 0 0;
+}
+
+.example {
+  color: var(--muted);
+  font-size: 13px;
+}

@@ -1,0 +1,210 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.tree {
+  display: grid;
+  justify-items: center;
+}
+
+.children {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.node span {
+  font-size: 20px;
+}
+
+.node:hover {
+  border-color: var(--accent);
+}
+
+.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  color: #fff;
+}
+
+.parentOf {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.links {
+  width: 76%;
+  height: 46px;
+  overflow: visible;
+}
+
+.link {
+  fill: none;
+  stroke: var(--node-stroke);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.linkActive {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+  animation: flow 0.8s linear infinite;
+}
+
+.isA {
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.members {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.declaration {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.instance {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.memberList {
+  display: grid;
+  gap: 6px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  animation: slideIn 0.3s ease-out both;
+  transition: transform 0.15s;
+}
+
+.member:hover {
+  transform: translateX(4px);
+}
+
+.called {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.own {
+  border-left-color: var(--accent);
+}
+
+.own .badge {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.inherited {
+  border-left-color: #94a3b8;
+  color: var(--muted);
+}
+
+.inherited .badge {
+  background: rgba(148, 163, 184, 0.2);
+  color: #64748b;
+}
+
+.overridden {
+  border-left-color: #f59e0b;
+}
+
+.overridden .badge {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+}
+
+.legend span {
+  padding-left: 8px;
+  border-left: 4px solid;
+}
+
+.legend .own {
+  color: var(--text);
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: 10;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkActive,
+  .member {
+    animation: none;
+  }
+}

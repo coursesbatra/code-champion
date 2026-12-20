@@ -1,0 +1,1 @@
+export { PolymorphismVisual } from "./PolymorphismVisual";

@@ -1,0 +1,48 @@
+.wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table th {
+  background: var(--th-bg);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+/* fit: grid lines between columns too, and the table only as wide as its content */
+.fit {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.fit .table {
+  width: auto;
+}
+
+.fit .table th,
+.fit .table td {
+  padding: 8px 14px;
+  border-right: 1px solid var(--border);
+}
+
+.fit .table th:last-child,
+.fit .table td:last-child {
+  border-right: none;
+}

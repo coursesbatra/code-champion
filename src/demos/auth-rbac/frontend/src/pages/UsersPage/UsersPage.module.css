@@ -1,0 +1,48 @@
+.card {
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  overflow-x: auto;
+}
+
+.title {
+  margin: 0;
+}
+
+.hint {
+  margin: 4px 0 16px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.table th {
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.you {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.select {
+  padding: 4px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  text-transform: capitalize;
+}

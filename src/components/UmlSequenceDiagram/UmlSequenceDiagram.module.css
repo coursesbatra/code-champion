@@ -1,0 +1,99 @@
+/* The canvas (DiagramViewport) draws the frame; this only stacks the canvas and the legend. */
+.wrapper {
+  display: grid;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.svg {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Participants */
+.head {
+  fill: var(--primary-soft);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+
+.headText {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lifeline {
+  stroke: var(--node-stroke);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+/* Messages */
+.message {
+  animation: appear 0.35s ease both;
+}
+
+.call,
+.reply {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.call {
+  stroke: var(--primary);
+}
+
+.reply {
+  stroke: var(--muted);
+  stroke-dasharray: 6 4;
+}
+
+.callHead {
+  fill: var(--primary);
+}
+
+.replyHead {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.label {
+  fill: var(--text);
+  font-size: 12px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    animation: none;
+  }
+}

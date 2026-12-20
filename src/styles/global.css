@@ -1,0 +1,115 @@
+/* Theme tokens (light + dark). Components read these variables in their own CSS Modules. */
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+  --radius: 12px;
+  --subtle: #f8fafc;
+  --th-bg: #f1f5f9;
+  --problem-bg: #fffbeb;
+  --note-bg: #f0fdf4;
+  --flow-bg: #fcfcff;
+  --node-fill: #ffffff;
+  --node-stroke: #cbd5e1;
+  --chip-bg: #ffffff;
+  --chip-border: #c7d2fe;
+  --demo-bg: #f1f5f9;
+  --demo-border: #c7d2fe;
+  --active-card-bg: #f5f7ff;
+  --shadow: rgba(79, 70, 229, 0.08);
+  --on-primary: #ffffff;
+  --page-glow:
+    radial-gradient(1200px 600px at 0% -10%, rgba(79, 70, 229, 0.10), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(14, 165, 233, 0.10), transparent 60%);
+  --header-bg: linear-gradient(90deg, #0f172a, #1e1b4b);
+  --header-border: transparent;
+  --card-border: #e5e7f5;
+  --card-hover-border: #c7d2fe;
+  color-scheme: light;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  transition: background 0.25s, color 0.25s;
+}
+
+:root[data-theme="dark"] {
+  --bg: #070b18;
+  --surface: rgba(17, 24, 45, 0.78);
+  --text: #e6e9f5;
+  --muted: #9aa4c2;
+  --border: rgba(129, 140, 248, 0.16);
+  --primary: #8b93ff;
+  --primary-soft: rgba(139, 147, 255, 0.15);
+  --subtle: rgba(30, 41, 75, 0.55);
+  --th-bg: rgba(49, 46, 129, 0.35);
+  --problem-bg: rgba(245, 158, 11, 0.1);
+  --note-bg: rgba(34, 197, 94, 0.1);
+  --flow-bg: rgba(10, 15, 33, 0.85);
+  --node-fill: #141c36;
+  --node-stroke: #2e3a66;
+  --chip-bg: #0d1328;
+  --chip-border: rgba(139, 147, 255, 0.35);
+  --demo-bg: rgba(10, 15, 33, 0.7);
+  --demo-border: rgba(139, 147, 255, 0.35);
+  --active-card-bg: rgba(49, 46, 129, 0.35);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --on-primary: #0a0f24;
+  --page-glow:
+    radial-gradient(900px 520px at 0% -5%, rgba(99, 102, 241, 0.28), transparent 60%),
+    radial-gradient(800px 480px at 100% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(139, 92, 246, 0.14), transparent 60%);
+  --header-bg: rgba(7, 11, 24, 0.75);
+  --header-border: rgba(139, 147, 255, 0.18);
+  --card-border: rgba(139, 147, 255, 0.16);
+  --card-hover-border: rgba(139, 147, 255, 0.5);
+  color-scheme: dark;
+}
+
+/* ---------- Reset & base (no component styles here) ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page-glow), var(--bg);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--primary);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+}
+
+img {
+  max-width: 100%;
+}
+
+code,
+pre {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+button {
+  font: inherit;
+}

@@ -1,0 +1,1 @@
+export { UmlClassDiagram } from "./UmlClassDiagram";

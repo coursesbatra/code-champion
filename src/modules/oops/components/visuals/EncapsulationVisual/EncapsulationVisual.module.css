@@ -1,0 +1,177 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.outside {
+  display: grid;
+  gap: 14px;
+}
+
+.group {
+  display: grid;
+  gap: 8px;
+}
+
+.groupLabel {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.capsule {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px 20px 14px;
+  border: 3px solid var(--accent);
+  border-radius: 48px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.capsuleTitle {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.door {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.doorActive {
+  border-color: #22c55e;
+  animation: glowOk 0.9s ease-out;
+}
+
+.doorRejected {
+  border-color: #ef4444;
+  animation: glowNo 0.9s ease-out;
+}
+
+.wall {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 28px;
+}
+
+.vault {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 190px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #0f172a;
+  color: #f8fafc;
+  box-shadow: inset 0 0 0 3px #334155;
+}
+
+.vaultOk {
+  animation: glowOk 0.9s ease-out;
+}
+
+.vaultNo {
+  animation: glowNo 0.9s ease-out;
+}
+
+.lock {
+  font-size: 26px;
+}
+
+.private {
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+
+.amount {
+  font-size: 26px;
+}
+
+.blockedMsg {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rules {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.shake {
+  animation: shake 0.45s;
+}
+
+@keyframes glowOk {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    background-color: rgba(34, 197, 94, 0.25);
+  }
+}
+
+@keyframes glowNo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    background-color: rgba(239, 68, 68, 0.3);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake,
+  .vaultOk,
+  .vaultNo,
+  .doorActive,
+  .doorRejected {
+    animation: none;
+  }
+}

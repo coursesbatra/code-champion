@@ -1,0 +1,8 @@
+.content {
+  margin-top: 16px;
+}
+
+/* The watermark is positioned over the whole lesson. */
+.protected {
+  position: relative;
+}

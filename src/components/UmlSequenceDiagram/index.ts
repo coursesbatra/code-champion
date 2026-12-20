@@ -1,0 +1,1 @@
+export { UmlSequenceDiagram } from "./UmlSequenceDiagram";

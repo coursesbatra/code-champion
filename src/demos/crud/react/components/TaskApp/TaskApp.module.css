@@ -1,0 +1,20 @@
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.title {
+  margin: 0 0 16px;
+}
+
+.count {
+  margin: 16px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}

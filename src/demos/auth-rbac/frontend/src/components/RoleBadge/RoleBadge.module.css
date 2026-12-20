@@ -1,0 +1,23 @@
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.user {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.manager {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.admin {
+  background: #ede9fe;
+  color: #6d28d9;
+}

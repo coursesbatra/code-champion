@@ -1,0 +1,100 @@
+.flow {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--flow-bg);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 4px 0;
+  overflow: visible;
+}
+
+.node rect {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+  stroke-width: 2;
+  transition: all 0.3s;
+}
+
+.nodeActive rect {
+  fill: var(--primary-soft);
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+.icon {
+  font-size: 22px;
+}
+
+.label {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.path {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+  animation: dash 1s linear infinite;
+}
+
+.arrowHead {
+  fill: var(--primary);
+}
+
+.packet {
+  fill: #f59e0b;
+  stroke: var(--node-fill);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.7));
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.steps {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.current {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.stepButton {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepButton:hover {
+  text-decoration: underline;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -14;
+  }
+}

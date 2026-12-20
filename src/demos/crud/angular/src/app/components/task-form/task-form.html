@@ -1,0 +1,16 @@
+<form class="form" (submit)="handleSubmit($event)">
+  <input
+    class="input"
+    [value]="title()"
+    (input)="onInput($event)"
+    placeholder="What needs to be done?"
+    aria-label="Task title"
+  />
+  <button appButton type="submit">{{ submitLabel() }}</button>
+  @if (showCancel()) {
+    <button appButton type="button" variant="secondary" (click)="cancelled.emit()">Cancel</button>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+</form>

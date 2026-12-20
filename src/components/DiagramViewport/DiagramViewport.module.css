@@ -1,0 +1,196 @@
+.root {
+  position: relative;
+}
+
+/* True fullscreen (Fullscreen API) and the CSS fallback look the same. */
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: var(--bg);
+}
+
+.viewport {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--flow-bg);
+  background-image: radial-gradient(var(--node-stroke) 1px, transparent 1px);
+  background-size: 22px 22px;
+  cursor: grab;
+  touch-action: pan-y; /* vertical swipes still scroll the page on phones */
+  user-select: none;
+  outline: none;
+}
+
+.viewport:focus-visible {
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  border-color: var(--primary);
+}
+
+/* Extra controls (e.g. scenario tabs) above the diagram in fullscreen */
+.fullscreenHeader {
+  flex: none;
+  margin-bottom: 12px;
+  padding-right: 260px; /* keep clear of the zoom toolbar in the top-right corner */
+}
+
+@media (max-width: 600px) {
+  .fullscreenHeader {
+    margin-top: 52px; /* below the zoom toolbar instead of beside it */
+    padding-right: 0;
+  }
+}
+
+/* Details drawer on the right in fullscreen, below the zoom toolbar */
+.fullscreenPanel {
+  position: absolute;
+  top: 84px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  width: min(560px, 48%);
+  overflow-y: auto;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: -12px 0 32px rgba(2, 6, 23, 0.45);
+}
+
+.fullscreenPanel > * {
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .fullscreenPanel {
+    left: 16px;
+    width: auto;
+  }
+}
+
+.fullscreen .viewport {
+  flex: 1;
+  touch-action: none;
+}
+
+.dragging {
+  cursor: grabbing;
+}
+
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.animate {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Controls float over the canvas, top-right */
+.toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.fullscreen .toolbar {
+  top: 26px;
+  right: 26px;
+}
+
+.tool {
+  display: grid;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  place-items: center;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tool:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+.zoom {
+  min-width: 56px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--border);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* "Hold Ctrl and scroll to zoom": appears when someone scrolls over the diagram */
+.hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.fullscreen .hint {
+  bottom: 28px;
+}
+
+.hintVisible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate,
+  .hint {
+    transition: none;
+  }
+}

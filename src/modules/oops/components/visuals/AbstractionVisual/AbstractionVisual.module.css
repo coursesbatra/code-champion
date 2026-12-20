@@ -1,0 +1,199 @@
+.layout {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.tag {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.public {
+  width: min(100%, 520px);
+  padding: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.dashboard {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.control {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 112px;
+  padding: 14px 8px;
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 50%/40%;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.control code {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.control:disabled {
+  cursor: wait;
+}
+
+.pressed {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+  transform: scale(0.95);
+}
+
+.display {
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #0b1020;
+  color: #86efac;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 14px;
+  text-align: center;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background 0.2s;
+}
+
+.switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .switch {
+  background: var(--accent);
+}
+
+.toggle input:checked + .switch::after {
+  transform: translateX(18px);
+}
+
+.toggle input:focus-visible + .switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hidden {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 520px);
+  padding: 16px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 50%, var(--border));
+  border-radius: 18px;
+  background: var(--subtle);
+}
+
+.steps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: filter 0.3s;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.steps .done {
+  border-color: rgba(34, 197, 94, 0.5);
+  color: var(--text);
+}
+
+.steps .current {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--text);
+  transform: translateX(6px);
+}
+
+.stepIcon {
+  width: 18px;
+  text-align: center;
+}
+
+.blurred {
+  filter: blur(5px);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  font-size: 13px;
+  text-align: center;
+}
+
+.cover span:first-child {
+  font-size: 28px;
+}
+
+.cover span:last-child {
+  color: var(--muted);
+}

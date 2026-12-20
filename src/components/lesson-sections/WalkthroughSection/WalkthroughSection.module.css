@@ -1,0 +1,22 @@
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  margin-left: 13px;
+  padding: 8px 0 24px 18px;
+  border-left: 2px dashed var(--border);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: -33px;
+}
+
+.head h3 {
+  margin: 0;
+}

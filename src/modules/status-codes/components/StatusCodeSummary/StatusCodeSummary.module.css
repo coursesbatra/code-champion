@@ -1,0 +1,55 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.success {
+  --accent: #22c55e;
+}
+
+.redirect {
+  --accent: #3b82f6;
+}
+
+.client-error {
+  --accent: #f59e0b;
+}
+
+.server-error {
+  --accent: #ef4444;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--subtle);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: help;
+}
+
+.code {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+}
