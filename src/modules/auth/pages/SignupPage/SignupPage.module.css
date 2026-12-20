@@ -1,0 +1,234 @@
+.page {
+  display: grid;
+  place-items: center;
+  padding: 40px 0;
+}
+
+.card {
+  width: min(560px, 100%);
+}
+
+.card h1 {
+  margin: 0 0 4px;
+}
+
+.lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+/* ── Plans ── */
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.plans legend,
+.code > label {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.plan {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.plan:hover {
+  border-color: var(--primary);
+}
+
+.plan input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.plan:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.planActive {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.planLabel {
+  font-weight: 700;
+}
+
+.planPrice {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.planMonthly {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ── Fields (same look as the admin's user form) ── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.grid label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.grid input,
+.grid textarea,
+.codeRow input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.grid input:focus,
+.grid textarea:focus,
+.codeRow input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.grid textarea {
+  resize: vertical;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ── Discount code ── */
+
+.code {
+  display: grid;
+}
+
+.codeRow {
+  display: flex;
+  gap: 8px;
+}
+
+.codeRow input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.codeApplied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #16a34a 12%, transparent);
+  color: #16a34a;
+  font-size: 14px;
+}
+
+.codeError {
+  margin-top: 6px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ── Summary ── */
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--subtle);
+  font-size: 14px;
+}
+
+.summary dt {
+  color: var(--muted);
+}
+
+.summary dd {
+  margin: 0;
+  text-align: right;
+}
+
+.summary .total {
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* ── Messages ── */
+
+.notice,
+.error {
+  margin: 0 0 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.notice {
+  background: var(--problem-bg);
+}
+
+.error {
+  background: color-mix(in srgb, #dc2626 12%, transparent);
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.help {
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.doneIcon {
+  font-size: 36px;
+}

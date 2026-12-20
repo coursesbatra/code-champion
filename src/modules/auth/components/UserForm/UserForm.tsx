@@ -26,6 +26,8 @@ export function UserForm({ user, plans, saving, error, onSave, onCancel }: UserF
     status: user?.status ?? "active",
     role: user?.role ?? "user",
     password: "",
+    phone: user?.phone ?? "",
+    remarks: user?.remarks ?? "",
   }));
 
   const set = <K extends keyof UserInput>(key: K, value: UserInput[K]) => setInput((old) => ({ ...old, [key]: value }));
@@ -73,6 +75,10 @@ export function UserForm({ user, plans, saving, error, onSave, onCancel }: UserF
           />
         </label>
         <label>
+          Phone
+          <input type="tel" value={input.phone} onChange={(e) => set("phone", e.target.value)} />
+        </label>
+        <label>
           Plan
           <select value={plan} onChange={(e) => set("plan", e.target.value)} required disabled={plans.length === 0}>
             {plans.length === 0 && <option value="">Loading plans…</option>}
@@ -91,6 +97,8 @@ export function UserForm({ user, plans, saving, error, onSave, onCancel }: UserF
           Status
           <select value={input.status} onChange={(e) => set("status", e.target.value as UserInput["status"])}>
             <option value="active">Active</option>
+            <option value="pending">Pending (waiting for payment)</option>
+            <option value="rejected">Rejected</option>
             <option value="blocked">Blocked</option>
           </select>
         </label>
@@ -100,6 +108,10 @@ export function UserForm({ user, plans, saving, error, onSave, onCancel }: UserF
             <option value="user">User</option>
             <option value="admin">Admin</option>
           </select>
+        </label>
+        <label className={styles.wide}>
+          Remarks
+          <textarea value={input.remarks} onChange={(e) => set("remarks", e.target.value)} rows={2} maxLength={500} />
         </label>
       </div>
 

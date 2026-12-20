@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { Button } from "../../../../components/ui/Button";
 import { Card } from "../../../../components/ui/Card";
 import { useAuth } from "../../context/useAuth";
@@ -35,7 +35,7 @@ export function LoginPage() {
     <div className={styles.page}>
       <Card padding="lg" className={styles.card}>
         <h1>Log in</h1>
-        <p className={styles.lead}>Use the email and password you got with your plan.</p>
+        <p className={styles.lead}>Use the email and password of your account.</p>
 
         {notice && !error && <p className={styles.notice}>{notice}</p>}
 
@@ -67,9 +67,15 @@ export function LoginPage() {
           </Button>
         </form>
 
+        <p className={styles.links}>
+          <Link to="/change-password" state={{ email }}>
+            Change password
+          </Link>
+        </p>
+
         <p className={styles.help}>
-          Logging in here logs you out on your other device. No account yet? Ask us for a 3-month, 6-month or
-          1-year plan.
+          Logging in here logs you out on your other device. No account yet? <Link to="/signup">Sign up</Link> for a
+          3-month, 6-month or 1-year plan.
         </p>
       </Card>
     </div>

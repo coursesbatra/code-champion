@@ -20,7 +20,7 @@ import { SelectStackHint, StackProjects } from "./pages/StackProjects";
  * /:languageId/:stackId                       → 1 + 2 + 3. the stack's projects (same page)
  * /learn/:languageId/:projectId               → redirects to the first step
  * /learn/:languageId/:projectId/:stepId       → one lesson step (what, prerequisites, flow, ...); members only
- * /login, /admin                              → log in, manage users     (modules/auth)
+ * /login, /signup, /change-password, /admin  → log in, sign up, change password, manage users (modules/auth)
  * /status-code                                → HTTP status codes       (modules/status-codes); members only
  * /standards, /standards/:standardId          → coding standards        (modules/standards); members only
  * /oops, /oops/:conceptId                     → OOP concepts            (modules/oops); members only

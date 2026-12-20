@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ButtonLink } from "../../../../components/ui/Button";
 import { Card } from "../../../../components/ui/Card";
 import styles from "./MembersLock.module.css";
@@ -40,7 +40,9 @@ export function MembersLock({ heading, message }: MembersLockProps) {
           <ButtonLink to="/login" state={{ from: location.pathname }}>
             Log in to unlock
           </ButtonLink>
-          <span className={styles.hint}>No account yet? Ask us for a 3-month, 6-month or 1-year plan.</span>
+          <span className={styles.hint}>
+            No account yet? <Link to="/signup">Sign up</Link> for a 3-month, 6-month or 1-year plan.
+          </span>
         </div>
       </div>
     </Card>

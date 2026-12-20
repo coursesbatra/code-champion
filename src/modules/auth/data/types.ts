@@ -14,17 +14,25 @@ export interface User {
 
 /** One row of the admin users list. */
 export interface AdminUser extends User {
-  status: "active" | "blocked";
+  /** "pending": signed up, waiting for payment; "rejected": sign-up turned down. Neither can log in. */
+  status: "active" | "pending" | "rejected" | "blocked";
   startDate: string;
   lastLogin: string;
   hasPassword: boolean;
   signedIn: boolean;
+  /** What the user has to pay (set by the sign-up form), or null for users added by the admin. */
+  amountDue: number | null;
+  discountCode: string;
+  phone: string;
+  remarks: string;
 }
 
 export interface Plan {
   plan: string;
   months: number;
   label: string;
+  /** From the Plans tab; null = not offered on the sign-up form. */
+  price: number | null;
 }
 
 /** What the admin form sends to adminSaveUser. */
@@ -34,7 +42,57 @@ export interface UserInput {
   lastName: string;
   plan: string;
   startDate: string;
-  status: "active" | "blocked";
+  status: "active" | "pending" | "rejected" | "blocked";
   role: "user" | "admin";
   password: string;
+  phone: string;
+  remarks: string;
+}
+
+/** Where to pay, from the Settings tab of the sheet. */
+export interface PaymentDetails {
+  upiId: string;
+  /** "/payment-qr.png" (public/ folder) or an https:// link. */
+  qrUrl: string;
+  /** WhatsApp group invite link, or "" (then the button is hidden). */
+  whatsappLink: string;
+}
+
+/** signupOptions: what the sign-up form can offer (Plans + Settings tabs of the sheet). */
+export interface SignupOptions {
+  open: boolean;
+  currency: string;
+  payment: PaymentDetails;
+  plans: (Plan & { price: number })[];
+}
+
+/** quote: a plan's price with an optional discount code, worked out by the backend. */
+export interface Quote {
+  plan: string;
+  label: string;
+  price: number;
+  discount: number;
+  total: number;
+  currency: string;
+  /** The discount code that was applied, or "". */
+  code: string;
+}
+
+/** What the sign-up form sends to signup. */
+export interface SignupInput {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  password: string;
+  plan: string;
+  code: string;
+  remarks: string;
+}
+
+export interface SignupResult {
+  email: string;
+  planLabel: string;
+  total: number;
+  currency: string;
 }

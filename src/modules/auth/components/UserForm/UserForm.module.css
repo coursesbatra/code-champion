@@ -27,7 +27,8 @@
 }
 
 .grid input,
-.grid select {
+.grid select,
+.grid textarea {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -35,6 +36,14 @@
   color: var(--text);
   font: inherit;
   font-weight: 400;
+}
+
+.grid textarea {
+  resize: vertical;
+}
+
+.wide {
+  grid-column: 1 / -1;
 }
 
 .grid input:disabled {

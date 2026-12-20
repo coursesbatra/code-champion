@@ -28,7 +28,7 @@ function daysLeft(isoDay: string): number {
   return Math.max(0, Math.ceil((end - Date.now()) / 86_400_000));
 }
 
-/** In the header: "Log in", or an avatar that opens the account menu. */
+/** In the header: "Log in" and "Sign up", or an avatar that opens the account menu. */
 export function UserMenu() {
   const { status, user, logout } = useAuth();
   const location = useLocation();
@@ -55,11 +55,19 @@ export function UserMenu() {
 
   if (status === "checking") return <span className={styles.placeholder} aria-hidden />;
   if (status === "signedOut" || !user) {
-    if (location.pathname === "/login") return null;
     return (
-      <ButtonLink to="/login" state={{ from: location.pathname }} size="sm">
-        Log in
-      </ButtonLink>
+      <div className={styles.guest}>
+        {location.pathname !== "/login" && (
+          <ButtonLink to="/login" state={{ from: location.pathname }} size="sm">
+            Log in
+          </ButtonLink>
+        )}
+        {location.pathname !== "/signup" && (
+          <ButtonLink to="/signup" size="sm" variant="ghost" className={styles.signup}>
+            Sign up
+          </ButtonLink>
+        )}
+      </div>
     );
   }
 
@@ -127,6 +135,11 @@ export function UserMenu() {
             {isAdmin && (
               <Link to="/admin" className={styles.item} role="menuitem">
                 <span aria-hidden>🛡️</span> Admin panel
+              </Link>
+            )}
+            {!isAdmin && (
+              <Link to="/change-password" className={styles.item} role="menuitem">
+                <span aria-hidden>🔑</span> Change password
               </Link>
             )}
             <button

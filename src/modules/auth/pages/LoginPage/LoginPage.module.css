@@ -67,3 +67,9 @@
   color: var(--muted);
   font-size: 13px;
 }
+
+.links {
+  margin: 14px 0 0;
+  font-size: 14px;
+  text-align: center;
+}

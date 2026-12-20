@@ -62,3 +62,10 @@
     display: none;
   }
 }
+
+/* Below 768px there is only room for the brand and the buttons: hide "Learn to code by building real projects". */
+@media (max-width: 767.98px) {
+  .intro {
+    display: none;
+  }
+}

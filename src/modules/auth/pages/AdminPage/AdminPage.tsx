@@ -7,6 +7,7 @@ import { cx } from "../../../../utils/cx";
 import { UserForm } from "../../components/UserForm";
 import { useAuth } from "../../context/useAuth";
 import { callApi } from "../../data/api";
+import { formatMoney } from "../../data/money";
 import type { AdminUser, Plan, UserInput } from "../../data/types";
 import styles from "./AdminPage.module.css";
 
@@ -14,6 +15,8 @@ type Editing = { user: AdminUser | null } | null;
 
 function planState(user: AdminUser) {
   if (user.status === "blocked") return { label: "Blocked", className: styles.blocked };
+  if (user.status === "pending") return { label: "Pending payment", className: styles.pending };
+  if (user.status === "rejected") return { label: "Rejected", className: styles.blocked };
   if (user.role === "admin") return { label: "Admin", className: styles.admin };
   if (!user.expiresOn || user.expiresOn < new Date().toISOString().slice(0, 10)) {
     return { label: "Expired", className: styles.expired };
@@ -29,6 +32,7 @@ export function AdminPage() {
   const { status, user, token, handleError } = useAuth();
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [plans, setPlans] = useState<Plan[]>([]);
+  const [currency, setCurrency] = useState("USD");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -42,9 +46,12 @@ export function AdminPage() {
     setLoading(true);
     setError(null);
     try {
-      const result = await callApi<{ users: AdminUser[]; plans: Plan[] }>("adminListUsers", { token: token() });
+      const result = await callApi<{ users: AdminUser[]; plans: Plan[]; currency: string }>("adminListUsers", {
+        token: token(),
+      });
       setUsers(result.users);
       setPlans(result.plans);
+      setCurrency(result.currency);
     } catch (err) {
       handleError(err);
       setError(err instanceof Error ? err.message : "Could not load users.");
@@ -60,8 +67,9 @@ export function AdminPage() {
   const shown = useMemo(() => {
     const query = search.trim().toLowerCase();
     if (!query) return users;
-    return users.filter((u) => `${u.firstName} ${u.lastName} ${u.email}`.toLowerCase().includes(query));
+    return users.filter((u) => `${u.firstName} ${u.lastName} ${u.email} ${u.phone}`.toLowerCase().includes(query));
   }, [users, search]);
+  const pendingCount = users.filter((u) => u.status === "pending").length;
 
   if (status === "checking") return <p className={styles.message}>Checking your session…</p>;
   if (status === "signedOut") return <Navigate to="/login" state={{ from: "/admin" }} replace />;
@@ -101,8 +109,8 @@ export function AdminPage() {
           <div>
             <h1>Users</h1>
             <p>
-              {users.length} users · add a user after they pay, pick their plan and start date. The expiry date is
-              worked out for you.
+              {users.length} users · {pendingCount} waiting for payment. Add a user after they pay, or set a signed-up
+              user to Active once their payment arrives. The expiry date is worked out from the start date.
             </p>
           </div>
           <div className={styles.headActions}>
@@ -135,7 +143,7 @@ export function AdminPage() {
         <input
           className={styles.search}
           type="search"
-          placeholder="Search by name or email"
+          placeholder="Search by name, email or phone"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -149,6 +157,7 @@ export function AdminPage() {
                 <th>Name</th>
                 <th>Email</th>
                 <th>Plan</th>
+                <th>Price</th>
                 <th>Start</th>
                 <th>Expires</th>
                 <th>Status</th>
@@ -159,7 +168,7 @@ export function AdminPage() {
             <tbody>
               {loading && users.length === 0 ? (
                 <tr>
-                  <td colSpan={8}>Loading users…</td>
+                  <td colSpan={9}>Loading users…</td>
                 </tr>
               ) : (
                 shown.map((u) => {
@@ -169,9 +178,17 @@ export function AdminPage() {
                       <td>
                         {u.firstName} {u.lastName}
                         {!u.hasPassword && <span className={styles.warn}> · no password</span>}
+                        {u.remarks && <span className={styles.remarks}>“{u.remarks}”</span>}
                       </td>
-                      <td>{u.email}</td>
+                      <td>
+                        {u.email}
+                        {u.phone && <span className={styles.phone}>{u.phone}</span>}
+                      </td>
                       <td>{u.planLabel}</td>
+                      <td>
+                        {u.amountDue === null ? "–" : formatMoney(u.amountDue, currency)}
+                        {u.discountCode && <span className={styles.code}> · {u.discountCode}</span>}
+                      </td>
                       <td>{u.startDate}</td>
                       <td>{u.expiresOn}</td>
                       <td>

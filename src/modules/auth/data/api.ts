@@ -15,7 +15,7 @@ export class ApiError extends Error {
 }
 
 /** Errors that mean "this session is over": the user must log in again. */
-export const SESSION_ERRORS = ["SESSION_INVALID", "SESSION_EXPIRED", "SESSION_REPLACED", "ACCOUNT_BLOCKED", "PLAN_EXPIRED"];
+export const SESSION_ERRORS = ["SESSION_INVALID", "SESSION_EXPIRED", "SESSION_REPLACED", "ACCOUNT_BLOCKED", "PLAN_EXPIRED", "PAYMENT_PENDING", "ACCOUNT_REJECTED"];
 
 export function isSessionError(error: unknown): error is ApiError {
   return error instanceof ApiError && SESSION_ERRORS.includes(error.code);

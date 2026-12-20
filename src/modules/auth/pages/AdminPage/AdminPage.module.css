@@ -115,3 +115,26 @@
   display: flex;
   gap: 6px;
 }
+
+.pending {
+  background: color-mix(in srgb, #2563eb 15%, transparent);
+  color: #2563eb;
+}
+
+.code {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.phone,
+.remarks {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.remarks {
+  max-width: 260px;
+  font-style: italic;
+  white-space: normal;
+}
