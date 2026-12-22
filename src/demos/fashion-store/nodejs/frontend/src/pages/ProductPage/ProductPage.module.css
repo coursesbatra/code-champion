@@ -1,0 +1,93 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  gap: 36px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
+
+.crumbs {
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 26px;
+}
+
+.name {
+  margin: 4px 0 8px;
+  color: #64748b;
+  font-size: 18px;
+}
+
+.rating {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 4px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tax {
+  margin: 4px 0 20px;
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.label {
+  margin: 20px 0 10px;
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.label span {
+  color: #64748b;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.low {
+  margin: 10px 0 0;
+  color: #ea580c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 12px;
+}
+
+.actions button {
+  padding: 14px 40px;
+  font-size: 16px;
+}
+
+.goToBag {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.added {
+  margin: 0;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  color: #334155;
+  line-height: 1.6;
+}

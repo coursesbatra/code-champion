@@ -1,0 +1,32 @@
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.size {
+  min-width: 52px;
+  height: 52px;
+  padding: 0 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 26px;
+  background: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.size:hover:not(:disabled) {
+  border-color: #0f766e;
+}
+
+.selected {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.size:disabled {
+  color: #cbd5e1;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

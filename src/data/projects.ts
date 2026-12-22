@@ -66,6 +66,14 @@ export const projects: Project[] = [
     status: "ready",
   },
   {
+    id: "fashion-store",
+    languageId: "nodejs",
+    title: "Fashion Store: React + Express + MongoDB",
+    description: "An e-commerce clothing store for Men, Women and Kids: filters, per-size stock, bag, checkout and orders.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
     id: "auth-rbac",
     languageId: "nodejs",
     title: "Authentication & RBAC: React + Express + MongoDB",

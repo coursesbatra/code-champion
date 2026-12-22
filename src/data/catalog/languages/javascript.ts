@@ -90,6 +90,13 @@ export const javascript: LanguageDefinition = {
           lessonPath: "/learn/nodejs/crud-mongodb",
         },
         {
+          title: "Fashion Store (E-commerce)",
+          description: "A clothing shop for Men, Women and Kids: filters, sizes with stock, a bag, checkout and orders on MongoDB.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/nodejs/fashion-store",
+        },
+        {
           title: "Authentication & RBAC",
           description: "Register, login, JWT access + refresh tokens, logout, and roles for user, manager and admin.",
           level: "Advanced",
