@@ -50,13 +50,13 @@ Delivery: free from ₹999, else ₹99. Max 10 of one product in one size per or
 
 **Product:** name, slug (unique, used in URLs), brand, description, category (enum), subCategory
 (must belong to the category: custom validator), price ≤ mrp (in rupees), discountPercent (computed in a
-`pre("validate")` hook and stored, so it can be sorted), colour { name, hex }, sizes [{ size, stock ≥ 0 }],
+`pre("validate")` hook and stored, so it can be sorted), colour { name, hex }, variantType "Size", variants [{ label (a size), stock ≥ 0 }],
 rating 0–5, ratingCount, timestamps. Index `{ category, subCategory, price }`. JSON: `id`, no `_id`/`__v`.
 
 **Order:** customer { name, phone `/^[6-9]\d{9}$/`, address, city, pincode `/^\d{6}$/` } with these messages:
 "Name is required.", "Phone must be a 10-digit Indian mobile number.", "Address is required.", "City is required.",
 "Pincode must be 6 digits."; items copied from products at checkout (product id, slug, name, brand, colourHex,
-subCategory, size, quantity, price, mrp); mrpTotal, discount, deliveryFee, total; paymentMethod `cod`;
+subCategory, variantType, variant, quantity, price, mrp); mrpTotal, discount, deliveryFee, total; paymentMethod `cod`;
 status placed | shipped | delivered | cancelled.
 
 **API** (base `/api`, every error `{ message }`):
@@ -66,19 +66,19 @@ status placed | shipped | delivered | cancelled.
 | GET | `/catalog` | 200 `{ categories, delivery: { freeFrom, fee }, maxQuantityPerItem }` | |
 | GET | `/products?category&subCategory&size&minPrice&maxPrice&search&sort&page&limit` | 200 `{ items, page, limit, total, totalPages }` | 400 |
 | GET | `/products/:slug` | 200 | 404 `Product "{slug}" not found.` |
-| POST | `/orders` `{ customer, items: [{ productId, size, quantity }] }` | 201 Order | 400, 404, 409 |
+| POST | `/orders` `{ customer, items: [{ productId, variant, quantity }] }` | 201 Order | 400, 404, 409 |
 | GET | `/orders/:id` | 200 | 400, 404 `Order {id} not found.` |
 | GET | `/health` | 200 `{ status: "ok" }` | |
 
 - Query parsing (`utils/parseProductQuery.js`): unknown category / sub-category / size / sort → 400 with
-  `Unknown category "x".` style messages; `size` matches only sizes with stock > 0 (`$elemMatch`); search
+  `Unknown category "x".` style messages; `size` matches only variants with that label and stock > 0 (`$elemMatch`); search
   ≤ 50 chars, regex-escaped, case-insensitive on name or brand; page ≥ 1; limit 1–48, default 12.
 - Placing an order (`services/order.service.js`), in this order:
   1. "Delivery details are required." if `customer` is missing; bag checks: "Your bag is empty.", at most 20 lines,
      valid productId, size, integer quantity ≥ 1; merge duplicate product+size lines; > 10 → 400.
   2. Load the products; missing → 404 "A product in your bag is no longer available."; size not sold → 400.
   3. Build the order with **database prices** (never the request's) and `await order.validate()` before touching stock.
-  4. Reserve each line with ONE atomic `updateOne({ _id, sizes: { $elemMatch: { size, stock: { $gte: qty } } } }, { $inc: { "sizes.$.stock": -qty } })`.
+  4. Reserve each line with ONE atomic `updateOne({ _id, variants: { $elemMatch: { label: variant, stock: { $gte: qty } } } }, { $inc: { "variants.$.stock": -qty } })`.
      If one fails → 409 "Only N left of NAME in size S." or "NAME is sold out in size S.", and put back what was already reserved.
   5. `order.save()`; on any error after reserving, release the stock and rethrow.
 
@@ -87,7 +87,7 @@ status placed | shipped | delivered | cancelled.
 - `/shop/:category` and `/shop` (search): `FiltersPanel` (sub-category radios, size pills, price ranges),
   sort select, `ProductGrid`, `Pagination`. **All filters in the URL search params**; changing a filter resets the page.
   Unknown category → not-found page.
-- `/product/:slug`: image, brand, name, rating, `PriceTag`, `SizeSelector` (sold-out sizes disabled),
+- `/product/:slug`: image, brand, name, rating, `PriceTag`, `VariantSelector` (sold-out sizes disabled),
   "Only N left" when stock ≤ 3, "Add to bag" ("Please select a size." without a size), "Go to bag" link.
 - `/bag`: lines with `QuantityStepper` (max = min(stock, 10)), Remove, `OrderSummary` with
   "Add ₹X more for FREE delivery", "Place order". Empty bag → message + link.
@@ -113,7 +113,7 @@ frontend/src/
   types/{catalog,cart,order}.ts, services/{apiClient,orderApi}.ts, hooks/useApi.ts,
   catalog/{CatalogContext.ts,CatalogProvider.tsx,useCatalog.ts}, cart/{CartContext.ts,CartProvider.tsx,useCart.ts,cartStorage.ts,cartTotals.ts},
   utils/{formatPrice,priceRanges}.ts,
-  components/{Layout,Header,Button,TextField,Alert,StatusMessage,ProductImage,PriceTag,ProductCard,ProductGrid,FiltersPanel,Pagination,SizeSelector,QuantityStepper,OrderSummary},
+  components/{Layout,Header,Button,TextField,Alert,StatusMessage,ProductImage,PriceTag,ProductCard,ProductGrid,FiltersPanel,Pagination,VariantSelector,QuantityStepper,OrderSummary},
   pages/{HomePage,ShopPage,ProductPage,BagPage,CheckoutPage,OrderPage,NotFoundPage},
   router.tsx, App.tsx (CatalogProvider > CartProvider > RouterProvider), main.tsx, index.css
 ```
@@ -122,6 +122,11 @@ Every component and page: its own folder with `Name.tsx` + `Name.module.css`.
 `.gitignore` in both: `node_modules`, `.env`.
 
 ## 5. Rules
+
+- **Generic names:** a size is a *variant* (`variants: [{ label, stock }]`,
+  `variantType: "Size"`); the cart, orders and API use `variant`. The order service uses a variant's own
+  `price`/`mrp` when it has one, else the product's. `GET /api/catalog` also returns `store: { name, headline, tagline }`
+  and an `icon` for every category and sub-category; Header, Layout, HomePage and ProductImage read them and hard-code nothing.
 
 - Layers: routes → (validateId) → controller → service → model. Services throw `HttpError`; only `errorHandler` builds error responses.
 - The server never trusts prices, totals or stock from the browser. The frontend's `cartTotals` mirrors the

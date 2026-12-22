@@ -31,7 +31,7 @@ Base URL `http://localhost:8000/api`. Every error is JSON `{ "message": "..." }`
 
 | Method | URL | What it does | Success | Errors |
 |--------|-----|--------------|---------|--------|
-| GET | `/catalog` | categories, sub-categories, sizes, delivery rules | 200 | |
+| GET | `/catalog` | store name, categories, sub-categories (with icons), sizes, delivery rules | 200 | |
 | GET | `/products?category=&subCategory=&size=&minPrice=&maxPrice=&search=&sort=&page=&limit=` | one page of products | 200 `{ items, page, limit, total, totalPages }` | 400 |
 | GET | `/products/:slug` | one product | 200 | 404 |
 | POST | `/orders` | place an order | 201 `Order` | 400, 404, 409 |
@@ -69,7 +69,7 @@ fashion-store/
         ├── catalog/             # CatalogProvider: loads /api/catalog once
         ├── cart/                # CartProvider, useCart, cartStorage, cartTotals
         ├── utils/               # formatPrice.ts, priceRanges.ts
-        ├── components/          # Layout, Header, ProductCard, FiltersPanel, SizeSelector, ...
+        ├── components/          # Layout, Header, ProductCard, FiltersPanel, VariantSelector, ...
         ├── pages/               # Home, Shop, Product, Bag, Checkout, Order, NotFound
         ├── router.tsx, App.tsx, main.tsx, index.css
 ```
@@ -104,7 +104,7 @@ curl "http://localhost:8000/api/products?category=kids&size=4-5Y"               
 curl "http://localhost:8000/api/products?sort=cheapest"                                       # 400 Unknown sort "cheapest".
 curl "http://localhost:8000/api/products/classic-crew-neck-tee-navy"                          # 200
 curl "http://localhost:8000/api/products/nope"                                                # 404
-curl -X POST http://localhost:8000/api/orders -H "Content-Type: application/json" -d '{"customer":{"name":"Asha","phone":"9876543210","address":"12 MG Road","city":"Pune","pincode":"411001"},"items":[{"productId":"<id from /products>","size":"M","quantity":1}]}'   # 201
+curl -X POST http://localhost:8000/api/orders -H "Content-Type: application/json" -d '{"customer":{"name":"Asha","phone":"9876543210","address":"12 MG Road","city":"Pune","pincode":"411001"},"items":[{"productId":"<id from /products>","variant":"M","quantity":1}]}'   # 201
 ```
 
 On Windows PowerShell, use `curl.exe`.

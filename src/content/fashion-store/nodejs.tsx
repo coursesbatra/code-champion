@@ -54,8 +54,8 @@ import productCardCssSrc from "../../demos/fashion-store/nodejs/frontend/src/com
 import productGridSrc from "../../demos/fashion-store/nodejs/frontend/src/components/ProductGrid/ProductGrid.tsx?raw";
 import filtersPanelSrc from "../../demos/fashion-store/nodejs/frontend/src/components/FiltersPanel/FiltersPanel.tsx?raw";
 import paginationSrc from "../../demos/fashion-store/nodejs/frontend/src/components/Pagination/Pagination.tsx?raw";
-import sizeSelectorSrc from "../../demos/fashion-store/nodejs/frontend/src/components/SizeSelector/SizeSelector.tsx?raw";
-import sizeSelectorCssSrc from "../../demos/fashion-store/nodejs/frontend/src/components/SizeSelector/SizeSelector.module.css?raw";
+import variantSelectorSrc from "../../demos/fashion-store/nodejs/frontend/src/components/VariantSelector/VariantSelector.tsx?raw";
+import variantSelectorCssSrc from "../../demos/fashion-store/nodejs/frontend/src/components/VariantSelector/VariantSelector.module.css?raw";
 import quantityStepperSrc from "../../demos/fashion-store/nodejs/frontend/src/components/QuantityStepper/QuantityStepper.tsx?raw";
 import orderSummarySrc from "../../demos/fashion-store/nodejs/frontend/src/components/OrderSummary/OrderSummary.tsx?raw";
 import headerSrc from "../../demos/fashion-store/nodejs/frontend/src/components/Header/Header.tsx?raw";
@@ -100,7 +100,7 @@ curl http://localhost:8000/api/products/does-not-exist
 
 # Place an order (201). Copy a real "id" from the product above.
 curl -X POST http://localhost:8000/api/orders -H "Content-Type: application/json" \\
-  -d '{"customer":{"name":"Asha","phone":"9876543210","address":"12 MG Road","city":"Pune","pincode":"411001"},"items":[{"productId":"PASTE_ID","size":"M","quantity":1}]}'
+  -d '{"customer":{"name":"Asha","phone":"9876543210","address":"12 MG Road","city":"Pune","pincode":"411001"},"items":[{"productId":"PASTE_ID","variant":"M","quantity":1}]}'
 
 # More than the stock (409) and a bad pincode (400): change quantity to 10, or pincode to "4110"`;
 
@@ -214,7 +214,7 @@ export const nodejsFashionStoreLesson: Lesson = {
         name: "Place order",
         steps: [
           { from: "user", to: "ui", label: "Fills the address on Checkout and clicks Confirm order." },
-          { from: "ui", to: "api", label: "POST /api/orders with the customer and only { productId, size, quantity } per line." },
+          { from: "ui", to: "api", label: "POST /api/orders with the customer and only { productId, variant, quantity } per line (variant = the size)." },
           { from: "service", to: "db", label: "Loads the products: real prices come from here, never from the request." },
           { from: "service", to: "db", label: "For each line: updateOne where that size has stock ≥ quantity, $inc stock by −quantity." },
           { from: "service", to: "db", label: "All reserved → order.save() with copied names and prices and the totals." },
@@ -269,7 +269,7 @@ export const nodejsFashionStoreLesson: Lesson = {
       {
         name: "Database: MongoDB",
         description: "Two collections. Sizes and stock live inside each product.",
-        items: ["products (sizes: [{ size, stock }])", "orders (copied items + totals)"],
+        items: ["products (variants: [{ label: size, stock }])", "orders (copied items + totals)"],
       },
     ],
     scenarios: [
@@ -431,7 +431,7 @@ export const nodejsFashionStoreLesson: Lesson = {
             "category, subCategory",
             "price, mrp, discountPercent",
             "colour { name, hex }",
-            "sizes: [{ size, stock }]",
+            "variantType: \"Size\", variants: [{ label, stock }]",
             "rating, ratingCount",
           ],
           methods: ["pre(\"validate\"): price ≤ mrp, discount"],
@@ -502,7 +502,7 @@ export const nodejsFashionStoreLesson: Lesson = {
           { id: "order", label: "Order" },
         ],
         messages: [
-          { from: "checkout", to: "ctl", label: "POST /api/orders { customer, items: [{ productId, size, quantity }] }" },
+          { from: "checkout", to: "ctl", label: "POST /api/orders { customer, items: [{ productId, variant, quantity }] }" },
           { from: "ctl", to: "svc", label: "placeOrder({ customer, items })" },
           { from: "svc", to: "svc", label: "readItems(): check shape, merge duplicates" },
           { from: "svc", to: "product", label: "find({ _id: { $in: ids } })" },
@@ -517,7 +517,7 @@ export const nodejsFashionStoreLesson: Lesson = {
       },
     ],
     decisions: [
-      { principle: "Never trust the client", how: "The browser sends only ids, sizes and quantities. Prices, totals and stock always come from the database." },
+      { principle: "Never trust the client", how: "The browser sends only ids, variants (sizes) and quantities. Prices, totals and stock always come from the database." },
       { principle: "Atomic check-and-update", how: "One updateOne both checks stock ≥ quantity and decrements it, so two buyers can never take the same last piece." },
       { principle: "Compensating action", how: "If a later line fails, release() puts back what was already reserved. (A MongoDB transaction is the next step, but needs a replica set.)" },
       { principle: "Snapshot data in orders", how: "Each order item copies name, brand and price, so changing a product never rewrites history." },
@@ -598,7 +598,7 @@ export const nodejsFashionStoreLesson: Lesson = {
         ├── catalog/         CatalogContext, CatalogProvider, useCatalog
         ├── cart/            CartContext, CartProvider, useCart, cartStorage, cartTotals
         ├── utils/           formatPrice.ts, priceRanges.ts
-        ├── components/      Layout, Header, ProductCard, FiltersPanel, SizeSelector, OrderSummary, …
+        ├── components/      Layout, Header, ProductCard, FiltersPanel, VariantSelector, OrderSummary, …
         ├── pages/           Home, Shop, Product, Bag, Checkout, Order, NotFound
         └── router.tsx, App.tsx, main.tsx, index.css`,
         },
@@ -627,7 +627,7 @@ export const nodejsFashionStoreLesson: Lesson = {
     {
       title: "Backend: the Product model",
       description:
-        "Sizes are an embedded array: each size has its own stock. A custom validator makes sure the sub-category belongs to the category " +
+        "Sizes are an embedded variants array: each variant ({ label: \"M\", stock }) has its own stock. We call them variants, not sizes, so the same order code works for any store; variantType: \"Size\" tells the UI what to call them. A custom validator makes sure the sub-category belongs to the category " +
         "(no \"men's dresses\"). A pre(\"validate\") hook checks price ≤ MRP and stores discountPercent, so we can sort by it.",
       files: [{ file: "backend/src/models/product.model.js", language: "js", code: productModelSrc }],
     },
@@ -786,10 +786,10 @@ export const nodejsFashionStoreLesson: Lesson = {
     {
       title: "Frontend: sizes, quantity and the price summary",
       description:
-        "SizeSelector disables sold-out sizes. QuantityStepper never goes below 1 or above the stock. OrderSummary is shared by the bag, checkout and order pages.",
+        "VariantSelector shows the sizes and disables sold-out ones. It is written for any kind of variant (size, colour…), not just sizes. QuantityStepper never goes below 1 or above the stock. OrderSummary is shared by the bag, checkout and order pages.",
       files: [
-        { file: "frontend/src/components/SizeSelector/SizeSelector.tsx", language: "tsx", code: sizeSelectorSrc },
-        { file: "frontend/src/components/SizeSelector/SizeSelector.module.css", language: "css", code: sizeSelectorCssSrc },
+        { file: "frontend/src/components/VariantSelector/VariantSelector.tsx", language: "tsx", code: variantSelectorSrc },
+        { file: "frontend/src/components/VariantSelector/VariantSelector.module.css", language: "css", code: variantSelectorCssSrc },
         { file: "frontend/src/components/QuantityStepper/QuantityStepper.tsx", language: "tsx", code: quantityStepperSrc },
         { file: "frontend/src/components/OrderSummary/OrderSummary.tsx", language: "tsx", code: orderSummarySrc },
       ],
@@ -834,7 +834,7 @@ export const nodejsFashionStoreLesson: Lesson = {
     {
       title: "Frontend: bag, checkout and order confirmation",
       description:
-        "Checkout validates with the same messages as the server, sends only ids, sizes and quantities, and empties the bag only after a 201. " +
+        "Checkout validates with the same messages as the server, sends only ids, variants and quantities, and empties the bag only after a 201. " +
         "On a 409 the server's message is shown and the bag is kept. The order page loads the order from the API, so a refresh still works.",
       files: [
         { file: "frontend/src/pages/BagPage/BagPage.tsx", language: "tsx", code: bagPageSrc },
@@ -871,7 +871,7 @@ export const nodejsFashionStoreLesson: Lesson = {
       "Add product photos: an images array of URLs on Product, shown in ProductImage when present.",
       "Use a MongoDB transaction for placeOrder (needs a replica set or Atlas) instead of the manual release().",
       "Add login (see the Authentication & RBAC lesson) and a \"My orders\" page.",
-      "Next project: a multi-category marketplace (electronics, gadgets, clothing) with sellers and reviews.",
+      "Next project: the Marketplace lesson, an Amazon-style store for electronics, gadgets, clothing and home, with priced variants and reviews.",
     ],
   },
 };

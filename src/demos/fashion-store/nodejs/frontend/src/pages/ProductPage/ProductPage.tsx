@@ -6,8 +6,8 @@ import { Alert } from "../../components/Alert/Alert";
 import { Button } from "../../components/Button/Button";
 import { PriceTag } from "../../components/PriceTag/PriceTag";
 import { ProductImage } from "../../components/ProductImage/ProductImage";
-import { SizeSelector } from "../../components/SizeSelector/SizeSelector";
 import { StatusMessage } from "../../components/StatusMessage/StatusMessage";
+import { VariantSelector } from "../../components/VariantSelector/VariantSelector";
 import { useApi } from "../../hooks/useApi";
 import type { Product } from "../../types/catalog";
 import styles from "./ProductPage.module.css";
@@ -39,8 +39,8 @@ function ProductView({ product }: { product: Product }) {
   const [size, setSize] = useState<string | null>(null);
   const [message, setMessage] = useState<{ kind: "error" | "added"; text: string } | null>(null);
 
-  const stock = product.sizes.find((entry) => entry.size === size)?.stock ?? 0;
-  const soldOut = product.sizes.every((entry) => entry.stock === 0);
+  const stock = product.variants.find((variant) => variant.label === size)?.stock ?? 0;
+  const soldOut = product.variants.every((variant) => variant.stock === 0);
   const category = findCategory(product.category);
 
   function handleAdd() {
@@ -49,7 +49,7 @@ function ProductView({ product }: { product: Product }) {
       return;
     }
     const maxQuantity = Math.min(stock, catalog.maxQuantityPerItem);
-    const inBag = items.find((item) => item.productId === product.id && item.size === size)?.quantity ?? 0;
+    const inBag = items.find((item) => item.productId === product.id && item.variant === size)?.quantity ?? 0;
     if (inBag >= maxQuantity) {
       setMessage({ kind: "error", text: `You already have the most you can buy of size ${size} in your bag.` });
       return;
@@ -62,7 +62,8 @@ function ProductView({ product }: { product: Product }) {
       brand: product.brand,
       colourHex: product.colour.hex,
       subCategory: product.subCategory,
-      size,
+      variantType: product.variantType,
+      variant: size,
       price: product.price,
       mrp: product.mrp,
       maxQuantity,
@@ -91,8 +92,9 @@ function ProductView({ product }: { product: Product }) {
         <h2 className={styles.label}>
           Select size <span>· Colour: {product.colour.name}</span>
         </h2>
-        <SizeSelector
-          sizes={product.sizes}
+        <VariantSelector
+          variantType={product.variantType}
+          variants={product.variants}
           selected={size}
           onSelect={(next) => {
             setSize(next);

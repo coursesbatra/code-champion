@@ -1,7 +1,14 @@
 /**
  * The store's fixed catalog structure: one place for categories, sub-categories, sizes and sort options.
- * The models, the query parser and GET /api/categories all read from here.
+ * The models, the query parser and GET /api/catalog all read from here.
  */
+
+/** Shown in the header, footer and home page: the frontend never hard-codes the store's name. */
+export const STORE = {
+  name: "Threadline",
+  headline: "Fresh styles for everyone",
+  tagline: "Shop men, women and kids.",
+};
 
 const ADULT_SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
 const KIDS_SIZES = ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"];
@@ -10,34 +17,37 @@ export const CATEGORIES = [
   {
     id: "men",
     name: "Men",
+    icon: "🧔",
     sizes: ADULT_SIZES,
     subCategories: [
-      { id: "t-shirts", name: "T-shirts" },
-      { id: "shirts", name: "Shirts" },
-      { id: "jeans", name: "Jeans" },
-      { id: "jackets", name: "Jackets" },
+      { id: "t-shirts", name: "T-shirts", icon: "👕" },
+      { id: "shirts", name: "Shirts", icon: "👔" },
+      { id: "jeans", name: "Jeans", icon: "👖" },
+      { id: "jackets", name: "Jackets", icon: "🧥" },
     ],
   },
   {
     id: "women",
     name: "Women",
+    icon: "👩",
     sizes: ADULT_SIZES,
     subCategories: [
-      { id: "tops", name: "Tops" },
-      { id: "dresses", name: "Dresses" },
-      { id: "kurtas", name: "Kurtas" },
-      { id: "jeans", name: "Jeans" },
+      { id: "tops", name: "Tops", icon: "👚" },
+      { id: "dresses", name: "Dresses", icon: "👗" },
+      { id: "kurtas", name: "Kurtas", icon: "🥻" },
+      { id: "jeans", name: "Jeans", icon: "👖" },
     ],
   },
   {
     id: "kids",
     name: "Kids",
+    icon: "🧒",
     sizes: KIDS_SIZES,
     subCategories: [
-      { id: "t-shirts", name: "T-shirts" },
-      { id: "shirts", name: "Shirts" },
-      { id: "dresses", name: "Dresses" },
-      { id: "shorts", name: "Shorts" },
+      { id: "t-shirts", name: "T-shirts", icon: "👕" },
+      { id: "shirts", name: "Shirts", icon: "👔" },
+      { id: "dresses", name: "Dresses", icon: "👗" },
+      { id: "shorts", name: "Shorts", icon: "🩳" },
     ],
   },
 ];

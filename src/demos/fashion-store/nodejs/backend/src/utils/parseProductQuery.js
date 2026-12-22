@@ -48,7 +48,7 @@ export function parseProductQuery(query) {
   const size = readString(query.size);
   if (size) {
     if (!ALL_SIZES.includes(size)) throw new HttpError(400, `Unknown size "${size}".`);
-    filter.sizes = { $elemMatch: { size, stock: { $gt: 0 } } }; // only products with that size in stock
+    filter.variants = { $elemMatch: { label: size, stock: { $gt: 0 } } }; // only products with that size in stock
   }
 
   const minPrice = readPositiveInt(query.minPrice, "minPrice");

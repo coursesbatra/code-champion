@@ -30,23 +30,25 @@ export function BagPage() {
         <h1 className={styles.title}>My bag · {items.length} {items.length === 1 ? "item" : "items"}</h1>
         <ul className={styles.list}>
           {items.map((item) => (
-            <li key={`${item.productId}-${item.size}`} className={styles.item}>
+            <li key={`${item.productId}-${item.variant}`} className={styles.item}>
               <ProductImage size="sm" subCategory={item.subCategory} colourHex={item.colourHex} alt={item.name} />
               <div className={styles.details}>
                 <Link to={`/product/${item.slug}`} className={styles.brand}>
                   {item.brand}
                 </Link>
                 <p className={styles.name}>{item.name}</p>
-                <p className={styles.size}>Size: {item.size}</p>
+                <p className={styles.variant}>
+                  {item.variantType}: {item.variant}
+                </p>
                 <PriceTag price={item.price} mrp={item.mrp} />
               </div>
               <div className={styles.controls}>
                 <QuantityStepper
                   value={item.quantity}
                   max={item.maxQuantity}
-                  onChange={(quantity) => setQuantity(item.productId, item.size, quantity)}
+                  onChange={(quantity) => setQuantity(item.productId, item.variant, quantity)}
                 />
-                <button type="button" className={styles.remove} onClick={() => removeItem(item.productId, item.size)}>
+                <button type="button" className={styles.remove} onClick={() => removeItem(item.productId, item.variant)}>
                   Remove
                 </button>
               </div>

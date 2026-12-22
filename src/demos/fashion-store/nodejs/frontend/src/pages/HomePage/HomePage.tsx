@@ -8,9 +8,7 @@ import type { ProductPage } from "../../types/catalog";
 import { formatPrice } from "../../utils/formatPrice";
 import styles from "./HomePage.module.css";
 
-const CATEGORY_ICONS: Record<string, string> = { men: "🧔", women: "👩", kids: "🧒" };
-
-/** Hero, the three categories with quick links, and the biggest discounts right now. */
+/** Hero, the categories with quick links, and the biggest discounts right now. Store text and icons come from the API. */
 export function HomePage() {
   const { catalog } = useCatalog();
   const deals = useApi<ProductPage>("/products?sort=discount&limit=4");
@@ -18,9 +16,9 @@ export function HomePage() {
   return (
     <>
       <section className={styles.hero}>
-        <h1>Fresh styles for everyone</h1>
+        <h1>{catalog.store.headline}</h1>
         <p>
-          Shop men, women and kids. Free delivery on orders from {formatPrice(catalog.delivery.freeFrom)}.
+          {catalog.store.tagline} Free delivery on orders from {formatPrice(catalog.delivery.freeFrom)}.
         </p>
       </section>
 
@@ -28,7 +26,7 @@ export function HomePage() {
         {catalog.categories.map((category) => (
           <div key={category.id} className={styles.category}>
             <Link to={`/shop/${category.id}`} className={styles.categoryTitle}>
-              <span aria-hidden="true">{CATEGORY_ICONS[category.id]}</span> {category.name}
+              <span aria-hidden="true">{category.icon}</span> {category.name}
             </Link>
             <div className={styles.chips}>
               {category.subCategories.map((sub) => (

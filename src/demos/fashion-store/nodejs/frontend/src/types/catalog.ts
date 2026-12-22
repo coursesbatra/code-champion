@@ -3,24 +3,28 @@ export type CategoryId = "men" | "women" | "kids";
 export interface SubCategory {
   id: string;
   name: string;
+  icon: string;
 }
 
 export interface Category {
   id: CategoryId;
   name: string;
+  icon: string;
   sizes: string[];
   subCategories: SubCategory[];
 }
 
 /** GET /api/catalog: the store's structure and rules, loaded once when the app starts. */
 export interface Catalog {
+  store: { name: string; headline: string; tagline: string };
   categories: Category[];
   delivery: { freeFrom: number; fee: number };
   maxQuantityPerItem: number;
 }
 
-export interface SizeStock {
-  size: string;
+/** One option of a product (here: a size) and how many pieces are left. */
+export interface Variant {
+  label: string;
   stock: number;
 }
 
@@ -36,7 +40,8 @@ export interface Product {
   mrp: number;
   discountPercent: number;
   colour: { name: string; hex: string };
-  sizes: SizeStock[];
+  variantType: string; // "Size"
+  variants: Variant[];
   rating: number;
   ratingCount: number;
   createdAt: string;

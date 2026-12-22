@@ -13,7 +13,8 @@ export interface OrderItem {
   brand: string;
   colourHex: string;
   subCategory: string;
-  size: string;
+  variantType: string;
+  variant: string;
   quantity: number;
   price: number;
   mrp: number;
@@ -32,8 +33,8 @@ export interface Order {
   createdAt: string;
 }
 
-/** What the browser sends: only ids, sizes and quantities. The server looks up the prices. */
+/** What the browser sends: only ids, variants and quantities. The server looks up the prices. */
 export interface PlaceOrderInput {
   customer: Customer;
-  items: { productId: string; size: string; quantity: number }[];
+  items: { productId: string; variant: string; quantity: number }[];
 }

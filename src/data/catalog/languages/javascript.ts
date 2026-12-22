@@ -97,6 +97,13 @@ export const javascript: LanguageDefinition = {
           lessonPath: "/learn/nodejs/fashion-store",
         },
         {
+          title: "Marketplace (E-commerce)",
+          description: "Electronics, gadgets, clothing and home in one store: priced variants, brand and rating filters, specs and reviews.",
+          level: "Advanced",
+          status: "ready",
+          lessonPath: "/learn/nodejs/marketplace",
+        },
+        {
           title: "Authentication & RBAC",
           description: "Register, login, JWT access + refresh tokens, logout, and roles for user, manager and admin.",
           level: "Advanced",

@@ -38,7 +38,7 @@ export function OrderPage() {
 
         <ul className={styles.items}>
           {order.items.map((item) => (
-            <li key={`${item.product}-${item.size}`}>
+            <li key={`${item.product}-${item.variant}`}>
               <ProductImage size="sm" subCategory={item.subCategory} colourHex={item.colourHex} alt={item.name} />
               <div>
                 <Link to={`/product/${item.slug}`} className={styles.brand}>
@@ -46,7 +46,7 @@ export function OrderPage() {
                 </Link>
                 <p>{item.name}</p>
                 <p className={styles.muted}>
-                  Size {item.size} · Qty {item.quantity} · {formatPrice(item.price * item.quantity)}
+                  {item.variantType} {item.variant} · Qty {item.quantity} · {formatPrice(item.price * item.quantity)}
                 </p>
               </div>
             </li>

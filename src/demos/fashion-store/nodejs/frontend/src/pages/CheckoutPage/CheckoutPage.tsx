@@ -21,7 +21,7 @@ function validate(customer: Customer): string {
   return "";
 }
 
-/** Delivery address + summary. Sends only ids, sizes and quantities: the server decides the prices. */
+/** Delivery address + summary. Sends only ids, variants and quantities: the server decides the prices. */
 export function CheckoutPage() {
   const { items, totals, clear } = useCart();
   const navigate = useNavigate();
@@ -48,7 +48,7 @@ export function CheckoutPage() {
     try {
       const order = await orderApi.place({
         customer,
-        items: items.map(({ productId, size, quantity }) => ({ productId, size, quantity })),
+        items: items.map(({ productId, variant, quantity }) => ({ productId, variant, quantity })),
       });
       navigate(`/orders/${order.id}`, { replace: true, state: { justPlaced: true } });
       clear(); // only after the server said 201: a failed order keeps the bag

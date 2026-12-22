@@ -6,7 +6,7 @@ import styles from "./ProductCard.module.css";
 
 /** One product in a grid. The whole card links to the product page. */
 export function ProductCard({ product }: { product: Product }) {
-  const soldOut = product.sizes.every((entry) => entry.stock === 0);
+  const soldOut = product.variants.every((variant) => variant.stock === 0);
   const ratings = product.ratingCount >= 1000 ? `${(product.ratingCount / 1000).toFixed(1)}k` : product.ratingCount;
 
   return (

@@ -74,6 +74,14 @@ export const projects: Project[] = [
     status: "ready",
   },
   {
+    id: "marketplace",
+    languageId: "nodejs",
+    title: "Marketplace: React + Express + MongoDB",
+    description: "An Amazon-style store for electronics, gadgets, clothing and home: priced variants, brand and rating filters, specs, reviews, cart and orders.",
+    level: "Advanced",
+    status: "ready",
+  },
+  {
     id: "auth-rbac",
     languageId: "nodejs",
     title: "Authentication & RBAC: React + Express + MongoDB",

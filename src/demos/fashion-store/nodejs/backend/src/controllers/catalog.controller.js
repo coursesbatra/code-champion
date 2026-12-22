@@ -1,13 +1,14 @@
-import { CATEGORIES, DELIVERY_FEE, FREE_DELIVERY_FROM, MAX_QUANTITY_PER_ITEM } from "../constants/catalog.js";
+import { CATEGORIES, DELIVERY_FEE, FREE_DELIVERY_FROM, MAX_QUANTITY_PER_ITEM, STORE } from "../constants/catalog.js";
 import * as productService from "../services/product.service.js";
 import { parseProductQuery } from "../utils/parseProductQuery.js";
 
 // Controllers only handle HTTP: read the request, call the service, send the response.
 // Express 5 passes errors from async functions to the error handler automatically.
 
-/** GET /api/catalog: categories, their sub-categories and sizes, and the delivery rules. */
+/** GET /api/catalog: the store, its categories and sub-categories, and the delivery rules. */
 export function getCatalog(req, res) {
   res.json({
+    store: STORE,
     categories: CATEGORIES,
     delivery: { freeFrom: FREE_DELIVERY_FROM, fee: DELIVERY_FEE },
     maxQuantityPerItem: MAX_QUANTITY_PER_ITEM,

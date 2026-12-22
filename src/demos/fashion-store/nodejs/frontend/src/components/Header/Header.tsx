@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.brand}>
-        Threadline
+        {catalog.store.name}
       </Link>
       <nav className={styles.nav} aria-label="Categories">
         {catalog.categories.map((category) => (

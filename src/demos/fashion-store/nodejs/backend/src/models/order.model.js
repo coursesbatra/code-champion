@@ -12,7 +12,8 @@ const orderItemSchema = new mongoose.Schema(
     brand: { type: String, required: true },
     colourHex: { type: String, required: true },
     subCategory: { type: String, required: true },
-    size: { type: String, required: true },
+    variantType: { type: String, required: true }, // e.g. "Size"
+    variant: { type: String, required: true }, // e.g. "M"
     quantity: { type: Number, required: true, min: 1 },
     price: { type: Number, required: true },
     mrp: { type: Number, required: true },

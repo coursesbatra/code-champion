@@ -6,11 +6,12 @@ export interface CartItem {
   brand: string;
   colourHex: string;
   subCategory: string;
-  size: string;
+  variantType: string; // "Size", "Storage", "Colour"...
+  variant: string; // "M", "256 GB", "Black"...
   price: number;
   mrp: number;
   quantity: number;
-  /** The most the customer may pick: the size's stock, capped by the store's per-item limit. */
+  /** The most the customer may pick: the variant's stock, capped by the store's per-item limit. */
   maxQuantity: number;
 }
 

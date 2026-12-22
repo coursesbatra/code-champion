@@ -6,8 +6,8 @@ export interface CartContextValue {
   count: number; // total pieces, for the bag badge
   totals: CartTotals;
   addItem: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
-  setQuantity: (productId: string, size: string, quantity: number) => void;
-  removeItem: (productId: string, size: string) => void;
+  setQuantity: (productId: string, variant: string, quantity: number) => void;
+  removeItem: (productId: string, variant: string) => void;
   clear: () => void;
 }
 

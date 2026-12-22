@@ -1,15 +1,5 @@
+import { useCatalog } from "../../catalog/useCatalog";
 import styles from "./ProductImage.module.css";
-
-const ICONS: Record<string, string> = {
-  "t-shirts": "👕",
-  shirts: "👔",
-  tops: "👚",
-  jeans: "👖",
-  jackets: "🧥",
-  dresses: "👗",
-  kurtas: "🥻",
-  shorts: "🩳",
-};
 
 interface ProductImageProps {
   subCategory: string;
@@ -23,6 +13,7 @@ interface ProductImageProps {
  * A real store stores image URLs (from a CDN) on the product; this keeps the project free of image hosting.
  */
 export function ProductImage({ subCategory, colourHex, alt, size = "md" }: ProductImageProps) {
+  const { subCategoryIcon } = useCatalog(); // each sub-category's icon comes from GET /api/catalog
   return (
     <div
       className={`${styles.image} ${styles[size]}`}
@@ -30,7 +21,7 @@ export function ProductImage({ subCategory, colourHex, alt, size = "md" }: Produ
       role="img"
       aria-label={alt}
     >
-      <span className={styles.icon}>{ICONS[subCategory] ?? "🛍️"}</span>
+      <span className={styles.icon}>{subCategoryIcon(subCategory)}</span>
     </div>
   );
 }

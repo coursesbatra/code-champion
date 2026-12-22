@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 import { ALL_SIZES, CATEGORY_IDS, findCategory } from "../constants/catalog.js";
 
-/** One size of a product and how many pieces are left. Stock is tracked per size. */
-const sizeSchema = new mongoose.Schema(
+/** One variant of a product (here: a size) and how many pieces are left. Stock is tracked per variant. */
+const variantSchema = new mongoose.Schema(
   {
-    size: { type: String, required: true, enum: ALL_SIZES },
+    label: { type: String, required: true, enum: ALL_SIZES },
     stock: { type: Number, required: true, min: [0, "Stock cannot be negative."] },
   },
   { _id: false },
@@ -35,9 +35,10 @@ const productSchema = new mongoose.Schema(
       name: { type: String, required: true },
       hex: { type: String, required: true, match: /^#[0-9a-fA-F]{6}$/ },
     },
-    sizes: {
-      type: [sizeSchema],
-      validate: { validator: (sizes) => sizes.length > 0, message: "A product needs at least one size." },
+    variantType: { type: String, default: "Size" }, // what a variant is called in the UI: "Size: M"
+    variants: {
+      type: [variantSchema],
+      validate: { validator: (variants) => variants.length > 0, message: "A product needs at least one size." },
     },
     rating: { type: Number, min: 0, max: 5, default: 0 },
     ratingCount: { type: Number, min: 0, default: 0 },

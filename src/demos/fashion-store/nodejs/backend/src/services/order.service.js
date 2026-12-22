@@ -5,43 +5,51 @@ import { Product } from "../models/product.model.js";
 import { HttpError } from "../utils/HttpError.js";
 
 /**
- * Checks the bag sent by the browser: shape only (ids, sizes, quantities).
+ * Checks the bag sent by the browser: shape only (ids, variants, quantities).
+ * A variant is what the shopper picked: a size ("M"), a storage option ("256 GB"), a colour...
  * Prices are NOT read from the request: the browser could send any price.
  */
 function readItems(items) {
   if (!Array.isArray(items) || items.length === 0) throw new HttpError(400, "Your bag is empty.");
   if (items.length > 20) throw new HttpError(400, "An order can have at most 20 different items.");
 
-  // The same product + size twice becomes one line with the quantities added up.
+  // The same product + variant twice becomes one line with the quantities added up.
   const lines = new Map();
   for (const item of items) {
-    const { productId, size, quantity } = item ?? {};
+    const { productId, variant, quantity } = item ?? {};
     if (!mongoose.isObjectIdOrHexString(productId)) throw new HttpError(400, "Every item needs a valid productId.");
-    if (typeof size !== "string" || size === "") throw new HttpError(400, "Every item needs a size.");
+    if (typeof variant !== "string" || variant === "") throw new HttpError(400, "Every item needs a variant (e.g. a size).");
     if (!Number.isInteger(quantity) || quantity < 1) throw new HttpError(400, "Quantity must be a whole number of 1 or more.");
 
-    const key = `${productId}:${size}`;
+    const key = `${productId}:${variant}`;
     const total = (lines.get(key)?.quantity ?? 0) + quantity;
     if (total > MAX_QUANTITY_PER_ITEM) {
-      throw new HttpError(400, `You can buy at most ${MAX_QUANTITY_PER_ITEM} of one item in one size.`);
+      throw new HttpError(400, `You can buy at most ${MAX_QUANTITY_PER_ITEM} of one item in one variant.`);
     }
-    lines.set(key, { productId, size, quantity: total });
+    lines.set(key, { productId, variant, quantity: total });
   }
   return [...lines.values()];
 }
 
-/** Takes `quantity` pieces of one size out of stock, but only if enough are left (one atomic update). */
-async function reserve({ productId, size, quantity }) {
+/** Takes `quantity` pieces of one variant out of stock, but only if enough are left (one atomic update). */
+async function reserve({ productId, variant, quantity }) {
   const result = await Product.updateOne(
-    { _id: productId, sizes: { $elemMatch: { size, stock: { $gte: quantity } } } },
-    { $inc: { "sizes.$.stock": -quantity } },
+    { _id: productId, variants: { $elemMatch: { label: variant, stock: { $gte: quantity } } } },
+    { $inc: { "variants.$.stock": -quantity } },
   );
   return result.modifiedCount === 1;
 }
 
 /** Puts pieces back, e.g. when a later item in the same order is sold out. */
-async function release({ productId, size, quantity }) {
-  await Product.updateOne({ _id: productId, "sizes.size": size }, { $inc: { "sizes.$.stock": quantity } });
+async function release({ productId, variant, quantity }) {
+  await Product.updateOne({ _id: productId, "variants.label": variant }, { $inc: { "variants.$.stock": quantity } });
+}
+
+/** "Only 2 left of X in size M." / "X is sold out in storage 256 GB." */
+function stockMessage(product, line) {
+  const left = product.variants.find((entry) => entry.label === line.variant).stock;
+  const where = `in ${product.variantType.toLowerCase()} ${line.variant}`;
+  return left > 0 ? `Only ${left} left of ${product.name} ${where}.` : `${product.name} is sold out ${where}.`;
 }
 
 /** Pure maths, easy to test: the same rules the bag page shows. */
@@ -55,7 +63,7 @@ export function calculateTotals(items) {
 /**
  * PLACE ORDER
  * 1. check the bag's shape  2. load the real products and prices  3. validate the whole order
- * 4. reserve stock, size by size  5. save. If anything fails after step 4 starts, the reserved stock is put back.
+ * 4. reserve stock, variant by variant  5. save. If anything fails after step 4 starts, the reserved stock is put back.
  */
 export async function placeOrder({ customer, items }) {
   if (typeof customer !== "object" || customer === null) {
@@ -69,8 +77,9 @@ export async function placeOrder({ customer, items }) {
   const orderItems = lines.map((line) => {
     const product = byId.get(line.productId);
     if (!product) throw new HttpError(404, "A product in your bag is no longer available.");
-    if (!product.sizes.some((entry) => entry.size === line.size)) {
-      throw new HttpError(400, `${product.name} is not sold in size ${line.size}.`);
+    const variant = product.variants.find((entry) => entry.label === line.variant);
+    if (!variant) {
+      throw new HttpError(400, `${product.name} is not sold in ${product.variantType.toLowerCase()} ${line.variant}.`);
     }
     return {
       product: product._id,
@@ -79,10 +88,13 @@ export async function placeOrder({ customer, items }) {
       brand: product.brand,
       colourHex: product.colour.hex,
       subCategory: product.subCategory,
-      size: line.size,
+      variantType: product.variantType,
+      variant: line.variant,
       quantity: line.quantity,
-      price: product.price, // from the database, never from the request
-      mrp: product.mrp,
+      // From the database, never from the request. A variant may have its own price (256 GB costs more);
+      // if it doesn't (clothing sizes), the product's price is used.
+      price: variant.price ?? product.price,
+      mrp: variant.mrp ?? product.mrp,
     };
   });
 
@@ -94,14 +106,7 @@ export async function placeOrder({ customer, items }) {
   try {
     for (const line of lines) {
       if (!(await reserve(line))) {
-        const product = byId.get(line.productId);
-        const left = product.sizes.find((entry) => entry.size === line.size).stock;
-        throw new HttpError(
-          409,
-          left > 0
-            ? `Only ${left} left of ${product.name} in size ${line.size}.`
-            : `${product.name} is sold out in size ${line.size}.`,
-        );
+        throw new HttpError(409, stockMessage(byId.get(line.productId), line));
       }
       reserved.push(line);
     }

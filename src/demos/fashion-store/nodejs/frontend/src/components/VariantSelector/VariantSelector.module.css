@@ -1,10 +1,10 @@
-.sizes {
+.options {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.size {
+.option {
   min-width: 52px;
   height: 52px;
   padding: 0 10px;
@@ -15,7 +15,7 @@
   cursor: pointer;
 }
 
-.size:hover:not(:disabled) {
+.option:hover:not(:disabled) {
   border-color: #0f766e;
 }
 
@@ -25,7 +25,7 @@
   color: #0f766e;
 }
 
-.size:disabled {
+.option:disabled {
   color: #cbd5e1;
   text-decoration: line-through;
   cursor: not-allowed;
