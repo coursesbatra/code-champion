@@ -15,6 +15,6 @@
     "types": ["vite/client"]
   },
   "include": ["src"],
-  // Angular demos need @angular/* (not installed here). Lessons show them as text through ?raw imports.
-  "exclude": ["src/demos/**/angular"]
+  // Angular and Next.js demos need @angular/* or next + pg (not installed here). Lessons show them as text through ?raw imports.
+  "exclude": ["src/demos/**/angular", "src/demos/**/nextjs"]
 }

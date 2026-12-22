@@ -5,7 +5,7 @@ import type { LanguageDefinition } from "../types";
 export const javascript: LanguageDefinition = {
   id: "javascript",
   name: "JavaScript",
-  tagline: "Frontend and backend: React, Angular, Node.js.",
+  tagline: "Frontend and backend: React, Angular, Next.js, Node.js.",
   logo: devicon("javascript/javascript-original.svg"),
   color: "#eab308",
   stacks: [
@@ -36,6 +36,36 @@ export const javascript: LanguageDefinition = {
           level: "Beginner",
           status: "ready",
           lessonPath: "/learn/angular/crud",
+        },
+      ],
+    },
+    {
+      id: "nextjs",
+      frontend: tech.nextjs,
+      backend: null,
+      description: "Next.js on its own: the React framework with server rendering, data saved in the browser.",
+      projects: [
+        {
+          title: "CRUD Task Manager",
+          description: "Create, read, update and delete tasks in Next.js. Data is saved in the browser, safely for server rendering.",
+          level: "Beginner",
+          status: "ready",
+          lessonPath: "/learn/nextjs/crud",
+        },
+      ],
+    },
+    {
+      id: "nextjs-fullstack",
+      frontend: tech.nextjs,
+      backend: tech.nextjsApi,
+      description: "Full-stack in one app: React pages and the API live in the same Next.js project.",
+      projects: [
+        {
+          title: "CRUD Task Manager + PostgreSQL",
+          description: "One Next.js app: route handlers for the API, Server Components for the page, PostgreSQL for the data.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/nextjs/crud-fullstack",
         },
       ],
     },

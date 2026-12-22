@@ -35,6 +35,22 @@ export const projects: Project[] = [
   },
   {
     id: "crud",
+    languageId: "nextjs",
+    title: "CRUD Task Manager",
+    description: "Create, read, update and delete tasks in Next.js. No backend yet: data is saved in the browser.",
+    level: "Beginner",
+    status: "ready",
+  },
+  {
+    id: "crud-fullstack",
+    languageId: "nextjs",
+    title: "CRUD Task Manager: Next.js + PostgreSQL",
+    description: "One Next.js app for the pages and the API: route handlers, Server Components and PostgreSQL.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
+    id: "crud",
     languageId: "nodejs",
     title: "CRUD API: React + Express",
     description: "Build a REST API with Express 5 + PostgreSQL and connect the React task manager to it.",

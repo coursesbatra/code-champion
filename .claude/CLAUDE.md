@@ -7,7 +7,7 @@ through guided lessons, hints, practice exercises, and friendly code reviews.
 The home page (`/`) is **Learn by project**. The catalog (languages, stacks, project list) is public; lessons, OOP, standards and status codes
 are for paying members (see "Members, login and encrypted lessons" below).
 
-In learn by project, the learner picks a **language** (parent: React, Node.js, Java, Python), then a
+In learn by project, the learner picks a **language** (parent: React, Angular, Next.js, Node.js, Java, Python), then a
 **project** under it (sub-project, e.g. CRUD), and goes through a 7-section lesson:
 What is it? → Prerequisites → How it flows (animated) → HLD & scenarios → LLD (UML class + sequence diagrams) → Set-up →
 Walkthrough → Try it live.
