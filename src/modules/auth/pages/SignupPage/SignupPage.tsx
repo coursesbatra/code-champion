@@ -163,7 +163,6 @@ export function SignupPage() {
                   />
                   <span className={styles.planLabel}>{p.label}</span>
                   <span className={styles.planPrice}>{formatMoney(p.price, currency)}</span>
-                  <span className={styles.planMonthly}>{formatMoney(p.price / p.months, currency)} / month</span>
                 </label>
               ))}
             </fieldset>
