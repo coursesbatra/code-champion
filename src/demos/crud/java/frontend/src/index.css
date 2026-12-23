@@ -1,0 +1,14 @@
+/* Page-wide styles only. Each component styles itself with its own .module.css file. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 16px;
+  background: #f1f5f9;
+  font-family: system-ui, sans-serif;
+}
