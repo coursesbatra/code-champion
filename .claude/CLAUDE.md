@@ -9,8 +9,8 @@ are for paying members (see "Members, login and encrypted lessons" below).
 
 In learn by project, the learner picks a **language** (parent: React, Angular, Next.js, Node.js, Java, Python), then a
 **project** under it (sub-project, e.g. CRUD), and goes through a 7-section lesson:
-What is it? → Prerequisites → How it flows (animated) → HLD & scenarios → LLD (UML class + sequence diagrams) → Set-up →
-Walkthrough → Try it live.
+What is it? → Prerequisites → Set-up → Try it live → Walkthrough → How it flows (animated) → HLD & scenarios →
+LLD (UML class + sequence diagrams). The tab order lives in `LESSON_SECTIONS` (`src/types/lesson.ts`).
 
 ## Folder structure
 ```
