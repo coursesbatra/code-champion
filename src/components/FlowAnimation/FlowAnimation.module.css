@@ -11,11 +11,19 @@
   gap: 6px;
 }
 
+.canvas {
+  overflow-x: auto;
+  padding-top: 4px;
+}
+
+/* Never wider than 960px (text stays a normal size on big screens), never narrower than 620px (stays readable on phones). */
 .svg {
   display: block;
   width: 100%;
+  min-width: 620px;
+  max-width: 960px;
   height: auto;
-  margin: 4px 0;
+  margin: 4px auto;
   overflow: visible;
 }
 

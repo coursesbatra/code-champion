@@ -166,12 +166,12 @@ export interface Lesson {
 export const LESSON_SECTIONS = [
   { id: "what", label: "What is it?", icon: "💡" },
   { id: "prerequisites", label: "Prerequisites", icon: "🧰" },
+  { id: "setup", label: "Set-up", icon: "⚙️" },
+  { id: "demo", label: "Try it live", icon: "🚀" },
+  { id: "walkthrough", label: "Walkthrough", icon: "🚶" },
   { id: "flow", label: "How it flows", icon: "🎬" },
   { id: "hld", label: "HLD & scenarios", icon: "🏗️" },
   { id: "lld", label: "LLD", icon: "🧩" },
-  { id: "setup", label: "Set-up", icon: "⚙️" },
-  { id: "walkthrough", label: "Walkthrough", icon: "🚶" },
-  { id: "demo", label: "Try it live", icon: "🚀" },
 ] as const;
 
 export type LessonSectionId = (typeof LESSON_SECTIONS)[number]["id"];

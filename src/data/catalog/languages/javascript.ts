@@ -5,7 +5,7 @@ import type { LanguageDefinition } from "../types";
 export const javascript: LanguageDefinition = {
   id: "javascript",
   name: "JavaScript",
-  tagline: "Frontend and backend: React, Angular, Node.js.",
+  tagline: "Frontend and backend: React, Angular, Next.js, Node.js.",
   logo: devicon("javascript/javascript-original.svg"),
   color: "#eab308",
   stacks: [
@@ -40,6 +40,36 @@ export const javascript: LanguageDefinition = {
       ],
     },
     {
+      id: "nextjs",
+      frontend: tech.nextjs,
+      backend: null,
+      description: "Next.js on its own: the React framework with server rendering, data saved in the browser.",
+      projects: [
+        {
+          title: "CRUD Task Manager",
+          description: "Create, read, update and delete tasks in Next.js. Data is saved in the browser, safely for server rendering.",
+          level: "Beginner",
+          status: "ready",
+          lessonPath: "/learn/nextjs/crud",
+        },
+      ],
+    },
+    {
+      id: "nextjs-fullstack",
+      frontend: tech.nextjs,
+      backend: tech.nextjsApi,
+      description: "Full-stack in one app: React pages and the API live in the same Next.js project.",
+      projects: [
+        {
+          title: "CRUD Task Manager + PostgreSQL",
+          description: "One Next.js app: route handlers for the API, Server Components for the page, PostgreSQL for the data.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/nextjs/crud-fullstack",
+        },
+      ],
+    },
+    {
       id: "react-node",
       frontend: tech.react,
       backend: tech.node,
@@ -58,6 +88,20 @@ export const javascript: LanguageDefinition = {
           level: "Intermediate",
           status: "ready",
           lessonPath: "/learn/nodejs/crud-mongodb",
+        },
+        {
+          title: "Fashion Store (E-commerce)",
+          description: "A clothing shop for Men, Women and Kids: filters, sizes with stock, a bag, checkout and orders on MongoDB.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/nodejs/fashion-store",
+        },
+        {
+          title: "Marketplace (E-commerce)",
+          description: "Electronics, gadgets, clothing and home in one store: priced variants, brand and rating filters, specs and reviews.",
+          level: "Advanced",
+          status: "ready",
+          lessonPath: "/learn/nodejs/marketplace",
         },
         {
           title: "Authentication & RBAC",
