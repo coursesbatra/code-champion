@@ -69,8 +69,9 @@ const USER_HEADERS = [
   "phone",
   "remarks", // anything the user wrote on the sign-up form
 ];
-/** price: empty = the plan is not offered on the sign-up form (you can still give it from the admin panel). */
-const PLAN_HEADERS = ["plan", "months", "label", "price"];
+/** price: empty = the plan is not offered on the sign-up form (you can still give it from the admin panel).
+ * original_price: optional, e.g. 2500: shown struck through next to the price. Only when higher than price; nobody pays it. */
+const PLAN_HEADERS = ["plan", "months", "label", "price", "original_price"];
 const DEFAULT_PLANS = [
   ["3M", 3, "3 months", 4.99],
   ["6M", 6, "6 months", 7.99],
@@ -93,6 +94,7 @@ const DEFAULT_SETTINGS = [
   ["upi_id", "surbhidua20.sd-1@okaxis", "UPI ID shown under the QR code"],
   ["payment_qr_url", "/payment-qr.png", "QR code image: a path on the website (public/ folder) or an https:// link"],
   ["whatsapp_link", "https://chat.whatsapp.com/CvC7zwWaqKY7bZwGNOTsZx?s=cl&p=a&iam=2", "https:// invite link of the WhatsApp group where users send the payment screenshot"],
+  ["topmate_course", "Ultimate Job Switch Course", "Course sold on Topmate: its buyers can choose \"Already bought …\" on the sign-up form"],
 ];
 const AUDIT_HEADERS = ["time", "admin", "action", "user", "details"];
 
@@ -216,7 +218,7 @@ function lessonKey_(body) {
 // ───────────────────────────── Sign-up actions (public) ─────────────────────────────
 
 /**
- * {} → { open, currency, plans: [{ plan, months, label, price }], payment: { upiId, qrUrl, whatsappLink } }
+ * {} → { open, currency, plans: [{ plan, months, label, price, originalPrice }], payment: { upiId, qrUrl, whatsappLink }, courseName }
  * The plans with a price, and where to pay, for the sign-up form.
  */
 function signupOptions_() {
@@ -225,6 +227,7 @@ function signupOptions_() {
     open: settings.signupOpen,
     currency: settings.currency,
     payment: settings.payment,
+    courseName: settings.courseName,
     plans: readPlans_().filter(function (p) {
       return p.price !== null;
     }),
@@ -237,7 +240,9 @@ function quote_(body) {
 }
 
 /**
- * { firstName, lastName, email, phone, password, plan, code?, remarks? } → { email, planLabel, total, currency }
+ * { firstName, lastName, email, phone, password, plan, code?, remarks?, courseAccess? } → { email, planLabel, total, currency }
+ * courseAccess: true = already bought the course on Topmate: saved with an empty plan and 0 to pay. Check their Topmate
+ * payment before activating them.
  * Called when the user presses Confirm on the payment screen. Creates the user with status "pending":
  * they can log in once you set the status to "active" (after checking the payment).
  */
@@ -267,7 +272,7 @@ function signup_(body) {
   let quote;
   withLock_(function () {
     if (findUser_(email)) throw new ApiError("EMAIL_TAKEN", "An account with this email already exists. Log in instead.");
-    quote = priceQuote_(body.plan, body.code); // inside the lock, so max_uses can't be passed by two sign-ups at once
+    quote = body.courseAccess === true ? courseAccessQuote_() : priceQuote_(body.plan, body.code); // inside the lock, so max_uses can't be passed by two sign-ups at once
     appendUser_({
       email: email,
       first_name: asText_(firstName),
@@ -290,14 +295,21 @@ function signup_(body) {
   });
   cache.put("signups", String(signups + 1), 3600);
 
-  audit_("website", "sign up", email, quote.plan + ", " + formatMoney_(quote.total, quote.currency) +
-    (quote.code ? " with code " + quote.code : "") + ", waiting for payment");
+  audit_("website", "sign up", email, body.courseAccess === true
+    ? "already bought " + settings.courseName + " on Topmate, waiting for verification"
+    : quote.plan + ", " + formatMoney_(quote.total, quote.currency) +
+      (quote.code ? " with code " + quote.code : "") + ", waiting for payment");
   return {
     email: email,
     planLabel: quote.label,
     total: quote.total,
     currency: quote.currency,
   };
+}
+
+/** Sign-up of someone who already bought the course on Topmate: no plan and nothing to pay. */
+function courseAccessQuote_() {
+  return { plan: "", label: "", price: 0, discount: 0, total: 0, currency: readSettings_().currency, code: "" };
 }
 
 /** The price of a plan with an optional discount code. Throws if the plan isn't for sale or the code doesn't apply. */
@@ -674,7 +686,7 @@ function readTable_(sheetName, defaultHeaders, defaultRows) {
   });
 }
 
-/** [{ plan, months, label, price }]; price is null when the cell is empty (not sold on the sign-up form). */
+/** [{ plan, months, label, price, originalPrice }]; originalPrice is null unless higher than price. price is null when the cell is empty (not sold on the sign-up form). */
 function readPlans_() {
   return readTable_(SHEET_PLANS, PLAN_HEADERS, DEFAULT_PLANS)
     .filter(function (r) {
@@ -687,6 +699,7 @@ function readPlans_() {
         months: Number(r.months),
         label: String(r.label || r.plan),
         price: price !== null && price >= 0 ? price : null,
+        originalPrice: price !== null && Number(r.original_price) > price ? roundMoney_(Number(r.original_price)) : null,
       };
     });
 }
@@ -729,7 +742,7 @@ function useDiscount_(code) {
   }
 }
 
-/** { currency, signupOpen, payment: { upiId, qrUrl, whatsappLink } } from the Settings tab (key / value rows). */
+/** { currency, signupOpen, courseName, payment: { upiId, qrUrl, whatsappLink } } from the Settings tab (key / value rows). */
 function readSettings_() {
   const values = {};
   readTable_(SHEET_SETTINGS, SETTINGS_HEADERS, DEFAULT_SETTINGS).forEach(function (r) {
@@ -745,6 +758,7 @@ function readSettings_() {
   return {
     currency: String(get("currency")).trim().toUpperCase(),
     signupOpen: asBoolean_(get("signup_open"), true),
+    courseName: String(get("topmate_course")).trim(),
     payment: {
       upiId: String(get("upi_id") || "").trim(),
       qrUrl: String(get("payment_qr_url") || "").trim(),
@@ -934,7 +948,9 @@ function setupSheets() {
       if (known) plans.getRange(r + 1, planIndex.price).setValue(known[3]);
     }
   }
-  plans.getRange(2, headerIndex_(plans).price, plans.getMaxRows() - 1).setNumberFormat("0.00");
+  ["price", "original_price"].forEach(function (h) {
+    plans.getRange(2, headerIndex_(plans)[h], plans.getMaxRows() - 1).setNumberFormat("0.00");
+  });
 
   const discounts = book.getSheetByName(SHEET_DISCOUNTS) || book.insertSheet(SHEET_DISCOUNTS);
   const newDiscountsTab = discounts.getLastRow() === 0;
@@ -1113,7 +1129,8 @@ function selectedUser_() {
  * Editing the Users sheet by hand:
  *   pick a plan     → start_date = today (if empty), expiry_date calculated, created_at = now (if empty)
  *   change the date → expiry_date recalculated
- *   status → active  → start_date = today (if empty, e.g. a user who signed up and just paid), expiry_date calculated
+ *   status → active  → start_date = today (if empty, e.g. a user who signed up and just paid), expiry_date calculated;
+ *                      no plan yet (bought the course on Topmate) → gets the first plan of the Plans tab
  */
 function onEdit(e) {
   const sheet = e.range.getSheet();
@@ -1123,7 +1140,15 @@ function onEdit(e) {
   const activated = column === index.status && String(e.range.getValue()).trim().toLowerCase() === "active";
   if (column !== index.plan && column !== index.start_date && !activated) return;
   const row = e.range.getRow();
-  const months = planMonths_(String(sheet.getRange(row, index.plan).getValue()).trim().toUpperCase());
+  let plan = String(sheet.getRange(row, index.plan).getValue()).trim().toUpperCase();
+  if (!plan && activated) {
+    const first = readPlans_()[0];
+    if (first) {
+      plan = first.plan;
+      sheet.getRange(row, index.plan).setValue(plan);
+    }
+  }
+  const months = planMonths_(plan);
   if (!months) return;
 
   let start = asDate_(sheet.getRange(row, index.start_date).getValue());

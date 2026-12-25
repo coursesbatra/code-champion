@@ -33,6 +33,8 @@ export interface Plan {
   label: string;
   /** From the Plans tab; null = not offered on the sign-up form. */
   price: number | null;
+  /** The old, higher price, shown struck through; null or missing = no slashed price. */
+  originalPrice?: number | null;
 }
 
 /** What the admin form sends to adminSaveUser. */
@@ -64,6 +66,8 @@ export interface SignupOptions {
   currency: string;
   payment: PaymentDetails;
   plans: (Plan & { price: number })[];
+  /** Course sold on Topmate, for "Already bought … from Topmate". Missing on an older backend. */
+  courseName?: string;
 }
 
 /** quote: a plan's price with an optional discount code, worked out by the backend. */
@@ -88,6 +92,8 @@ export interface SignupInput {
   plan: string;
   code: string;
   remarks: string;
+  /** True: already bought the course on Topmate, so no plan and nothing to pay. */
+  courseAccess: boolean;
 }
 
 export interface SignupResult {

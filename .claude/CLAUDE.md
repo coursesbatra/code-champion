@@ -49,6 +49,8 @@ src/                        # The learning website (React + TypeScript + Vite), 
 - `/signup`: visitors fill in their details (with phone and remarks), pick a plan (price from the Plans tab) and can
   apply a discount code (Discounts tab). "Continue to payment" opens a dialog (UPI QR, WhatsApp group); only Confirm
   saves the user, with status `pending`. They can log in once the admin sets it to `active` after checking the payment.
+  Or they choose "Already bought <course> from Topmate" (`courseAccess`): no plan, 0 to pay, the admin checks Topmate.
+  The course name is `topmate_course` in the Settings tab.
   Currency, sign-up on/off, UPI ID, QR image (`public/payment-qr.png` by default) and WhatsApp link are in the
   Settings tab. No payment provider is connected.
 - `.env.local` (never committed): `VITE_APPS_SCRIPT_URL` (web app URL) and `LESSON_KEY` (32 bytes, base64).
