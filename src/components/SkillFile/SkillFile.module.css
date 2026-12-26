@@ -5,6 +5,13 @@
   background: var(--subtle);
 }
 
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
 .label {
   color: var(--primary);
   font-size: 12px;

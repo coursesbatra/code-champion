@@ -21,7 +21,7 @@ export function DemoSection({ lesson }: { lesson: Lesson }) {
 
       {skill && (
         <>
-          <h3>Build it with Claude Code</h3>
+          <h3>Build it with AI</h3>
           <SkillFile skill={skill} />
         </>
       )}

@@ -1,6 +1,6 @@
 import type { Lesson } from "../../types/lesson";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/marketplace-nodejs/SKILL.md?raw";
 
 // Backend: demos/marketplace/nodejs/backend
@@ -925,14 +925,13 @@ export const nodejsMarketplaceLesson: Lesson = {
   // 7. Try it live
   demo: {
     intro:
-      "Use the Claude Code skill below to build the full marketplace (backend + frontend) in your own folder. It asks for your MongoDB " +
+      "Use the skill below (with Claude Code or GitHub Copilot) to build the full marketplace (backend + frontend) in your own folder. It asks for your MongoDB " +
       "connection string, writes every file following this lesson's design, and tells you the commands to start it.",
     screenshots: [],
     skill: {
       name: "marketplace-nodejs",
       description:
         "Asks for your MongoDB URI (no installs), then builds the Express + Mongoose API with departments, priced variants, filters, reviews and stock-safe orders, and the React store with filters in the URL, product page, cart, checkout and order pages.",
-      installPath: ".claude/skills/marketplace-nodejs/",
       content: skillSrc,
     },
     nextSteps: [

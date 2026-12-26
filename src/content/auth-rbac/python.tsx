@@ -2,7 +2,7 @@ import type { Lesson } from "../../types/lesson";
 
 import { AUTH_FRONTEND_TREE, authCurlTests, authFrontendClasses, authFrontendSteps, authScenarios } from "./shared";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/auth-rbac-python/SKILL.md?raw";
 
 // Backend code: demos/auth-rbac/python/backend
@@ -605,13 +605,12 @@ ${AUTH_FRONTEND_TREE}`,
   // 7. Try it live
   demo: {
     intro:
-      "Use the Claude Code skill below to build the full project (FastAPI backend + React frontend) in your own folder, then log in with each role.",
+      "Use the skill below (with Claude Code or GitHub Copilot) to build the full project (FastAPI backend + React frontend) in your own folder, then log in with each role.",
     screenshots: [],
     skill: {
       name: "auth-rbac-python",
       description:
         "Asks for your PostgreSQL URL and the first admin, generates the token secrets, then sets up the FastAPI API with uv and the React app, and checks every role.",
-      installPath: ".claude/skills/auth-rbac-python/",
       content: skillSrc,
     },
     nextSteps: [

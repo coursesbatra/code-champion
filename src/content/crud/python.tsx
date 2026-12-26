@@ -2,7 +2,7 @@ import type { Lesson } from "../../types/lesson";
 
 import { crudCurlTests, crudFrontendClasses, crudFrontendSteps, crudScenarios, crudScreenshots } from "./shared";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-python/SKILL.md?raw";
 
 // Backend code: demos/crud/python/backend
@@ -596,13 +596,12 @@ export const pythonCrudLesson: Lesson = {
   demo: {
     intro:
       "The finished app looks exactly like the React-only version, but every task now lives in PostgreSQL behind a Python API. " +
-      "Use the Claude Code skill below to build the full project (backend + frontend) in your own folder.",
+      "Use the skill below (with Claude Code or GitHub Copilot) to build the full project (backend + frontend) in your own folder.",
     screenshots: crudScreenshots("{id}"),
     skill: {
       name: "crud-python",
       description:
         "Asks for your PostgreSQL URL (no Docker or installs), then sets up the FastAPI backend with uv and the React frontend, following the lesson's design, and tests every endpoint.",
-      installPath: ".claude/skills/crud-python/",
       content: skillSrc,
     },
     nextSteps: [
