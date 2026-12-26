@@ -251,7 +251,29 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    width: 125px;
+}
+
+/* Log in and Sign up: the same size, always on one line. */
+.guest > a {
+    box-sizing: border-box;
+    min-width: 80px;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .guest {
+        gap: 6px;
+    }
+
+    .guest > a {
+        min-width: 60px;
+        height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
 }
 
 .signup {

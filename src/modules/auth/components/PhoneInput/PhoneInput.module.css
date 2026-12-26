@@ -1,0 +1,67 @@
+.field {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.field:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* The real <select> lies invisibly over "+91 ▾": the open list shows full names, the closed one only the code. */
+.country {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 12px;
+  border-right: 1px solid var(--border);
+  font-weight: 400;
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.country select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.country select option {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.country:focus-within {
+  border-radius: 7px 0 0 7px;
+  background: var(--primary-soft);
+}
+
+.field input.number {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+/* The ring is on the whole field (above), not on the number alone. */
+.field input.number:focus {
+  outline: none;
+}

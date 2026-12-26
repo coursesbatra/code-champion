@@ -51,6 +51,8 @@
 }
 
 .actions {
+  flex-shrink: 0;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -67,5 +69,21 @@
 @media (max-width: 767.98px) {
   .intro {
     display: none;
+  }
+}
+
+/* Small phones: a tighter header, so the brand and the buttons fit on one line. */
+@media (max-width: 480px) {
+  .header {
+    gap: 8px;
+    padding: 12px 3%;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .actions {
+    gap: 8px;
   }
 }
