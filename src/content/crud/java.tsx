@@ -1,8 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
-import { crudCurlTests, crudFrontendClasses, crudFrontendSteps, crudScenarios, crudScreenshots } from "./shared";
+import { CRUD_FRONTEND_ENV, crudCurlTests, crudFrontendClasses, crudScenarios, crudScreenshots } from "./shared";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-java/SKILL.md?raw";
 
 // Backend code: demos/crud/java/backend
@@ -19,7 +19,22 @@ import serviceSrc from "../../demos/crud/java/backend/src/main/java/com/example/
 import controllerSrc from "../../demos/crud/java/backend/src/main/java/com/example/tasks/controller/TaskController.java?raw";
 import corsSrc from "../../demos/crud/java/backend/src/main/java/com/example/tasks/config/CorsConfig.java?raw";
 
-// Frontend: the shared React app (demos/crud/frontend), see ./shared.ts
+// Frontend code: demos/crud/java/frontend (this project's own React app, complete on its own)
+import indexHtmlSrc from "../../demos/crud/java/frontend/index.html?raw";
+import mainSrc from "../../demos/crud/java/frontend/src/main.tsx?raw";
+import indexCssSrc from "../../demos/crud/java/frontend/src/index.css?raw";
+import appSrc from "../../demos/crud/java/frontend/src/App.tsx?raw";
+import taskTypeSrc from "../../demos/crud/java/frontend/src/types/task.ts?raw";
+import taskApiSrc from "../../demos/crud/java/frontend/src/services/taskApi.ts?raw";
+import useTasksSrc from "../../demos/crud/java/frontend/src/hooks/useTasks.ts?raw";
+import buttonSrc from "../../demos/crud/java/frontend/src/components/Button/Button.tsx?raw";
+import buttonCssSrc from "../../demos/crud/java/frontend/src/components/Button/Button.module.css?raw";
+import taskFormSrc from "../../demos/crud/java/frontend/src/components/TaskForm/TaskForm.tsx?raw";
+import taskFormCssSrc from "../../demos/crud/java/frontend/src/components/TaskForm/TaskForm.module.css?raw";
+import taskListSrc from "../../demos/crud/java/frontend/src/components/TaskList/TaskList.tsx?raw";
+import taskListCssSrc from "../../demos/crud/java/frontend/src/components/TaskList/TaskList.module.css?raw";
+import taskAppSrc from "../../demos/crud/java/frontend/src/components/TaskApp/TaskApp.tsx?raw";
+import taskAppCssSrc from "../../demos/crud/java/frontend/src/components/TaskApp/TaskApp.module.css?raw";
 
 const BACKEND_ENV = `DATABASE_URL=jdbc:postgresql://localhost:5432/crud_db
 DATABASE_USERNAME=crud
@@ -64,7 +79,7 @@ export const javaCrudLesson: Lesson = {
       "Save data in PostgreSQL with Spring Data JPA (entity, repository, transactions)",
       "Validate input with Bean Validation (@Valid, @NotBlank) and return proper status codes (201, 204, 400, 404)",
       "Send every error in one JSON format with @RestControllerAdvice",
-      "Connect the same React app to it, with no frontend changes at all",
+      "Build the React frontend that calls it, with loading and error states",
     ],
     statusCodes: [200, 201, 204, 400, 404, 500],
   },
@@ -72,8 +87,8 @@ export const javaCrudLesson: Lesson = {
   // 2. Prerequisites
   prerequisites: [
     {
-      name: "The React-only CRUD lesson",
-      why: "We reuse its frontend. This lesson only replaces where the data is stored.",
+      name: "React basics (components, props, useState, useEffect)",
+      why: "This lesson builds the whole React frontend too, step by step. The React-only CRUD lesson is a good warm-up, but you don't need its files.",
     },
     {
       name: "Java 21 (JDK)",
@@ -167,7 +182,7 @@ export const javaCrudLesson: Lesson = {
     layers: [
       {
         name: "Frontend: React (port 5173)",
-        description: "The same app as the Node.js and FastAPI lessons: nothing changes.",
+        description: "The Task Manager UI. It only talks to the API through taskApi.ts.",
         items: ["TaskApp", "TaskForm", "TaskList", "useTasks", "taskApi.ts"],
       },
       {
@@ -413,7 +428,7 @@ export const javaCrudLesson: Lesson = {
       { name: "spring-boot-starter-data-jpa", kind: "dependency", why: "Backend: entities, repositories and transactions (Hibernate)" },
       { name: "spring-boot-starter-validation", kind: "dependency", why: "Backend: @Valid, @NotBlank and @Size on request bodies" },
       { name: "postgresql", kind: "dependency", why: "Backend: the JDBC driver that connects to PostgreSQL" },
-      { name: "react, react-dom, vite, typescript", kind: "dependency", why: "Frontend: same as the React-only lesson; fetch is built in, nothing extra" },
+      { name: "react, react-dom, vite, typescript", kind: "dependency", why: "Frontend: the Vite react-ts template; fetch is built in, nothing extra" },
     ],
     databaseNote: (
       <>
@@ -450,7 +465,7 @@ export const javaCrudLesson: Lesson = {
       title: "Plan the folders",
       description:
         "One folder for each app. The backend follows the HLD layers: one Java package per layer. " +
-        "The frontend is the same React app as the Node.js and FastAPI lessons.",
+        "The frontend is a complete React app: entry files, one folder per component, a hook for the logic and one API client.",
       files: [
         {
           file: "Folder structure",
@@ -471,13 +486,21 @@ export const javaCrudLesson: Lesson = {
 │           ├── exception/HttpError.java, GlobalExceptionHandler.java
 │           ├── service/TaskService.java
 │           └── controller/TaskController.java
-└── frontend/                         # React app (shared with the other backends)
-    ├── src/
-    │   ├── types/task.ts
-    │   ├── services/taskApi.ts       # NEW: replaces taskStorage.ts
-    │   ├── hooks/useTasks.ts         # Now async, with loading + error
-    │   └── components/               # Button, TaskForm, TaskList, TaskApp
-    └── .env`,
+└── frontend/                         # from npm create vite (react-ts)
+    ├── index.html                    # The one HTML page: <div id="root">
+    ├── .env                          # VITE_API_URL
+    └── src/
+        ├── main.tsx                  # Starts React inside #root
+        ├── index.css                 # Page-wide styles only
+        ├── App.tsx                   # Root component
+        ├── types/task.ts             # Task and TaskInput
+        ├── services/taskApi.ts       # The only file that calls the API
+        ├── hooks/useTasks.ts         # CRUD logic + loading + error
+        └── components/
+            ├── Button/               # Button.tsx + Button.module.css
+            ├── TaskForm/             # Add and edit form
+            ├── TaskList/             # Shows tasks, Edit / Delete
+            └── TaskApp/              # Puts everything together`,
         },
       ],
     },
@@ -562,20 +585,103 @@ export const javaCrudLesson: Lesson = {
       files: [{ file: "Terminal", language: "bash", code: crudCurlTests("400") }],
       tip: "On Windows PowerShell, use curl.exe instead of curl, or test the same requests in Postman / Thunder Client.",
     },
-    ...crudFrontendSteps("./mvnw spring-boot:run"),
+    {
+      title: "Frontend: clean up the Vite template and set the API URL",
+      description:
+        "npm create vite made a demo page. Delete src/App.css and the src/assets/ folder. Then create frontend/.env: " +
+        "it tells the app where the Spring Boot API runs.",
+      files: [{ file: "frontend/.env", language: "ini", code: CRUD_FRONTEND_ENV }],
+      tip: "Vite only exposes variables that start with VITE_ to your React code. Restart npm run dev after changing .env.",
+    },
+    {
+      title: "Frontend: the entry files (index.html, main.tsx, index.css)",
+      description:
+        "The browser loads index.html, which loads main.tsx. main.tsx finds <div id=\"root\"> and renders <App />. " +
+        "Replace the template's main.tsx and index.css with these: index.css only holds page-wide styles.",
+      files: [
+        { file: "frontend/index.html", language: "html", code: indexHtmlSrc },
+        { file: "frontend/src/main.tsx", language: "tsx", code: mainSrc },
+        { file: "frontend/src/index.css", language: "css", code: indexCssSrc },
+      ],
+      tip: "StrictMode runs effects twice in development to catch bugs, so you may see GET /api/tasks twice in DevTools. That's normal.",
+    },
+    {
+      title: "Frontend: the Task type",
+      description: "The same shape as TaskResponse in Java. The database creates the id (1, 2, 3...), so it is a number.",
+      files: [{ file: "frontend/src/types/task.ts", language: "ts", code: taskTypeSrc }],
+    },
+    {
+      title: "Frontend: the API client",
+      description:
+        "taskApi.ts is the only file that knows the API URL. One request() helper handles JSON, " +
+        "the server's { message } errors and the case where the server is not running.",
+      files: [{ file: "frontend/src/services/taskApi.ts", language: "ts", code: taskApiSrc }],
+    },
+    {
+      title: "Frontend: the useTasks hook (all CRUD logic)",
+      description:
+        "The hook loads tasks from the server, waits for each API call, and only updates state when the server says OK. " +
+        "It also exposes loading and error for the UI.",
+      files: [{ file: "frontend/src/hooks/useTasks.ts", language: "ts", code: useTasksSrc }],
+      tip: "We update state only after the server succeeds, so the screen never shows a task that wasn't saved.",
+    },
+    {
+      title: "Frontend: one reusable Button",
+      description: "Every button in the app uses this component, with three looks: primary, secondary and danger.",
+      files: [
+        { file: "frontend/src/components/Button/Button.tsx", language: "tsx", code: buttonSrc },
+        { file: "frontend/src/components/Button/Button.module.css", language: "css", code: buttonCssSrc },
+      ],
+    },
+    {
+      title: "Frontend: TaskForm (create and edit)",
+      description:
+        "One form for both actions: empty to add a task, pre-filled to edit one. It checks the title like the server does, " +
+        "so the user sees mistakes before any request is sent.",
+      files: [
+        { file: "frontend/src/components/TaskForm/TaskForm.tsx", language: "tsx", code: taskFormSrc },
+        { file: "frontend/src/components/TaskForm/TaskForm.module.css", language: "css", code: taskFormCssSrc },
+      ],
+    },
+    {
+      title: "Frontend: TaskList (read, update, delete)",
+      description: "Shows every task with a checkbox, Edit and Delete. The task being edited turns into a TaskForm.",
+      files: [
+        { file: "frontend/src/components/TaskList/TaskList.tsx", language: "tsx", code: taskListSrc },
+        { file: "frontend/src/components/TaskList/TaskList.module.css", language: "css", code: taskListCssSrc },
+      ],
+    },
+    {
+      title: "Frontend: TaskApp and App (put it together)",
+      description:
+        "TaskApp connects useTasks to the form and the list, and shows \"Loading tasks…\" and a red error box. " +
+        "App.tsx just renders TaskApp.",
+      files: [
+        { file: "frontend/src/components/TaskApp/TaskApp.tsx", language: "tsx", code: taskAppSrc },
+        { file: "frontend/src/components/TaskApp/TaskApp.module.css", language: "css", code: taskAppCssSrc },
+        { file: "frontend/src/App.tsx", language: "tsx", code: appSrc },
+      ],
+    },
+    {
+      title: "Run both apps and test every scenario",
+      description:
+        "Keep the backend running (./mvnw spring-boot:run in backend/), start the frontend in another terminal, and open http://localhost:5173. " +
+        "Go through the HLD scenarios, then stop the backend and refresh to see the error message.",
+      command: "cd frontend\nnpm run dev",
+      tip: "Open DevTools (F12) → Network to watch each request: method, URL, status code and JSON response.",
+    },
   ],
 
   // 7. Try it live
   demo: {
     intro:
       "The finished app looks exactly like the React-only version, but every task now lives in PostgreSQL behind a Spring Boot API. " +
-      "Use the Claude Code skill below to build the full project (backend + frontend) in your own folder.",
+      "Use the skill below (with Claude Code or GitHub Copilot) to build the full project (backend + frontend) in your own folder.",
     screenshots: crudScreenshots("{id}"),
     skill: {
       name: "crud-java",
       description:
         "Asks for your PostgreSQL URL (no Docker or installs), then sets up the Spring Boot API and the React frontend, following the lesson's design, and tests every endpoint.",
-      installPath: ".claude/skills/crud-java/",
       content: skillSrc,
     },
     nextSteps: [

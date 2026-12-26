@@ -22,6 +22,31 @@
   gap: 18px;
 }
 
+/* ── How to join (radio buttons) ── */
+
+.join {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.join label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.join input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 5px 0 0;
+  accent-color: var(--primary);
+}
+
 /* ── Plans ── */
 
 .plans {
@@ -33,6 +58,7 @@
   border: none;
 }
 
+.join legend,
 .plans legend,
 .code > label {
   margin-bottom: 6px;
@@ -80,7 +106,17 @@
   font-weight: 700;
 }
 
+.planPrice s {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
 .planPrice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
   font-size: 22px;
   font-weight: 800;
 }
@@ -126,6 +162,11 @@
 
 .grid textarea {
   resize: vertical;
+}
+
+.phone {
+  display: grid;
+  gap: 6px;
 }
 
 .wide {

@@ -1,0 +1,30 @@
+.option {
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.summary {
+  padding: 14px 18px;
+  cursor: pointer;
+}
+
+.name {
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+.bestFor {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.steps {
+  margin: 0;
+  padding: 4px 18px 14px 40px;
+}
+
+.steps li {
+  margin: 10px 0;
+}

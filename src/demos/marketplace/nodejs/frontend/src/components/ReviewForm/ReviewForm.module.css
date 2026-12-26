@@ -1,0 +1,44 @@
+.form {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.form h3 {
+  margin: 0 0 10px;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.star {
+  border: none;
+  background: none;
+  color: #cbd5e1;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.on {
+  color: #f59e0b;
+}
+
+.comment {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.comment textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}

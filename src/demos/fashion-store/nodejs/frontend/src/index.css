@@ -1,0 +1,12 @@
+/* Page background and font only. All component styles live in their own CSS Modules. */
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f8fafc;
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+}
+
+a {
+  color: inherit;
+}

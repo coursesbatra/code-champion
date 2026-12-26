@@ -6,8 +6,8 @@ description: Sets up and builds a full-stack CRUD Task Manager with a Java Sprin
 # CRUD Task Manager: React + Java (Spring Boot) + PostgreSQL
 
 Build two apps in one folder: a Spring Boot REST API (`backend/`) that stores tasks in PostgreSQL, and
-the React Task Manager (`frontend/`) that calls it. The frontend is the same app as the Node.js and FastAPI
-CRUD lessons: the API keeps the same contract, so not one frontend line changes.
+the React Task Manager (`frontend/`) that calls it. The project is complete on its own: write every frontend file
+(`index.html`, `main.tsx`, `index.css`, `App.tsx`, all components), never ask the user to copy files from another lesson.
 
 ## 1. Ask first
 
@@ -101,6 +101,7 @@ crud-app/
 │           ├── service/TaskService.java      # @Service @Transactional(readOnly = true); writes @Transactional
 │           └── controller/TaskController.java  # @RestController @RequestMapping("/api"), incl. /health
 └── frontend/
+    ├── index.html                            # <div id="root">, loads /src/main.tsx
     ├── .env                                  # VITE_API_URL=http://localhost:8000/api
     └── src/  types/task.ts, services/taskApi.ts, hooks/useTasks.ts,
               components/{Button,TaskForm,TaskList,TaskApp}, App.tsx, main.tsx, index.css
@@ -141,7 +142,8 @@ crud-app/
 5. Create the frontend from `crud-app/`:
    - run `npm create vite@latest frontend -- --template react-ts`, then `npm install`
    - delete `src/App.css` and `src/assets/`
-   - write the files
+   - replace `src/main.tsx`, `src/index.css` and `src/App.tsx`, then write the other files
+     (types → services → hooks → Button → TaskForm → TaskList → TaskApp)
    - run `npm run build` (it must pass) and `npm run dev`
 
 ## 7. Verify

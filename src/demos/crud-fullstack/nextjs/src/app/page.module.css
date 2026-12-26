@@ -1,0 +1,7 @@
+.loading {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #64748b;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}

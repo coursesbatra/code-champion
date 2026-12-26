@@ -29,12 +29,11 @@ export interface Flow {
   steps: FlowStep[];
 }
 
-/** The one Claude Code skill file (SKILL.md) that builds this project. One project = one skill. */
+/** The one skill file (SKILL.md) that builds this project, for Claude Code or GitHub Copilot. One project = one skill. */
 export interface SkillInfo {
+  /** Also the folder name: SKILL.md goes in ".claude/skills/<name>/" or ".github/skills/<name>/". */
   name: string;
   description: string;
-  /** Where SKILL.md goes in the learner's project, e.g. ".claude/skills/crud-react-only/". */
-  installPath: string;
   /** Full content of SKILL.md. */
   content: string;
 }
@@ -100,6 +99,20 @@ export interface Lld {
   decisions: { principle: string; how: string }[];
 }
 
+/** Different ways to install the lesson's database. The learner follows one option. */
+export interface DatabaseInstall {
+  title: string;
+  intro: string;
+  options: {
+    name: string;
+    /** Who this way is for, e.g. "Windows · includes pgAdmin". */
+    bestFor: string;
+    /** `language` is for the command block (default: terminal). */
+    steps: { text: string; command?: string; language?: string; link?: { label: string; url: string } }[];
+  }[];
+  troubleshooting: { problem: string; fix: string }[];
+}
+
 /** Every lesson follows the same sections, in this order. LLD is optional (shown only when set). */
 export interface Lesson {
   title: string;
@@ -148,13 +161,15 @@ export interface Lesson {
     commands: { label: string; command: string }[];
     /** Short "how to get the database" message (e.g. Docker or a Windows install), shown above the commands. */
     databaseNote?: ReactNode;
+    /** Step-by-step ways to install the database, shown before the commands. Use this or databaseNote. */
+    databaseInstall?: DatabaseInstall;
     note?: string;
   };
 
   // 6. Walkthrough
   walkthrough: WalkthroughStep[];
 
-  // 7. Try it live: screenshots of the finished app + the Claude Code skill that builds it
+  // 7. Try it live: screenshots of the finished app + the skill that builds it
   demo?: {
     intro: string;
     screenshots: Image[];
@@ -166,12 +181,12 @@ export interface Lesson {
 export const LESSON_SECTIONS = [
   { id: "what", label: "What is it?", icon: "💡" },
   { id: "prerequisites", label: "Prerequisites", icon: "🧰" },
+  { id: "setup", label: "Set-up", icon: "⚙️" },
+  { id: "demo", label: "Try it live", icon: "🚀" },
+  { id: "walkthrough", label: "Walkthrough", icon: "🚶" },
   { id: "flow", label: "How it flows", icon: "🎬" },
   { id: "hld", label: "HLD & scenarios", icon: "🏗️" },
   { id: "lld", label: "LLD", icon: "🧩" },
-  { id: "setup", label: "Set-up", icon: "⚙️" },
-  { id: "walkthrough", label: "Walkthrough", icon: "🚶" },
-  { id: "demo", label: "Try it live", icon: "🚀" },
 ] as const;
 
 export type LessonSectionId = (typeof LESSON_SECTIONS)[number]["id"];

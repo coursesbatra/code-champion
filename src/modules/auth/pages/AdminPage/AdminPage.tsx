@@ -184,7 +184,7 @@ export function AdminPage() {
                         {u.email}
                         {u.phone && <span className={styles.phone}>{u.phone}</span>}
                       </td>
-                      <td>{u.planLabel}</td>
+                      <td>{u.planLabel || (u.status === "pending" ? "Topmate course" : "–")}</td>
                       <td>
                         {u.amountDue === null ? "–" : formatMoney(u.amountDue, currency)}
                         {u.discountCode && <span className={styles.code}> · {u.discountCode}</span>}

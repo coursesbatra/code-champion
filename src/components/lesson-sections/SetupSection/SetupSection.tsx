@@ -1,5 +1,6 @@
 import type { Lesson } from "../../../types/lesson";
 import { CodeBlock } from "../../CodeBlock";
+import { DatabaseInstallGuide } from "../../DatabaseInstallGuide";
 import { Badge } from "../../ui/Badge";
 import { DataTable } from "../../ui/DataTable";
 import { Note } from "../../ui/Note";
@@ -7,7 +8,7 @@ import { StepNumber } from "../../ui/StepNumber";
 import styles from "./SetupSection.module.css";
 
 export function SetupSection({ lesson }: { lesson: Lesson }) {
-  const { tools, dependencies, commands, databaseNote, note } = lesson.setup;
+  const { tools, dependencies, commands, databaseNote, databaseInstall, note } = lesson.setup;
 
   return (
     <>
@@ -36,6 +37,8 @@ export function SetupSection({ lesson }: { lesson: Lesson }) {
           dep.why,
         ])}
       />
+
+      {databaseInstall && <DatabaseInstallGuide guide={databaseInstall} />}
 
       <h3>Commands</h3>
       {databaseNote && (

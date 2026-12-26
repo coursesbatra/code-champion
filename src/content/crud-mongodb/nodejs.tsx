@@ -4,7 +4,7 @@ import type { Lesson } from "../../types/lesson";
 import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-mongodb-nodejs/SKILL.md?raw";
 
 // Backend code: demos/crud-mongodb/nodejs/backend
@@ -728,7 +728,7 @@ curl -i -X DELETE http://localhost:8000/api/tasks/<id>`,
   demo: {
     intro:
       "The finished app looks exactly like the React-only version; every task is now a MongoDB document. " +
-      "Use the Claude Code skill below to build the full project (backend + frontend) in your own folder.",
+      "Use the skill below (with Claude Code or GitHub Copilot) to build the full project (backend + frontend) in your own folder.",
     screenshots: [
       {
         src: listScreenshot,
@@ -745,7 +745,6 @@ curl -i -X DELETE http://localhost:8000/api/tasks/<id>`,
       name: "crud-mongodb-nodejs",
       description:
         "Asks for your MongoDB URI (local or Atlas, no Docker or installs), then sets up and builds the Express + Mongoose API and the React frontend, and tests every endpoint.",
-      installPath: ".claude/skills/crud-mongodb-nodejs/",
       content: skillSrc,
     },
     nextSteps: [

@@ -1,0 +1,7 @@
+/* Page background only. Every component keeps its own styles in its own .module.css file. */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 16px;
+  background: #f1f5f9;
+}

@@ -9,6 +9,8 @@ export function devicon(path: string) {
 export const tech = {
   react: { name: "React", logo: devicon("react/react-original.svg") },
   angular: { name: "Angular", logo: devicon("angularjs/angularjs-original.svg") },
+  nextjs: { name: "Next.js", logo: devicon("nextjs/nextjs-original.svg") },
+  nextjsApi: { name: "Next.js route handlers", logo: devicon("nextjs/nextjs-original.svg") },
   node: { name: "Node.js (Express)", logo: devicon("nodejs/nodejs-original.svg") },
   spring: { name: "Spring Boot", logo: devicon("spring/spring-original.svg") },
   fastapi: { name: "FastAPI", logo: devicon("fastapi/fastapi-original.svg") },

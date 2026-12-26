@@ -1,7 +1,7 @@
 export interface Language {
   id: string;
   name: string;
-  category: "Frontend" | "Backend";
+  category: "Frontend" | "Backend" | "Full-stack";
   tagline: string;
   logo: string;
   color: string;
@@ -26,6 +26,14 @@ export const languages: Language[] = [
     tagline: "Build structured apps with components, services and signals.",
     logo: `${DEVICON}/angularjs/angularjs-original.svg`,
     color: "#dd0031",
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    category: "Full-stack",
+    tagline: "Build the pages and the API in one React framework.",
+    logo: `${DEVICON}/nextjs/nextjs-original.svg`,
+    color: "#171717",
   },
   {
     id: "nodejs",

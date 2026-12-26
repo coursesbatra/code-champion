@@ -1,9 +1,10 @@
 import type { Lesson } from "../../types/lesson";
 
+import { postgresInstall } from "./postgresInstall";
 import { crudCurlTests, crudFrontendClasses, crudFrontendSteps, crudScenarios, crudScreenshots } from "./shared";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
-import skillSrc from "../../../.claude/skills/crud-nodejs/SKILL.md?raw";
+// The one skill file that builds this project (read from .claude/skills/).
+import skillSrc from "../../../.claude/skills/crud-nodejs-postgresql/SKILL.md?raw";
 
 // Backend code: demos/crud/nodejs/backend
 import packageJsonSrc from "../../demos/crud/nodejs/backend/package.json?raw";
@@ -26,6 +27,17 @@ const BACKEND_ENV = `PORT=8000
 DATABASE_URL=postgres://crud:crud@localhost:5432/crud_db
 CORS_ORIGIN=http://localhost:5173`;
 
+const USEFUL_SQL = `-- Get all records
+SELECT * FROM public.tasks;
+
+-- Get only first 10 records
+SELECT * FROM public.tasks LIMIT 10;
+
+-- Count total records
+SELECT COUNT(*) FROM public.tasks;
+
+-- Get latest records (if id is sequential)
+SELECT * FROM public.tasks ORDER BY id DESC LIMIT 10;`;
 
 export const nodejsCrudLesson: Lesson = {
   title: "CRUD API with React + Node.js (Express)",
@@ -81,7 +93,7 @@ export const nodejsCrudLesson: Lesson = {
     },
     {
       name: "PostgreSQL 16+ (or Docker)",
-      why: "The database. The easiest way is one Docker command, shown in Set-up.",
+      why: "The database. Set-up shows how to install it, step by step.",
       check: "psql --version",
       link: "https://www.postgresql.org/download/",
     },
@@ -417,23 +429,8 @@ export const nodejsCrudLesson: Lesson = {
       { name: "pg", kind: "dependency", why: "Backend: connect to PostgreSQL and run SQL queries" },
       { name: "react, react-dom, vite, typescript", kind: "dependency", why: "Frontend: same as the React-only lesson; fetch is built in, nothing extra" },
     ],
-    databaseNote: (
-      <>
-        <b>Docker or Windows install: pick one.</b> With Docker, just run command 1. No Docker? Install PostgreSQL on
-        Windows with the{" "}
-        <a href="https://www.postgresql.org/download/windows/" target="_blank" rel="noreferrer">
-          official installer
-        </a>{" "}
-        (keep port 5432), skip command 1, and create the user and database once in SQL Shell (psql):{" "}
-        <code>CREATE USER crud WITH PASSWORD 'crud';</code> <code>CREATE DATABASE crud_db OWNER crud;</code>
-      </>
-    ),
+    databaseInstall: postgresInstall,
     commands: [
-      {
-        label: "Start PostgreSQL with Docker (skip if you installed PostgreSQL yourself)",
-        command:
-          "docker run --name crud-db -e POSTGRES_USER=crud -e POSTGRES_PASSWORD=crud -e POSTGRES_DB=crud_db -p 5432:5432 -d postgres:16",
-      },
       { label: "Create the project folder", command: "mkdir crud-app\ncd crud-app" },
       { label: "Create the backend and install its 3 dependencies", command: "mkdir backend\ncd backend\nnpm init -y\nnpm install express cors pg" },
       { label: "Create the frontend (from the crud-app folder)", command: "npm create vite@latest frontend -- --template react-ts\ncd frontend\nnpm install" },
@@ -493,7 +490,7 @@ export const nodejsCrudLesson: Lesson = {
     {
       title: "Backend: create the .env file",
       description:
-        "Settings that change between computers go here, never in the code. The DATABASE_URL matches the Docker command from Set-up.",
+        "Settings that change between computers go here, never in the code. The DATABASE_URL matches the user and database from Set-up.",
       files: [{ file: "backend/.env", language: "ini", code: BACKEND_ENV }],
       tip: "Add .env and node_modules to a .gitignore file so passwords never end up on GitHub.",
     },
@@ -578,19 +575,27 @@ export const nodejsCrudLesson: Lesson = {
       tip: "On Windows PowerShell, use curl.exe instead of curl, or test the same requests in Postman / Thunder Client.",
     },
     ...crudFrontendSteps("npm run dev"),
+    {
+      title: "Some useful SQL queries",
+      description:
+        "Look inside PostgreSQL to see the tasks your app saved. Connect with psql using the command below " +
+        "(or open the Query Tool in pgAdmin), then run any of these queries.",
+      command: "psql postgres://crud:crud@localhost:5432/crud_db",
+      files: [{ file: "PostgreSQL", language: "sql", code: USEFUL_SQL }],
+      tip: "Using Docker without psql installed? Connect with: docker exec -it crud-db psql -U crud -d crud_db",
+    },
   ],
 
   // 7. Try it live
   demo: {
     intro:
       "The finished app looks exactly like the React-only version, but every task now lives in PostgreSQL. " +
-      "Use the Claude Code skill below to build the full project (backend + frontend) in your own folder.",
+      "Use the skill below (with Claude Code or GitHub Copilot) to build the full project (backend + frontend) in your own folder.",
     screenshots: crudScreenshots(":id"),
     skill: {
-      name: "crud-nodejs",
+      name: "crud-nodejs-postgresql",
       description:
         "Asks for your PostgreSQL URL (no Docker or installs), then sets up and builds the Express API and the React frontend, following the lesson's design, and tests every endpoint.",
-      installPath: ".claude/skills/crud-nodejs/",
       content: skillSrc,
     },
     nextSteps: [

@@ -44,8 +44,8 @@ Netlify (step 4). If the two values are different, members can log in but the le
    Pending / Active / Expired / Rejected Users views, plus `SESSION_SECRET`. You can run it again safely.
 5. **Add yourself as admin.** In the **Users** tab, add a row with your `email`, `status` = `active` and
    `role` = `admin`. Select a cell in that row and run **CodeConfidence → Set password for selected user**.
-6. Check the **Settings** tab: `currency`, `signup_open`, `upi_id`, `payment_qr_url`, `whatsapp_link`.
-   Check prices in the **Plans** tab and codes in the **Discounts** tab. The website reads them on every
+6. Check the **Settings** tab: `currency`, `signup_open`, `upi_id`, `payment_qr_url`, `whatsapp_link`, `topmate_course` (course name in "Already bought … from Topmate").
+   Check prices in the **Plans** tab (`original_price` is optional: a higher old price, shown struck through) and codes in the **Discounts** tab. The website reads them on every
    request, so you can change them at any time without redeploying.
 
 ### Deploy the web app

@@ -1,0 +1,50 @@
+.summary {
+  align-self: start;
+  padding: 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.summary h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.summary dl {
+  margin: 0 0 14px;
+}
+
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 14px;
+}
+
+.summary dd {
+  margin: 0;
+}
+
+.saving {
+  color: #15803d;
+}
+
+.total {
+  margin-top: 6px;
+  padding-top: 10px !important;
+  border-top: 1px solid #e2e8f0;
+  font-weight: 700;
+  font-size: 16px !important;
+}
+
+.hint {
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 13px;
+}
