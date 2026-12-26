@@ -4,7 +4,7 @@ import type { Lesson } from "../../types/lesson";
 import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-nextjs/SKILL.md?raw";
 
 // The walkthrough shows the exact code of the finished project in demos/crud-fullstack/nextjs.
@@ -727,7 +727,7 @@ export const nextjsCrudLesson: Lesson = {
   demo: {
     intro:
       "The finished app looks exactly like the React version (screenshots below), but the list comes from PostgreSQL and " +
-      "the page and the API are one Next.js app. Use the Claude Code skill below to build it in your own folder.",
+      "the page and the API are one Next.js app. Use the skill below (with Claude Code or GitHub Copilot) to build it in your own folder.",
     screenshots: [
       {
         src: listScreenshot,
@@ -744,7 +744,6 @@ export const nextjsCrudLesson: Lesson = {
       name: "crud-nextjs",
       description:
         "Asks for your PostgreSQL URL (no Docker or installs), then creates the Next.js app, writes the route handlers, server code and UI following the lesson's design, and tests every endpoint.",
-      installPath: ".claude/skills/crud-nextjs/",
       content: skillSrc,
     },
     nextSteps: [
