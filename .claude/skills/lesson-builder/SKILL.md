@@ -26,7 +26,7 @@ React / Node.js / Java / Python    CRUD, Auth, ...                What is it? ..
 | 1 | **What is it?**       | Plain-language summary, key terms, the **problem statement**, learning goals, image. |
 | 2 | **Prerequisites**     | Tools and knowledge needed, why each is needed, and a command to check it.          |
 | 3 | **Set-up**            | Tools, every dependency with its purpose, and the exact commands.                    |
-| 4 | **Try it live**       | Screenshots of the finished app + the skill that builds it, for Claude Code or GitHub Copilot (view and copy). |
+| 4 | **Try it live**       | Screenshots of the finished app + the Claude Code skill that builds it (view and copy). |
 | 5 | **Walkthrough**       | Step-by-step build: commands, folder structure, and the code for every file.         |
 | 6 | **How it flows**      | Animated, step-by-step flow diagram (GIF-style) for each operation.                  |
 | 7 | **HLD & scenarios**   | High-level design (layers and components) plus real scenarios from the problem.     |

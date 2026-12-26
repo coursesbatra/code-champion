@@ -1,6 +1,6 @@
 import type { Lesson } from "../../types/lesson";
 
-// The one skill file that builds this project (read from .claude/skills/).
+// The one Claude Code skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/fashion-store-nodejs/SKILL.md?raw";
 
 // Backend: demos/fashion-store/nodejs/backend
@@ -856,13 +856,14 @@ export const nodejsFashionStoreLesson: Lesson = {
   // 7. Try it live
   demo: {
     intro:
-      "Use the skill below (with Claude Code or GitHub Copilot) to build the full store (backend + frontend) in your own folder. It asks for your MongoDB " +
+      "Use the Claude Code skill below to build the full store (backend + frontend) in your own folder. It asks for your MongoDB " +
       "connection string, writes every file following this lesson's design, and tells you the two commands to start it.",
     screenshots: [],
     skill: {
       name: "fashion-store-nodejs",
       description:
         "Asks for your MongoDB URI (no installs), then builds the Express + Mongoose API with catalog, filters, pagination and stock-safe orders, and the React shop with filters in the URL, bag, checkout and order pages.",
+      installPath: ".claude/skills/fashion-store-nodejs/",
       content: skillSrc,
     },
     nextSteps: [
