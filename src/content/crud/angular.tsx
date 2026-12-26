@@ -1,6 +1,6 @@
 import type { Lesson } from "../../types/lesson";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-angular-only/SKILL.md?raw";
 
 // The walkthrough shows the exact code of the finished project in demos/crud/angular.
@@ -544,13 +544,12 @@ export const angularCrudLesson: Lesson = {
   // 7. Try it live
   demo: {
     intro:
-      "The finished app looks exactly like the React version. Use the Claude Code skill below to build it in your own folder.",
+      "The finished app looks exactly like the React version. Use the skill below (with Claude Code or GitHub Copilot) to build it in your own folder.",
     screenshots: [],
     skill: {
       name: "crud-angular-only",
       description:
         "Sets up a new Angular project and builds this Task Manager with signals and standalone components, following the lesson's design, then checks every scenario.",
-      installPath: ".claude/skills/crud-angular-only/",
       content: skillSrc,
     },
     nextSteps: [

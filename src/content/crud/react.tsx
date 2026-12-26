@@ -3,7 +3,7 @@ import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import errorScreenshot from "../../assets/screenshots/crud/react/error.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-react-only/SKILL.md?raw";
 
 // The walkthrough shows the exact code of the finished project in demos/crud/react.
@@ -559,7 +559,7 @@ export const reactCrudLesson: Lesson = {
   demo: {
     intro:
       "Here is what you will have when you finish: a working Task Manager. " +
-      "Click the thumbnails to see each state, then use the Claude Code skill below to build the same app in your own project.",
+      "Click the thumbnails to see each state, then use the skill below (with Claude Code or GitHub Copilot) to build the same app in your own project.",
     screenshots: [
       {
         src: listScreenshot,
@@ -581,7 +581,6 @@ export const reactCrudLesson: Lesson = {
       name: "crud-react-only",
       description:
         "Sets up a new React + TypeScript + Vite project and builds this Task Manager step by step, following the lesson's design, then checks every scenario.",
-      installPath: ".claude/skills/crud-react-only/",
       content: skillSrc,
     },
     nextSteps: [

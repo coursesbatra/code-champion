@@ -29,12 +29,11 @@ export interface Flow {
   steps: FlowStep[];
 }
 
-/** The one Claude Code skill file (SKILL.md) that builds this project. One project = one skill. */
+/** The one skill file (SKILL.md) that builds this project, for Claude Code or GitHub Copilot. One project = one skill. */
 export interface SkillInfo {
+  /** Also the folder name: SKILL.md goes in ".claude/skills/<name>/" or ".github/skills/<name>/". */
   name: string;
   description: string;
-  /** Where SKILL.md goes in the learner's project, e.g. ".claude/skills/crud-react-only/". */
-  installPath: string;
   /** Full content of SKILL.md. */
   content: string;
 }
@@ -154,7 +153,7 @@ export interface Lesson {
   // 6. Walkthrough
   walkthrough: WalkthroughStep[];
 
-  // 7. Try it live: screenshots of the finished app + the Claude Code skill that builds it
+  // 7. Try it live: screenshots of the finished app + the skill that builds it
   demo?: {
     intro: string;
     screenshots: Image[];

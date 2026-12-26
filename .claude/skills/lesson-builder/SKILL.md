@@ -100,7 +100,10 @@ React / Node.js / Java / Python    CRUD, Auth, ...                What is it? ..
 
 ## How to write a project skill (SKILL.md)
 
-A skill is **set-up and build instructions**, not a copy of the code. Claude reads it and builds the
+Learners run the same file with Claude Code (`.claude/skills/`) or GitHub Copilot (`.github/skills/`); the site
+shows the right path (`src/data/aiTools.ts`). So never name one AI tool inside a project skill.
+
+A skill is **set-up and build instructions**, not a copy of the code. The AI tool reads it and builds the
 project itself. Never paste whole source files into a skill.
 
 Sections, in this order:
