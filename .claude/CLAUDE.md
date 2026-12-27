@@ -22,7 +22,7 @@ LLD (UML class + sequence diagrams). The tab order lives in `LESSON_SECTIONS` (`
 apps-script/Code.gs         # Backend: Google Apps Script bound to the members Google Sheet (paste into the Apps Script editor)
 vite-plugins/               # encryptLessons.ts: encrypts lesson and members-module chunks at build time
 src/                        # The learning website (React + TypeScript + Vite), run from the project root
-├── data/catalog/           # /: Language → Stack → Project (one file per language in languages/)
+├── data/catalog/           # /: Language → Stack → Project (one file per language in languages/); GenAI has project tabs instead of stacks
 ├── data/languages.ts       # Languages used by the lesson pages
 ├── data/projects.ts        # Projects, one entry per language version
 ├── content/<project>/<language>.tsx   # Lesson text (7 sections)

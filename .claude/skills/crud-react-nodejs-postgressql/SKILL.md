@@ -1,5 +1,5 @@
 ---
-name: crud-nodejs-postgresql
+name: crud-react-nodejs-postgressql
 description: Sets up and builds a full-stack CRUD Task Manager with a Node.js + Express 5 + PostgreSQL REST API and a React + TypeScript + Vite frontend connected to it, following the design of the website lesson /learn/nodejs/crud. Asks for the user's PostgreSQL connection URL instead of installing a database. Use when the user wants to create, scaffold or rebuild the React + Node.js/Express CRUD project.
 ---
 
@@ -14,7 +14,7 @@ Ask these questions together, in one message, before creating anything. Use the 
 
 | Question                                 | Default                             |
 | ---------------------------------------- | ----------------------------------- |
-| Project folder name?                     | `crud-nodejs-postgresql-app`        |
+| Project folder name?                     | `crud-react-nodejs-postgressql`        |
 | PostgreSQL connection URL?               | none yet: use the placeholder below |
 | Build it all now, or teach step by step? | build                               |
 
@@ -78,7 +78,7 @@ Table `tasks` columns:
 ## 4. Structure
 
 ```
-crud-app/
+crud-react-nodejs-postgressql/
 ├── backend/
 │   ├── .env, .gitignore, package.json   # scripts: dev, start, db:init
 │   └── src/
@@ -132,7 +132,7 @@ CORS_ORIGIN=http://localhost:5173
     - write `.env` and `.gitignore`
 3. Write the backend layer by layer, following the structure in section 4.
 4. If `DATABASE_URL` is real, run `npm run db:init` and `npm run dev`, then test with curl (step 7). If it's the placeholder, skip running and tell the user.
-5. Create the frontend from `crud-app/`:
+5. Create the frontend from `crud-react-nodejs-postgressql/`:
     - run `npm create vite@latest frontend -- --template react-ts`, then `npm install`
     - delete `src/App.css` and `src/assets/`
 6. Write the frontend, then run `npm run build` (it must pass) and `npm run dev`.

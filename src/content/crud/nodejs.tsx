@@ -4,7 +4,7 @@ import { postgresInstall } from "./postgresInstall";
 import { crudCurlTests, crudFrontendClasses, crudFrontendSteps, crudScenarios, crudScreenshots } from "./shared";
 
 // The one skill file that builds this project (read from .claude/skills/).
-import skillSrc from "../../../.claude/skills/crud-nodejs-postgresql/SKILL.md?raw";
+import skillSrc from "../../../.claude/skills/crud-react-nodejs-postgressql/SKILL.md?raw";
 
 // Backend code: demos/crud/nodejs/backend
 import packageJsonSrc from "../../demos/crud/nodejs/backend/package.json?raw";
@@ -593,7 +593,7 @@ export const nodejsCrudLesson: Lesson = {
       "Use the skill below (with Claude Code or GitHub Copilot) to build the full project (backend + frontend) in your own folder.",
     screenshots: crudScreenshots(":id"),
     skill: {
-      name: "crud-nodejs-postgresql",
+      name: "crud-react-nodejs-postgressql",
       description:
         "Asks for your PostgreSQL URL (no Docker or installs), then sets up and builds the Express API and the React frontend, following the lesson's design, and tests every endpoint.",
       content: skillSrc,

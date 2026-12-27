@@ -9,6 +9,8 @@ export interface Project {
   description: string;
   level: Level;
   status: "ready" | "coming-soon";
+  /** Home page place to go back to, when it is not the language itself (GenAI projects). */
+  catalog?: { label: string; path: string };
 }
 
 /**
@@ -88,6 +90,24 @@ export const projects: Project[] = [
     description: "Register, login, JWT access + refresh tokens, logout, and role-based access control for user, manager and admin.",
     level: "Advanced",
     status: "ready",
+  },
+  {
+    id: "weather-chatbot",
+    languageId: "nodejs",
+    title: "LLM Hands-On 1: Weather Chatbot (terminal)",
+    description: "Your first LLM app: one Node.js file that chats in the terminal and knows the live weather.",
+    level: "Beginner",
+    status: "ready",
+    catalog: { label: "GenAI with Node.js", path: "/genai/nodejs" },
+  },
+  {
+    id: "weather-chat",
+    languageId: "nodejs",
+    title: "LLM Hands-On 2: Weather Chat with React + Express",
+    description: "A web chat with tool calling: the LLM decides when it needs the live weather and asks your code for it.",
+    level: "Intermediate",
+    status: "ready",
+    catalog: { label: "GenAI with Node.js", path: "/genai/nodejs" },
   },
   {
     id: "crud",

@@ -1,4 +1,4 @@
-import { dotnet } from "./languages/dotnet";
+import { genai } from "./languages/genai";
 import { java } from "./languages/java";
 import { javascript } from "./languages/javascript";
 import { python } from "./languages/python";
@@ -11,17 +11,18 @@ import type { CatalogLanguage, LanguageDefinition, Stack } from "./types";
  * Only the home page reads the catalog. Lessons still use languages.ts / projects.ts and their
  * existing URLs (/learn/<language>/<project>), so nothing else changes until the structure is agreed.
  */
-const definitions: LanguageDefinition[] = [javascript, java, python, dotnet];
+const definitions: LanguageDefinition[] = [javascript, java, python, genai];
 
-export type { CatalogLanguage, CatalogProject, Stack, Tech } from "./types";
+export type { CatalogLanguage, CatalogProject, ProjectTab, Stack, Tech } from "./types";
 
 /** The languages for step 1 (without their stacks). */
-export const catalogLanguages: CatalogLanguage[] = definitions.map(({ id, name, tagline, logo, color }) => ({
+export const catalogLanguages: CatalogLanguage[] = definitions.map(({ id, name, tagline, logo, color, tabs }) => ({
   id,
   name,
   tagline,
   logo,
   color,
+  tabs,
 }));
 
 /** Every stack, each tagged with its language id. */
@@ -52,8 +53,9 @@ export function stackName(stack: Stack) {
   return stack.backend ? `${stack.frontend.name} + ${stack.backend.name}` : `${stack.frontend.name} (frontend only)`;
 }
 
-/** Counts for a language card: all projects of all its stacks. */
+/** Counts for a language card: all projects of all its stacks and tabs. */
 export function countProjects(languageId: string) {
-  const projects = getStacks(languageId).flatMap((stack) => stack.projects);
+  const groups = [...getStacks(languageId), ...(findCatalogLanguage(languageId)?.tabs ?? [])];
+  const projects = groups.flatMap((group) => group.projects);
   return { total: projects.length, ready: projects.filter((project) => project.status === "ready").length };
 }

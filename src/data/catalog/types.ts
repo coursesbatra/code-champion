@@ -26,12 +26,22 @@ export interface Stack {
   projects: CatalogProject[];
 }
 
+/** A tab that groups projects, for entries without stacks (GenAI: Node.js, Python). */
+export interface ProjectTab {
+  id: string;
+  name: string;
+  logo: string;
+  projects: CatalogProject[];
+}
+
 export interface CatalogLanguage {
   id: string;
   name: string;
   tagline: string;
   logo: string;
   color: string;
+  /** Only for entries that show project tabs instead of stacks (GenAI). */
+  tabs?: ProjectTab[];
 }
 
 /**
