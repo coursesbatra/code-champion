@@ -1,7 +1,7 @@
 # Stack 1: React + Node.js (Express)
 
 > **Up to date version:** the full project (Express 5, `pg`, Node's `--env-file`/`--watch`,
-> no dotenv/nodemon) is the `crud-react-nodejs-postgressql` skill: `.claude/skills/crud-react-nodejs-postgressql/SKILL.md`, and the website
+> no dotenv/nodemon) is the `crud-react-nodejs-postgressql-docker` skill: `.claude/skills/crud-react-nodejs-postgressql-docker/SKILL.md`, and the website
 > lesson `/learn/nodejs/crud`. Prefer those; this page is the original outline.
 
 Frontend: see [react-frontend.md](react-frontend.md).

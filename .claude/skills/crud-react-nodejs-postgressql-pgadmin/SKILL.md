@@ -1,9 +1,9 @@
 ---
-name: crud-react-nodejs-postgressql
-description: Sets up and builds a full-stack CRUD Task Manager with a Node.js + Express 5 + PostgreSQL REST API and a React + TypeScript + Vite frontend connected to it, following the design of the website lesson /learn/nodejs/crud. Asks for the user's PostgreSQL connection URL instead of installing a database. Use when the user wants to create, scaffold or rebuild the React + Node.js/Express CRUD project.
+name: crud-react-nodejs-postgressql-pgadmin
+description: Sets up and builds a full-stack CRUD Task Manager with a Node.js + Express 5 + PostgreSQL REST API and a React + TypeScript + Vite frontend connected to it, following the design of the website lesson /learn/nodejs/crud. Uses a PostgreSQL installed on the computer and guides the user through creating the login and database in pgAdmin. Use when the user wants to create, scaffold or rebuild the React + Node.js/Express CRUD project with pgAdmin, without Docker.
 ---
 
-# CRUD Task Manager: React + Node.js (Express) + PostgreSQL
+# CRUD Task Manager: React + Node.js (Express) + PostgreSQL with pgAdmin
 
 Build two apps in one folder: a REST API (`backend/`) that stores tasks in PostgreSQL, and the React
 Task Manager (`frontend/`) that calls it. The UI is the same as the React-only lesson.
@@ -12,27 +12,38 @@ Task Manager (`frontend/`) that calls it. The UI is the same as the React-only l
 
 Ask these questions together, in one message, before creating anything. Use the default for any question the user skips.
 
-| Question                                 | Default                             |
-| ---------------------------------------- | ----------------------------------- |
-| Project folder name?                     | `crud-react-nodejs-postgressql`        |
-| PostgreSQL connection URL?               | none yet: use the placeholder below |
-| Build it all now, or teach step by step? | build                               |
+| Question                                                           | Default                         |
+| ------------------------------------------------------------------ | ------------------------------- |
+| Project folder name?                                               | `crud-react-nodejs-postgressql` |
+| Are PostgreSQL and pgAdmin installed?                              | yes                             |
+| Create a new login in pgAdmin, or use a username you already have? | new login `crud`                |
+| PostgreSQL port?                                                   | `5432`                          |
+| Build it all now, or teach step by step?                           | build                           |
 
-### Database: ask, never install
+### Database: the user creates it in pgAdmin
 
-This skill does **not** install, start or configure a database. Don't run Docker or installers, and
-don't create users or databases.
+The user does these steps in pgAdmin; you can't click there. Show them, and build the project while they do them.
+Don't run Docker or database installers, and never ask for the `postgres` admin password.
 
-- If the user gives a URL, write it to `backend/.env` as `DATABASE_URL`.
-- If not, write this placeholder, finish the build, and tell the user:
-  "Put your PostgreSQL URL in `backend/.env` (`DATABASE_URL`), then run `npm run db:init` and `npm run dev`."
-    ```
-    DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE
-    ```
-- Only if the user **asks** how to get PostgreSQL, list options and help with the one they pick:
-    - a local install
-    - a hosted database (Neon, Supabase, ...)
-    - Docker, if they already use it
+If PostgreSQL isn't installed, point to https://www.postgresql.org/download/. The Windows installer includes pgAdmin 4.
+
+1. Open pgAdmin and connect to the local server (**Servers > PostgreSQL**) with the admin password chosen during installation.
+2. **Create the login** (skip this if they use a username they already have). Right-click **Login/Group Roles > Create > Login/Group Role**:
+    - General tab: name `crud`
+    - Definition tab: a password with letters and numbers only (symbols such as `@`, `/` or `#` break the connection URL)
+    - Privileges tab: turn on **Can login?**
+3. **Create the database.** Right-click **Databases > Create > Database**: name `crud_db`, owner `crud` (or their own username).
+   The owner matters: without it the app gets `permission denied for schema public`.
+
+Then set `DATABASE_URL` in `backend/.env`. The user can give you the password, or type it into the file themselves.
+Until it's there, keep this placeholder, finish the build, and tell the user:
+"Put your password in `backend/.env` (`DATABASE_URL`), then run `npm run db:init` and `npm run dev`."
+
+```
+DATABASE_URL=postgresql://crud:YOUR_PASSWORD@localhost:5432/crud_db
+```
+
+If an existing password has symbols, URL-encode it (`@` becomes `%40`, `#` becomes `%23`).
 
 ## 2. Stack
 
@@ -83,7 +94,7 @@ crud-react-nodejs-postgressql/
 │   ├── .env, .gitignore, package.json   # scripts: dev, start, db:init
 │   └── src/
 │       ├── config/env.js        # reads PORT, DATABASE_URL, CORS_ORIGIN; throws if DATABASE_URL is missing
-│       ├── config/db.js         # one pg Pool
+│       ├── config/db.js         # one pg Pool; pool.on("error") logs, so the API survives a database stop
 │       ├── db/schema.sql        # CREATE TABLE IF NOT EXISTS tasks
 │       ├── db/init.js           # runs schema.sql (npm run db:init)
 │       ├── utils/HttpError.js   # Error with a status
@@ -104,7 +115,7 @@ crud-react-nodejs-postgressql/
 
 ```
 PORT=8000
-DATABASE_URL=<from the user, or the placeholder>
+DATABASE_URL=postgresql://crud:YOUR_PASSWORD@localhost:5432/crud_db
 CORS_ORIGIN=http://localhost:5173
 ```
 
@@ -131,7 +142,7 @@ CORS_ORIGIN=http://localhost:5173
     - set `"type": "module"` and the scripts `node --watch --env-file=.env src/server.js`, `node --env-file=.env src/server.js` and `node --env-file=.env src/db/init.js`
     - write `.env` and `.gitignore`
 3. Write the backend layer by layer, following the structure in section 4.
-4. If `DATABASE_URL` is real, run `npm run db:init` and `npm run dev`, then test with curl (step 7). If it's the placeholder, skip running and tell the user.
+4. If `DATABASE_URL` has the real password, run `npm run db:init` (once per database; it prints `Database is ready: table "tasks" exists.`) and `npm run dev`, then test with curl (section 7). If it's the placeholder, skip running and tell the user.
 5. Create the frontend from `crud-react-nodejs-postgressql/`:
     - run `npm create vite@latest frontend -- --template react-ts`, then `npm install`
     - delete `src/App.css` and `src/assets/`
@@ -149,16 +160,31 @@ curl -i -X DELETE http://localhost:8000/api/tasks/1                             
 
 On Windows PowerShell, use `curl.exe`.
 
+**In pgAdmin:** right-click `crud_db` and choose **Refresh**. The table is under **Schemas > public > Tables**.
+Right-click `tasks` and choose **View/Edit Data > All Rows** to see the saved tasks.
+
 **In the UI:**
 
 1. Add, toggle, edit and delete tasks.
 2. Open the app in another browser: the same tasks show.
 3. Stop the backend and refresh: "Cannot reach the server…".
 
-## 8. Teaching mode
+## 8. Troubleshooting
 
-1. Build the backend first and test it with curl before writing any frontend code.
-2. Go one layer at a time, explaining REST, status codes, middleware and parameterized SQL.
-3. Then change the React-only frontend: types → taskApi → useTasks → TaskApp.
+| Error                                    | Cause and fix                                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `relation "tasks" does not exist`        | The table isn't in this database yet. Run `npm run db:init`.                                                       |
+| `permission denied for schema public`    | The user in `DATABASE_URL` doesn't own the database. In pgAdmin: right-click `crud_db` > Properties > Owner.       |
+| `password authentication failed`         | Wrong username, password or port in `DATABASE_URL`. Set a new password in the login's Properties > Definition tab. |
+| `role "crud" is not permitted to log in` | Turn on **Can login?** in the login's Properties > Privileges tab.                                                 |
+| `database "crud_db" does not exist`      | Create it in pgAdmin (section 1), on the same server and port as `DATABASE_URL`.                                   |
+| `ECONNREFUSED`                           | PostgreSQL isn't running. On Windows, open Services and start the one named `postgresql-x64-<version>`.            |
+
+## 9. Teaching mode
+
+1. Start with the database: explain server, login role, database and owner in pgAdmin.
+2. Build the backend first and test it with curl before writing any frontend code.
+3. Go one layer at a time, explaining REST, status codes, middleware and parameterized SQL.
+4. Then change the React-only frontend: types → taskApi → useTasks → TaskApp.
 
 The lesson at `/learn/nodejs/crud` is the reference design.

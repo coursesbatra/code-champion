@@ -1,10 +1,11 @@
 import type { Lesson } from "../../types/lesson";
 
-import { postgresInstall } from "./postgresInstall";
+import { DOCKER_DATABASE_URL, PGADMIN_DATABASE_URL, postgresInstall } from "./postgresInstall";
 import { crudCurlTests, crudFrontendClasses, crudFrontendSteps, crudScenarios, crudScreenshots } from "./shared";
 
-// The one skill file that builds this project (read from .claude/skills/).
-import skillSrc from "../../../.claude/skills/crud-react-nodejs-postgressql/SKILL.md?raw";
+// The two skill files that build this project: same app, different database set-up (read from .claude/skills/).
+import dockerSkillSrc from "../../../.claude/skills/crud-react-nodejs-postgressql-docker/SKILL.md?raw";
+import pgAdminSkillSrc from "../../../.claude/skills/crud-react-nodejs-postgressql-pgadmin/SKILL.md?raw";
 
 // Backend code: demos/crud/nodejs/backend
 import packageJsonSrc from "../../demos/crud/nodejs/backend/package.json?raw";
@@ -23,8 +24,8 @@ import serverSrc from "../../demos/crud/nodejs/backend/src/server.js?raw";
 
 // Frontend: the shared React app (demos/crud/frontend), see ./shared.ts
 
-const BACKEND_ENV = `PORT=8000
-DATABASE_URL=postgres://crud:crud@localhost:5432/crud_db
+const backendEnv = (databaseUrl: string) => `PORT=8000
+DATABASE_URL=${databaseUrl}
 CORS_ORIGIN=http://localhost:5173`;
 
 const USEFUL_SQL = `-- Get all records
@@ -92,10 +93,10 @@ export const nodejsCrudLesson: Lesson = {
       link: "https://nodejs.org",
     },
     {
-      name: "PostgreSQL 16+ (or Docker)",
-      why: "The database. Set-up shows how to install it, step by step.",
-      check: "psql --version",
-      link: "https://www.postgresql.org/download/",
+      name: "Docker Desktop, or PostgreSQL 16+ with pgAdmin",
+      why: "The database. You need only one of them. Set-up shows both ways, step by step (with pgAdmin, just open it to check).",
+      check: "docker --version",
+      link: "https://www.docker.com/products/docker-desktop/",
     },
     {
       name: "An API client",
@@ -404,6 +405,27 @@ export const nodejsCrudLesson: Lesson = {
           { from: "errors", to: "client", label: "404 { message: \"Task 999 not found.\" }", reply: true },
         ],
       },
+      {
+        name: "Database down (500)",
+        participants: [
+          { id: "client", label: "Client" },
+          { id: "router", label: "taskRoutes" },
+          { id: "controller", label: "taskController" },
+          { id: "service", label: "taskService" },
+          { id: "db", label: "PostgreSQL" },
+          { id: "errors", label: "errorHandler" },
+        ],
+        messages: [
+          { from: "client", to: "router", label: "GET /api/tasks" },
+          { from: "router", to: "controller", label: "getAll(req, res)" },
+          { from: "controller", to: "service", label: "findAll()" },
+          { from: "service", to: "db", label: "SELECT … ORDER BY id" },
+          { from: "db", to: "service", label: "ECONNREFUSED", reply: true },
+          { from: "service", to: "errors", label: "pool.query() rejects (Express 5 forwards it)" },
+          { from: "errors", to: "errors", label: "no err.status → 500, console.error(err)" },
+          { from: "errors", to: "client", label: "500 { message: \"Something went wrong on the server.\" }", reply: true },
+        ],
+      },
     ],
     decisions: [
       { principle: "Single responsibility", how: "Routes route, middleware validates, controllers speak HTTP, services speak SQL. Each file has one reason to change." },
@@ -418,8 +440,8 @@ export const nodejsCrudLesson: Lesson = {
   setup: {
     tools: [
       { name: "Node.js", version: "22+ (LTS)", why: "Runs the API and the React dev server", link: "https://nodejs.org" },
-      { name: "PostgreSQL", version: "16+", why: "Stores the tasks", link: "https://www.postgresql.org/download/" },
-      { name: "Docker (optional)", version: "latest", why: "Run PostgreSQL with one command, no install", link: "https://www.docker.com/" },
+      { name: "Docker Desktop", version: "latest", why: "Way 1: run PostgreSQL with one command, no install", link: "https://www.docker.com/products/docker-desktop/" },
+      { name: "PostgreSQL + pgAdmin 4", version: "16+", why: "Way 2: PostgreSQL on your computer, managed with clicks", link: "https://www.postgresql.org/download/" },
       { name: "VS Code", version: "latest", why: "Code editor", link: "https://code.visualstudio.com" },
       { name: "Postman / Thunder Client", version: "latest", why: "Test the API by hand (curl works too)" },
     ],
@@ -490,8 +512,12 @@ export const nodejsCrudLesson: Lesson = {
     {
       title: "Backend: create the .env file",
       description:
-        "Settings that change between computers go here, never in the code. The DATABASE_URL matches the user and database from Set-up.",
-      files: [{ file: "backend/.env", language: "ini", code: BACKEND_ENV }],
+        "Settings that change between computers go here, never in the code. Create one .env file: use the Docker or the pgAdmin version, " +
+        "whichever you chose in Set-up, and replace YOUR_PASSWORD. Using your own PostgreSQL login? Replace crud with your username too.",
+      files: [
+        { file: "backend/.env (Docker, port 5433)", language: "ini", code: backendEnv(DOCKER_DATABASE_URL) },
+        { file: "backend/.env (pgAdmin, port 5432)", language: "ini", code: backendEnv(PGADMIN_DATABASE_URL) },
+      ],
       tip: "Add .env and node_modules to a .gitignore file so passwords never end up on GitHub.",
     },
     {
@@ -501,13 +527,13 @@ export const nodejsCrudLesson: Lesson = {
     },
     {
       title: "Backend: connect to PostgreSQL",
-      description: "A pool keeps a few database connections open and shares them between requests.",
+      description: "A pool keeps a few database connections open and shares them between requests. The error listener keeps the API running if PostgreSQL stops: requests get a 500 until it's back.",
       files: [{ file: "backend/src/config/db.js", language: "js", code: dbSrc }],
     },
     {
       title: "Backend: create the tasks table",
       description:
-        "schema.sql describes the table. SERIAL makes PostgreSQL create the id for us. init.js runs the SQL once.",
+        "schema.sql describes the table. SERIAL makes PostgreSQL create the id for us. init.js runs the SQL once. Already created the table in Set-up? Running it again is safe: IF NOT EXISTS skips it.",
       files: [
         { file: "backend/src/db/schema.sql", language: "sql", code: schemaSrc },
         { file: "backend/src/db/init.js", language: "js", code: initSrc },
@@ -578,11 +604,11 @@ export const nodejsCrudLesson: Lesson = {
     {
       title: "Some useful SQL queries",
       description:
-        "Look inside PostgreSQL to see the tasks your app saved. Connect with psql using the command below " +
-        "(or open the Query Tool in pgAdmin), then run any of these queries.",
-      command: "psql postgres://crud:crud@localhost:5432/crud_db",
+        "Look inside PostgreSQL to see the tasks your app saved. With Docker, open a SQL prompt with the command below " +
+        "(type \\q to quit). In pgAdmin, right-click crud_db > Query Tool. Then run any of these queries.",
+      command: "docker exec -it taskmanager-postgres psql -U crud -d crud_db",
       files: [{ file: "PostgreSQL", language: "sql", code: USEFUL_SQL }],
-      tip: "Using Docker without psql installed? Connect with: docker exec -it crud-db psql -U crud -d crud_db",
+      tip: "In pgAdmin you can also see the tasks without SQL: right-click the tasks table > View/Edit Data > All Rows.",
     },
   ],
 
@@ -590,14 +616,25 @@ export const nodejsCrudLesson: Lesson = {
   demo: {
     intro:
       "The finished app looks exactly like the React-only version, but every task now lives in PostgreSQL. " +
-      "Use the skill below (with Claude Code or GitHub Copilot) to build the full project (backend + frontend) in your own folder.",
+      "Use a skill below (with Claude Code or GitHub Copilot) to build the full project (backend + frontend) in your own folder. " +
+      "Pick the one that matches your database: Docker or pgAdmin.",
     screenshots: crudScreenshots(":id"),
-    skill: {
-      name: "crud-react-nodejs-postgressql",
-      description:
-        "Asks for your PostgreSQL URL (no Docker or installs), then sets up and builds the Express API and the React frontend, following the lesson's design, and tests every endpoint.",
-      content: skillSrc,
-    },
+    skill: [
+      {
+        label: "Database in Docker",
+        name: "crud-react-nodejs-postgressql-docker",
+        description:
+          "Runs PostgreSQL in a Docker container (port 5433), then sets up and builds the Express API and the React frontend, following the lesson's design, and tests every endpoint.",
+        content: dockerSkillSrc,
+      },
+      {
+        label: "Database in pgAdmin",
+        name: "crud-react-nodejs-postgressql-pgadmin",
+        description:
+          "Guides you through creating the login and database in pgAdmin (no Docker), then sets up and builds the Express API and the React frontend, following the lesson's design, and tests every endpoint.",
+        content: pgAdminSkillSrc,
+      },
+    ],
     nextSteps: [
       "Add GET /api/tasks?completed=true to filter tasks on the server.",
       "Add a \"Clear completed\" endpoint: DELETE /api/tasks?completed=true.",

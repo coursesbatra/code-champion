@@ -47,6 +47,13 @@
   accent-color: var(--primary);
 }
 
+/* Lines up with the radio labels: 16px radio + 8px gap. */
+.joinHint {
+  margin: -4px 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 /* ── Plans ── */
 
 .plans {

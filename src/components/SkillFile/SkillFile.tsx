@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { AI_TOOLS } from "../../data/aiTools";
 import { useAiTool } from "../../hooks/useAiTool";
 import type { SkillInfo } from "../../types/lesson";
@@ -5,9 +6,14 @@ import { CodeBlock } from "../CodeBlock";
 import { Button } from "../ui/Button";
 import styles from "./SkillFile.module.css";
 
-/** The project's single skill: pick Claude Code or Copilot, how to install it, and the file itself (copy from the code block). */
-export function SkillFile({ skill }: { skill: SkillInfo }) {
+/**
+ * The project's skill: pick Claude Code or Copilot, how to install it, and the file itself (copy from the code block).
+ * With several versions of the skill (e.g. Docker / pgAdmin), the learner also picks one of them.
+ */
+export function SkillFile({ skills }: { skills: SkillInfo[] }) {
   const { tool, setTool } = useAiTool();
+  const [selected, setSelected] = useState(0);
+  const skill = skills[selected];
   const filePath = `${tool.configFolder}/skills/${skill.name}/SKILL.md`;
 
   return (
@@ -24,6 +30,22 @@ export function SkillFile({ skill }: { skill: SkillInfo }) {
           </Button>
         ))}
       </div>
+
+      {skills.length > 1 && (
+        <div className={styles.tools} role="group" aria-label="Skill version">
+          {skills.map((item, index) => (
+            <Button
+              key={item.name}
+              size="sm"
+              aria-pressed={index === selected}
+              variant={index === selected ? "primary" : "secondary"}
+              onClick={() => setSelected(index)}
+            >
+              {item.label ?? item.name}
+            </Button>
+          ))}
+        </div>
+      )}
 
       <span className={styles.label}>{tool.name} skill</span>
       <h4 className={styles.name}>/{skill.name}</h4>

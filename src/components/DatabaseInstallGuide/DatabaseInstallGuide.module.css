@@ -28,3 +28,22 @@
 .steps li {
   margin: 10px 0;
 }
+
+.stepTitle {
+  display: block;
+}
+
+.choice {
+  margin: 12px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--border);
+}
+
+.choiceLabel {
+  margin: 0;
+  font-weight: 600;
+}
+
+.choiceText {
+  margin: 4px 0 0;
+}

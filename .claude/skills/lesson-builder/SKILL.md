@@ -123,5 +123,10 @@ If the user has none, it writes a placeholder, finishes the build, and tells the
 The skill never runs Docker or database installers and never creates database users. Only if the user
 asks how to get a database, it lists options (local install, a hosted service, Docker if they use it).
 
+**Exception: two versions of a skill.** When the learner should choose how to run the database, write one skill per way
+and pass both to `demo.skill` as an array, each with a `label` (see `crud-react-nodejs-postgressql-docker` and
+`crud-react-nodejs-postgressql-pgadmin`). Only a `-docker` skill may start a container, and it never removes, stops or
+renames an existing container or volume without asking. Sections 2 to 6 are the same in both files: change them together.
+
 **Python: always uv.** `uv init`, `uv add`, `uv run`, `uv sync`; `pyproject.toml` + `uv.lock`.
 Never pip, `python -m venv`, `requirements.txt` or activating a virtual environment.

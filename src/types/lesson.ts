@@ -29,13 +29,15 @@ export interface Flow {
   steps: FlowStep[];
 }
 
-/** The one skill file (SKILL.md) that builds this project, for Claude Code or GitHub Copilot. One project = one skill. */
+/** A skill file (SKILL.md) that builds this project, for Claude Code or GitHub Copilot. */
 export interface SkillInfo {
   /** Also the folder name: SKILL.md goes in ".claude/skills/<name>/" or ".github/skills/<name>/". */
   name: string;
   description: string;
   /** Full content of SKILL.md. */
   content: string;
+  /** Button text when the project has several skills, e.g. "Database in Docker". */
+  label?: string;
 }
 
 export interface WalkthroughStep {
@@ -107,8 +109,19 @@ export interface DatabaseInstall {
     name: string;
     /** Who this way is for, e.g. "Windows · includes pgAdmin". */
     bestFor: string;
-    /** `language` is for the command block (default: terminal). */
-    steps: { text: string; command?: string; language?: string; link?: { label: string; url: string } }[];
+    /**
+     * `language` is for the command block (default: terminal).
+     * `choices` are alternatives inside one step: the learner follows only one of them.
+     */
+    steps: {
+      /** Short bold heading, e.g. "Create the table". */
+      title?: string;
+      text: string;
+      command?: string;
+      language?: string;
+      link?: { label: string; url: string };
+      choices?: { label: string; text: string; command: string; language?: string }[];
+    }[];
   }[];
   troubleshooting: { problem: string; fix: string }[];
 }
@@ -173,7 +186,8 @@ export interface Lesson {
   demo?: {
     intro: string;
     screenshots: Image[];
-    skill?: SkillInfo;
+    /** One project = one skill. Use an array only for versions of it, e.g. Docker / pgAdmin: the learner picks one. */
+    skill?: SkillInfo | SkillInfo[];
     nextSteps: string[];
   };
 }
