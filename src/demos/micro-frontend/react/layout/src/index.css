@@ -1,0 +1,11 @@
+/* Base styles for the whole page. The layout owns the page, so it owns these styles. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: system-ui, sans-serif;
+}

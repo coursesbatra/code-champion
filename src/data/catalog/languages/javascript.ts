@@ -22,6 +22,13 @@ export const javascript: LanguageDefinition = {
           status: "ready",
           lessonPath: "/learn/react/crud",
         },
+        {
+          title: "Micro-frontend Shop",
+          description: "A layout, a product list and a cart as three separate React apps, joined with Module Federation. Set up with Webpack or Vite.",
+          level: "Advanced",
+          status: "ready",
+          lessonPath: "/learn/react/micro-frontend",
+        },
       ],
     },
     {

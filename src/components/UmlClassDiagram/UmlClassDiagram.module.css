@@ -9,6 +9,20 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* Frame around the classes of one app */
+.group {
+  fill: var(--subtle);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 5;
+}
+
+.groupName {
+  fill: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
 /* Class boxes */
 .box {
   animation: appear 0.4s ease both;

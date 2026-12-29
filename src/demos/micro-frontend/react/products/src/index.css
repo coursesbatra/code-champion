@@ -1,0 +1,11 @@
+/* Loaded only when this app runs on its own page. A remote's index.css never reaches the layout. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: system-ui, sans-serif;
+}

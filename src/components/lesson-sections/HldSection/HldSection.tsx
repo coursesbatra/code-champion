@@ -1,17 +1,25 @@
 import type { Lesson } from "../../../types/lesson";
 import { HldDiagram } from "../../HldDiagram";
+import { ServiceMap } from "../../ServiceMap";
 import { Badge } from "../../ui/Badge";
 import { Lead } from "../../ui/Lead";
 import styles from "./HldSection.module.css";
 
 export function HldSection({ lesson }: { lesson: Lesson }) {
-  const { intro, layers, scenarios } = lesson.hld;
+  const { intro, serviceMap, layersTitle = "High-level design", layers, scenarios } = lesson.hld;
 
   return (
     <>
       <Lead>{intro}</Lead>
 
-      <h3>High-level design</h3>
+      {serviceMap && (
+        <>
+          <h3>Separate apps, one page</h3>
+          <ServiceMap {...serviceMap} />
+        </>
+      )}
+
+      <h3>{layersTitle}</h3>
       <HldDiagram layers={layers} />
 
       <h3>Scenarios</h3>

@@ -15,6 +15,7 @@
     "types": ["vite/client"]
   },
   "include": ["src"],
-  // Angular and Next.js demos need @angular/* or next + pg (not installed here). Lessons show them as text through ?raw imports.
-  "exclude": ["src/demos/**/angular", "src/demos/**/nextjs"]
+  // Angular, Next.js and micro-frontend Vite config files need packages not installed here (@angular/*, next, pg, @module-federation/vite).
+  // Lessons show them as text through ?raw imports.
+  "exclude": ["src/demos/**/angular", "src/demos/**/nextjs", "src/demos/micro-frontend/react/vite"]
 }

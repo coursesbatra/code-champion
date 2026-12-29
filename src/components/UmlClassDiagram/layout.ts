@@ -1,4 +1,4 @@
-import type { UmlClass, UmlRelation } from "../../types/lesson";
+import type { UmlClass, UmlGroup, UmlRelation } from "../../types/lesson";
 
 // Sizes in SVG units. Text is monospace, so its width can be estimated from the character count.
 const CHAR_WIDTH = 7.3;
@@ -16,6 +16,9 @@ const LABEL_ROOM = 40;
 const ELBOW_OFFSET = 14;
 const GAP_Y = 44;
 const MARGIN = 16;
+/** Space between a group's frame and its classes. The title needs extra room at the top. */
+const GROUP_PAD = 16;
+const GROUP_TITLE = 28;
 
 export interface ClassBox {
   item: UmlClass;
@@ -28,7 +31,16 @@ export interface ClassBox {
   attributesBottom: number;
 }
 
+export interface GroupFrame {
+  name: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface ClassLayout {
+  frames: GroupFrame[];
   boxes: Map<string, ClassBox>;
   width: number;
   height: number;
@@ -59,7 +71,9 @@ function boxHeight(item: UmlClass) {
 }
 
 /** Places every class on a grid: one column per layer, all boxes in a column share its width. */
-export function layoutClasses(classes: UmlClass[], relations: UmlRelation[]): ClassLayout {
+export function layoutClasses(classes: UmlClass[], relations: UmlRelation[], groups: UmlGroup[] = []): ClassLayout {
+  const marginX = groups.length > 0 ? MARGIN + GROUP_PAD : MARGIN;
+  const marginTop = groups.length > 0 ? marginX + GROUP_TITLE : MARGIN;
   const columns = Math.max(...classes.map((item) => item.col)) + 1;
   const rows = Math.max(...classes.map((item) => item.row)) + 1;
 
@@ -83,9 +97,9 @@ export function layoutClasses(classes: UmlClass[], relations: UmlRelation[]): Cl
 
   const columnX: number[] = [];
   columnWidths.forEach((_, col) => {
-    columnX.push(col === 0 ? MARGIN : columnX[col - 1] + columnWidths[col - 1] + gaps[col - 1]);
+    columnX.push(col === 0 ? marginX : columnX[col - 1] + columnWidths[col - 1] + gaps[col - 1]);
   });
-  const rowY = rowHeights.map((_, row) => MARGIN + rowHeights.slice(0, row).reduce((sum, h) => sum + h + GAP_Y, 0));
+  const rowY = rowHeights.map((_, row) => marginTop + rowHeights.slice(0, row).reduce((sum, h) => sum + h + GAP_Y, 0));
 
   const boxes = new Map<string, ClassBox>();
   for (const item of classes) {
@@ -104,9 +118,19 @@ export function layoutClasses(classes: UmlClass[], relations: UmlRelation[]): Cl
     });
   }
 
-  const width = columnX[columns - 1] + columnWidths[columns - 1] + MARGIN;
-  const height = rowY[rows - 1] + rowHeights[rows - 1] + MARGIN;
-  return { boxes, width, height, lineHeight: LINE, padX: PAD_X };
+  const width = columnX[columns - 1] + columnWidths[columns - 1] + marginX;
+  const height = rowY[rows - 1] + rowHeights[rows - 1] + marginX;
+  const frames = groups.map((group) => frameAround(group, boxes));
+  return { frames, boxes, width, height, lineHeight: LINE, padX: PAD_X };
+}
+
+function frameAround(group: UmlGroup, boxes: Map<string, ClassBox>): GroupFrame {
+  const inside = group.classIds.flatMap((id) => boxes.get(id) ?? []);
+  const x = Math.min(...inside.map((box) => box.x)) - GROUP_PAD;
+  const y = Math.min(...inside.map((box) => box.y)) - GROUP_PAD - GROUP_TITLE;
+  const right = Math.max(...inside.map((box) => box.x + box.width)) + GROUP_PAD;
+  const bottom = Math.max(...inside.map((box) => box.y + box.height)) + GROUP_PAD;
+  return { name: group.name, x, y, width: right - x, height: bottom - y };
 }
 
 export function labelWidth(label: string) {

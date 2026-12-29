@@ -1,0 +1,87 @@
+.map {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--flow-bg);
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A dashed border = a separate app with its own server. */
+.service {
+  flex: 1;
+  padding: 16px;
+  border: 2px dashed var(--node-stroke);
+  border-radius: var(--radius);
+  background: var(--node-fill);
+}
+
+.service.main,
+.part.main {
+  border-color: var(--primary);
+}
+
+.name {
+  margin: 10px 0 4px;
+}
+
+.address {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.items {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.sends {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.page {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 2px solid var(--node-stroke);
+  border-radius: var(--radius);
+  background: var(--node-fill);
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.part {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--node-stroke);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.part span {
+  color: var(--muted);
+}
