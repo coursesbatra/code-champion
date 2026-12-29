@@ -179,6 +179,7 @@ export function AdminPage() {
                         {u.firstName} {u.lastName}
                         {!u.hasPassword && <span className={styles.warn}> · no password</span>}
                         {u.remarks && <span className={styles.remarks}>“{u.remarks}”</span>}
+                        {u.about && <span className={styles.remarks}>About: {u.about}</span>}
                       </td>
                       <td>
                         {u.email}

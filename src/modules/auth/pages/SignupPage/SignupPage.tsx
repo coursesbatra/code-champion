@@ -19,7 +19,7 @@ const DEFAULT_COURSE_NAME = "Code Champion";
 const TOPMATE_COURSE_URL = "https://topmate.io/manohar/2482077";
 
 /**
- * Route "/signup": the same details as the admin's "Add a user" form, plus phone, remarks, a plan with its price
+ * Route "/signup": the same details as the admin's "Add a user" form, plus phone, remarks, about, a plan with its price
  * and a discount code. Plans, prices, discount codes, currency and payment details come from the Google Sheet
  * (apps-script/Code.gs).
  *
@@ -43,6 +43,7 @@ export function SignupPage() {
     plan: "",
     code: "",
     remarks: "",
+    about: "",
     courseAccess: false,
   });
   const [phone, setPhone] = useState(EMPTY_PHONE);
@@ -168,7 +169,6 @@ export function SignupPage() {
     <div className={styles.page}>
       <Card padding="lg" className={styles.card}>
         <h1>Sign up</h1>
-        <p className={styles.lead}>Choose how you want to join and create your account. You get access to all lessons.</p>
 
         {loadError && <p className={styles.error}>{loadError}</p>}
         {!options && !loadError && <p className={styles.help}>Loading plans…</p>}
@@ -177,7 +177,7 @@ export function SignupPage() {
         {options?.open && (
           <form className={styles.form} onSubmit={continueToPayment}>
             <fieldset className={styles.join}>
-              <legend>How do you want to join?</legend>
+              <p>How do you want to join?</p>
               {options.plans.length > 0 && (
                 <label>
                   <input type="radio" name="join" checked={!course} onChange={() => set("courseAccess", false)} />
@@ -276,6 +276,17 @@ export function SignupPage() {
                       ? `Use the same details as when you bought the ${courseName}. If they don't match, your access will be revoked.`
                       : "Anything we should know? e.g. payment details so that we can verify your details to provide you access faster."
                   }
+                />
+              </label>
+              <label className={styles.wide}>
+                Tell me about yourself
+                <textarea
+                  value={input.about}
+                  onChange={(e) => set("about", e.target.value)}
+                  rows={3}
+                  maxLength={1000}
+                  required
+                  placeholder="Your experience, tech stack, current company, location and current package (optional)"
                 />
               </label>
             </div>

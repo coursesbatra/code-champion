@@ -25,6 +25,8 @@ export interface AdminUser extends User {
   discountCode: string;
   phone: string;
   remarks: string;
+  /** "Tell me about yourself" from the sign-up form. Missing on an older backend. */
+  about?: string;
 }
 
 export interface Plan {
@@ -92,6 +94,8 @@ export interface SignupInput {
   plan: string;
   code: string;
   remarks: string;
+  /** "Tell me about yourself" (required): experience, tech stack, company, location, package. */
+  about: string;
   /** True: already bought the course on Topmate, so no plan and nothing to pay. */
   courseAccess: boolean;
 }

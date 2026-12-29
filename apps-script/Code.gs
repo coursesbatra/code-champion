@@ -9,6 +9,7 @@
  *   Discounts  discount codes for the sign-up form (percent or fixed amount, plans, dates, max uses)
  *   Settings   currency, sign-up on/off, and the payment details (UPI ID, QR image, WhatsApp group) of the sign-up form
  *   AuditLog   every change made from the admin panel or the sign-up form
+ *   Feedback   feedback and testimonials sent from the website's Feedback page (created with the first message)
  *
  * Read-only views of the Users tab (live formulas, made by "Set up sheets"; edit users in the Users tab):
  *   Pending Users   signed up, waiting for payment (status "pending")
@@ -34,6 +35,7 @@ const SHEET_PLANS = "Plans"
 const SHEET_AUDIT = "AuditLog"
 const SHEET_DISCOUNTS = "Discounts"
 const SHEET_SETTINGS = "Settings"
+const SHEET_FEEDBACK = "Feedback"
 
 /** status: active | pending (signed up, not paid yet) | rejected (sign-up turned down) | blocked */
 const STATUSES = ["active", "pending", "rejected", "blocked"]
@@ -50,6 +52,7 @@ const STATUS_TAB_COLUMNS = [
     "amount_due",
     "discount_code",
     "remarks",
+    "about",
     "role",
     "created_at",
     "last_login",
@@ -89,6 +92,7 @@ const USER_HEADERS = [
     "amount_due", // price after the discount: what the user has to pay
     "phone",
     "remarks", // anything the user wrote on the sign-up form
+    "about", // "Tell me about yourself" on the sign-up form: experience, tech stack, company, location, package
 ]
 /** price: empty = the plan is not offered on the sign-up form (you can still give it from the admin panel).
  * original_price: optional, e.g. 2500: shown struck through next to the price. Only when higher than price; nobody pays it. */
@@ -146,6 +150,8 @@ const DEFAULT_SETTINGS = [
     ],
 ]
 const AUDIT_HEADERS = ["time", "admin", "action", "user", "details"]
+const FEEDBACK_HEADERS = ["time", "type", "name", "email", "message"]
+const FEEDBACK_TYPES = ["feedback", "testimonial"]
 
 const USER_SESSION_DAYS = 7 // a login lasts 7 days (never past the plan's expiry)
 const ADMIN_SESSION_HOURS = 8 // admins sign in again every 8 hours
@@ -154,6 +160,9 @@ const LOCK_MINUTES = 15 // …the email is locked for 15 minutes
 const PASSWORD_ITERATIONS = 1000 // PBKDF2-HMAC-SHA256 rounds; higher = safer but slower logins
 const MIN_PASSWORD_LENGTH = 8
 const MAX_REMARKS_LENGTH = 500
+const MAX_ABOUT_LENGTH = 1000
+const MAX_FEEDBACK_LENGTH = 2000
+const MAX_FEEDBACK_PER_HOUR = 10 // each member, against spam
 const MAX_SIGNUPS_PER_HOUR = 30 // all sign-ups together, against spam
 const MAX_BAD_CODES = 20 // wrong discount codes (everyone together)…
 const BAD_CODE_MINUTES = 10 // …per 10 minutes, against guessing codes
@@ -201,9 +210,11 @@ const ACTIONS = {
     signupOptions: signupOptions_,
     quote: quote_,
     signup: signup_,
+    sendFeedback: sendFeedback_,
     adminListUsers: adminListUsers_,
     adminSaveUser: adminSaveUser_,
     adminLogoutUser: adminLogoutUser_,
+    adminListFeedback: adminListFeedback_,
 }
 
 // ───────────────────────────── User actions ─────────────────────────────
@@ -331,7 +342,7 @@ function quote_(body) {
 }
 
 /**
- * { firstName, lastName, email, phone, password, plan, code?, remarks?, courseAccess? } → { email, planLabel, total, currency }
+ * { firstName, lastName, email, phone, password, plan, code?, about, remarks?, courseAccess? } → { email, planLabel, total, currency }
  * courseAccess: true = already bought the course on Topmate: saved with an empty plan and 0 to pay. Check their Topmate
  * payment before activating them.
  * Called when the user presses Confirm on the payment screen. Creates the user with status "pending":
@@ -364,6 +375,14 @@ function signup_(body) {
     const remarks = String(body.remarks || "")
         .trim()
         .slice(0, MAX_REMARKS_LENGTH)
+    const about = String(body.about || "")
+        .trim()
+        .slice(0, MAX_ABOUT_LENGTH)
+    if (!about)
+        throw new ApiError(
+            "VALIDATION",
+            "Tell me about yourself is required: experience, tech stack, company, location, package.",
+        )
     const password = String(body.password || "")
     if (password.length < MIN_PASSWORD_LENGTH) {
         throw new ApiError(
@@ -393,12 +412,16 @@ function signup_(body) {
             body.courseAccess === true
                 ? courseAccessQuote_()
                 : priceQuote_(body.plan, body.code) // inside the lock, so max_uses can't be passed by two sign-ups at once
+        // A Users tab made before the "about" column existed gets it now, so the text isn't lost.
+        if (!headerIndex_(usersSheet_()).about)
+            ensureHeaders_(usersSheet_(), USER_HEADERS)
         appendUser_({
             email: email,
             first_name: asText_(firstName),
             last_name: asText_(lastName),
             phone: asText_(phone),
             remarks: asText_(remarks),
+            about: asText_(about),
             plan: quote.plan,
             start_date: "", // set when you activate the user (admin panel, or status → active in the sheet)
             expiry_date: "",
@@ -616,6 +639,94 @@ function changePassword_(body) {
     return {}
 }
 
+// ───────────────────────────── Feedback ─────────────────────────────
+
+/**
+ * { token, type: "feedback" | "testimonial", message } → {}. Adds a row to the Feedback tab.
+ * Only for logged-in members: the name and email come from their account.
+ */
+function sendFeedback_(body) {
+    const user = requireSession_(body.token)
+    const type = String(body.type || "")
+    if (FEEDBACK_TYPES.indexOf(type) === -1)
+        throw new ApiError("VALIDATION", "Choose feedback or testimonial.")
+    const message = String(body.message || "").trim()
+    if (!message) throw new ApiError("VALIDATION", "Write a message first.")
+    if (message.length > MAX_FEEDBACK_LENGTH)
+        throw new ApiError(
+            "VALIDATION",
+            "Your message can be at most " +
+                MAX_FEEDBACK_LENGTH +
+                " characters.",
+        )
+
+    const cache = CacheService.getScriptCache()
+    const countKey = "feedback:" + user.email
+    withLock_(function () {
+        const sent = Number(cache.get(countKey) || 0)
+        if (sent >= MAX_FEEDBACK_PER_HOUR)
+            throw new ApiError(
+                "TOO_MANY_ATTEMPTS",
+                "Too many messages right now. Try again in an hour.",
+            )
+        const sheet = feedbackSheet_()
+        const index = headerIndex_(sheet)
+        const values = {
+            time: new Date(),
+            type: type,
+            name: asText_((user.first_name + " " + user.last_name).trim()),
+            email: asText_(user.email),
+            message: asText_(message),
+        }
+        const row = new Array(sheet.getLastColumn()).fill("")
+        Object.keys(values).forEach(function (key) {
+            if (index[key]) row[index[key] - 1] = values[key]
+        })
+        sheet.appendRow(row)
+        cache.put(countKey, String(sent + 1), 3600)
+    })
+    return {}
+}
+
+/** { token } → { items: [{ id, time, type, name, email, message }] }, newest first. */
+function adminListFeedback_(body) {
+    requireSession_(body.token, { admin: true })
+    const items = readTable_(SHEET_FEEDBACK, FEEDBACK_HEADERS, [])
+        .map(function (r, i) {
+            return {
+                id: i + 2, // the sheet row
+                time: r.time instanceof Date ? r.time.toISOString() : "",
+                type: String(r.type || "")
+                    .trim()
+                    .toLowerCase(),
+                name: String(r.name || ""),
+                email: String(r.email || ""),
+                message: String(r.message || ""),
+            }
+        })
+        .filter(function (item) {
+            return item.message
+        })
+        .reverse()
+    return { items: items }
+}
+
+/** The Feedback tab, created when it is missing, so an existing sheet needs no set-up step. */
+function feedbackSheet_() {
+    const book = SpreadsheetApp.getActiveSpreadsheet()
+    const existing = book.getSheetByName(SHEET_FEEDBACK)
+    if (existing && existing.getLastRow() > 0) return existing
+    const sheet = existing || book.insertSheet(SHEET_FEEDBACK)
+    ensureHeaders_(sheet, FEEDBACK_HEADERS)
+    const index = headerIndex_(sheet)
+    sheet
+        .getRange(2, index.time, sheet.getMaxRows() - 1)
+        .setNumberFormat("yyyy-mm-dd hh:mm")
+    sheet.setColumnWidth(index.message, 480)
+    sheet.getRange(2, index.message, sheet.getMaxRows() - 1).setWrap(true)
+    return sheet
+}
+
 // ───────────────────────────── Admin actions ─────────────────────────────
 
 /** { token } → { users, plans }. */
@@ -638,6 +749,7 @@ function adminListUsers_(body) {
         info.discountCode = String(user.discount_code || "")
         info.phone = String(user.phone || "")
         info.remarks = String(user.remarks || "")
+        info.about = String(user.about || "")
         return info
     })
     return {
@@ -1294,7 +1406,7 @@ function onOpen() {
         .addToUi()
 }
 
-/** Creates the Users, Plans and AuditLog tabs (keeps any that exist) and the SESSION_SECRET. Safe to run again. */
+/** Creates the Users, Plans, AuditLog, Feedback… tabs (keeps any that exist) and the SESSION_SECRET. Safe to run again. */
 function setupSheets() {
     const book = SpreadsheetApp.getActiveSpreadsheet()
     const ui = SpreadsheetApp.getUi()
@@ -1417,6 +1529,7 @@ function setupSheets() {
         audit.getRange(1, 1, 1, AUDIT_HEADERS.length).setFontWeight("bold")
     }
 
+    feedbackSheet_()
     setupStatusTabs_(book, users)
 
     const props = PropertiesService.getScriptProperties()
@@ -1437,7 +1550,7 @@ function setupSheets() {
         : "\n\nStill to do: add LESSON_KEY in Project Settings → Script Properties."
     ui.alert(
         "Sheets are ready.",
-        "Users, Plans, Discounts, Settings, AuditLog and the Pending / Active / Expired / " +
+        "Users, Plans, Discounts, Settings, AuditLog, Feedback and the Pending / Active / Expired / " +
             "Rejected Users tabs are set up and SESSION_SECRET was created." +
             missingKey,
         ui.ButtonSet.OK,

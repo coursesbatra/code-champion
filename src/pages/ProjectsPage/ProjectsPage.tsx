@@ -11,6 +11,9 @@ export function ProjectsPage() {
       <div className={styles.titleRow}>
         <h2 className={styles.title}>1. Choose a language</h2>
         <div className={styles.links}>
+          <ButtonLink to="/setup" variant="secondary">
+            ⚙️ Setup
+          </ButtonLink>
           <ButtonLink to="/standards" variant="secondary">
             📐 Coding standards
           </ButtonLink>

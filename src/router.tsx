@@ -2,7 +2,9 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { LessonLayout } from "./layouts/LessonLayout";
 import { RootLayout } from "./layouts/RootLayout";
 import { authRoutes, MembersOnly } from "./modules/auth";
+import { feedbackRoutes } from "./modules/feedback";
 import { oopsRoutes } from "./modules/oops";
+import { setupRoutes } from "./modules/setup";
 import { standardsRoutes } from "./modules/standards";
 import { statusCodeRoutes } from "./modules/status-codes";
 import { GenAiProjects } from "./pages/GenAiProjects";
@@ -23,9 +25,11 @@ import { SelectStackHint, StackProjects } from "./pages/StackProjects";
  * /learn/:languageId/:projectId               → redirects to the first step
  * /learn/:languageId/:projectId/:stepId       → one lesson step (what, prerequisites, flow, ...); members only
  * /login, /signup, /change-password, /admin  → log in, sign up, change password, manage users (modules/auth)
+ * /feedback, /admin/feedback                 → send feedback or a testimonial, read them (modules/feedback)
  * /status-code                                → HTTP status codes       (modules/status-codes); members only
  * /standards, /standards/:standardId          → coding standards        (modules/standards); members only
  * /oops, /oops/:conceptId                     → OOP concepts            (modules/oops); members only
+ * /setup, /setup/:guideId                     → database set-up guides  (modules/setup); members only
  * /projects/*                                 → old links, redirected to the same path without /projects
  */
 export const router = createBrowserRouter([
@@ -50,10 +54,11 @@ export const router = createBrowserRouter([
         ],
       },
       ...authRoutes,
+      ...feedbackRoutes,
       {
         // Members only: visitors see the lock screen (modules/auth → MembersOnly).
         element: <MembersOnly />,
-        children: [...statusCodeRoutes, ...standardsRoutes, ...oopsRoutes],
+        children: [...statusCodeRoutes, ...standardsRoutes, ...oopsRoutes, ...setupRoutes],
       },
       {
         path: "learn/:languageId/:projectId",

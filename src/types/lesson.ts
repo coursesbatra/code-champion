@@ -101,6 +101,23 @@ export interface Lld {
   decisions: { principle: string; how: string }[];
 }
 
+/**
+ * One step of an install guide.
+ * `language` is for the command block (default: terminal).
+ * `choices` are alternatives inside one step: the learner follows only one of them.
+ */
+export interface InstallStep {
+  /** Short bold heading, e.g. "Create the table". */
+  title?: string;
+  text: string;
+  /** Small actions inside the step, in order, e.g. one per click. */
+  actions?: string[];
+  command?: string;
+  language?: string;
+  link?: { label: string; url: string };
+  choices?: { label: string; text: string; command: string; language?: string }[];
+}
+
 /** Different ways to install the lesson's database. The learner follows one option. */
 export interface DatabaseInstall {
   title: string;
@@ -109,19 +126,7 @@ export interface DatabaseInstall {
     name: string;
     /** Who this way is for, e.g. "Windows · includes pgAdmin". */
     bestFor: string;
-    /**
-     * `language` is for the command block (default: terminal).
-     * `choices` are alternatives inside one step: the learner follows only one of them.
-     */
-    steps: {
-      /** Short bold heading, e.g. "Create the table". */
-      title?: string;
-      text: string;
-      command?: string;
-      language?: string;
-      link?: { label: string; url: string };
-      choices?: { label: string; text: string; command: string; language?: string }[];
-    }[];
+    steps: InstallStep[];
   }[];
   troubleshooting: { problem: string; fix: string }[];
 }
