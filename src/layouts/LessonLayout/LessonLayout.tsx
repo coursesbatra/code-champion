@@ -80,7 +80,7 @@ export function LessonLayout() {
       <Breadcrumb
         items={[
           { label: "Languages", to: "/" },
-          { label: language.name, to: `/${language.id}` },
+          { label: project.catalog?.label ?? language.name, to: project.catalog?.path ?? `/${language.id}` },
           { label: project.title },
         ]}
       />

@@ -5,6 +5,7 @@ import { authRoutes, MembersOnly } from "./modules/auth";
 import { oopsRoutes } from "./modules/oops";
 import { standardsRoutes } from "./modules/standards";
 import { statusCodeRoutes } from "./modules/status-codes";
+import { GenAiProjects } from "./pages/GenAiProjects";
 import { LegacyRedirect } from "./pages/LegacyRedirect";
 import { LessonStepPage } from "./pages/LessonStepPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -18,6 +19,7 @@ import { SelectStackHint, StackProjects } from "./pages/StackProjects";
  * /                                           → 1. languages (no language selected yet)
  * /:languageId                                → 1. languages + 2. that language's stacks (same page)
  * /:languageId/:stackId                       → 1 + 2 + 3. the stack's projects (same page)
+ * /genai, /genai/:tabId                       → 1. languages + 2. GenAI projects in tabs (All, Node.js, Python)
  * /learn/:languageId/:projectId               → redirects to the first step
  * /learn/:languageId/:projectId/:stepId       → one lesson step (what, prerequisites, flow, ...); members only
  * /login, /signup, /change-password, /admin  → log in, sign up, change password, manage users (modules/auth)
@@ -36,6 +38,7 @@ export const router = createBrowserRouter([
         element: <ProjectsPage />,
         children: [
           { index: true, element: <SelectLanguageHint /> },
+          { path: "genai/:tabId?", element: <GenAiProjects /> },
           {
             path: ":languageId",
             element: <StackList />,

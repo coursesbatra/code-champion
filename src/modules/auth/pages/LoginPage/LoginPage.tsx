@@ -74,8 +74,8 @@ export function LoginPage() {
         </p>
 
         <p className={styles.help}>
-          Logging in here logs you out on your other device. No account yet? <Link to="/signup">Sign up</Link> for a
-          3-month, 6-month or 1-year plan.
+          Logging in here logs you out on your other device. No account yet?{" "}
+          <Link to="/signup">Click here to SignUp</Link>
         </p>
       </Card>
     </div>

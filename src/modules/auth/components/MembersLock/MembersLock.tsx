@@ -41,7 +41,7 @@ export function MembersLock({ heading, message }: MembersLockProps) {
             Log in to unlock
           </ButtonLink>
           <span className={styles.hint}>
-            No account yet? <Link to="/signup">Sign up</Link> for a 3-month, 6-month or 1-year plan.
+            No account yet? <Link to="/signup">Click here to SignUp</Link>
           </span>
         </div>
       </div>

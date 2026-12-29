@@ -14,5 +14,4 @@ export const tech = {
   node: { name: "Node.js (Express)", logo: devicon("nodejs/nodejs-original.svg") },
   spring: { name: "Spring Boot", logo: devicon("spring/spring-original.svg") },
   fastapi: { name: "FastAPI", logo: devicon("fastapi/fastapi-original.svg") },
-  aspnet: { name: "ASP.NET Core", logo: devicon("dotnetcore/dotnetcore-original.svg") },
 } satisfies Record<string, Tech>;

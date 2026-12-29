@@ -5,7 +5,7 @@ import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import errorScreenshot from "../../assets/screenshots/crud/react/error.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
 
-// The one Claude Code skill file that builds this project (read from .claude/skills/).
+// The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-nextjs-only/SKILL.md?raw";
 
 // The walkthrough shows the exact code of the finished project in demos/crud/nextjs.
@@ -531,7 +531,7 @@ export const nextjsCrudLesson: Lesson = {
   // 7. Try it live
   demo: {
     intro:
-      "The finished app looks exactly like the React version (screenshots below). Use the Claude Code skill below to build it in your own folder. " +
+      "The finished app looks exactly like the React version (screenshots below). Use the skill below (with Claude Code or GitHub Copilot) to build it in your own folder. " +
       "When you're ready, the full-stack Next.js lesson moves the tasks into PostgreSQL with route handlers.",
     screenshots: [
       { src: listScreenshot, alt: "Task Manager with four tasks, one marked as done", caption: "Tasks loaded from localStorage." },
@@ -542,7 +542,6 @@ export const nextjsCrudLesson: Lesson = {
       name: "crud-nextjs-only",
       description:
         "Sets up a new Next.js project and builds this Task Manager with a hydration-safe localStorage store, following the lesson's design, then checks every scenario.",
-      installPath: ".claude/skills/crud-nextjs-only/",
       content: skillSrc,
     },
     nextSteps: [

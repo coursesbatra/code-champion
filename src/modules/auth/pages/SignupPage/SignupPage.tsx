@@ -13,7 +13,10 @@ import type { Quote, SignupInput, SignupOptions, SignupResult } from "../../data
 import styles from "./SignupPage.module.css";
 
 /** Used until the backend sends the course name (Settings tab, topmate_course). */
-const DEFAULT_COURSE_NAME = "Ultimate Job Switch Course";
+const DEFAULT_COURSE_NAME = "Code Champion";
+
+/** Where the course is sold, for visitors who have not bought it yet. */
+const TOPMATE_COURSE_URL = "https://topmate.io/manohar/2482077";
 
 /**
  * Route "/signup": the same details as the admin's "Add a user" form, plus phone, remarks, a plan with its price
@@ -185,6 +188,13 @@ export function SignupPage() {
                 <input type="radio" name="join" checked={course} onChange={() => set("courseAccess", true)} />
                 Already bought {courseName} from Topmate
               </label>
+              <p className={styles.joinHint}>
+                Not bought it yet?{" "}
+                <a href={TOPMATE_COURSE_URL} target="_blank" rel="noopener noreferrer">
+                  Click here to buy it on Topmate
+                </a>
+                . All demo tutorials are available on Topmate.
+              </p>
             </fieldset>
 
             {!course && (
@@ -264,7 +274,7 @@ export function SignupPage() {
                   placeholder={
                     course
                       ? `Use the same details as when you bought the ${courseName}. If they don't match, your access will be revoked.`
-                      : "Anything we should know? e.g. which language you want to start with"
+                      : "Anything we should know? e.g. payment details so that we can verify your details to provide you access faster."
                   }
                 />
               </label>
