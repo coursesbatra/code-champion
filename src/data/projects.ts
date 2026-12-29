@@ -28,6 +28,14 @@ export const projects: Project[] = [
     status: "ready",
   },
   {
+    id: "micro-frontend",
+    languageId: "react",
+    title: "Micro-frontend Shop",
+    description: "Three separate React apps (layout, products, cart) joined with Module Federation. Set up with Webpack or Vite.",
+    level: "Advanced",
+    status: "ready",
+  },
+  {
     id: "crud",
     languageId: "angular",
     title: "CRUD Task Manager",

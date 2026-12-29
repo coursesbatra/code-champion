@@ -1,0 +1,65 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.picture {
+  font-size: 32px;
+}
+
+.info {
+  flex: 1;
+  min-width: 140px;
+}
+
+.name,
+.price {
+  margin: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.price {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.quantity button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.total {
+  min-width: 80px;
+  text-align: right;
+}
+
+.remove {
+  border: none;
+  background: none;
+  color: #dc2626;
+  font: inherit;
+  cursor: pointer;
+}

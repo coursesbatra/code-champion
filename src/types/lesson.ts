@@ -56,6 +56,29 @@ export interface HldScenario {
     result: string;
 }
 
+/** Several separately running apps that make one page (micro-frontends). Drawn above the HLD layers. */
+export interface ServiceMapInfo {
+    services: {
+        name: string;
+        role: string;
+        /** Where it runs, e.g. "localhost:3001". */
+        address: string;
+        items: string[];
+        /** What this server sends to the browser. */
+        sends: string;
+        /** Highlights the parent app. */
+        main?: boolean;
+    }[];
+    /** The browser page: which part comes from which app. */
+    page: { title: string; parts: { name: string; from: string; main?: boolean }[] };
+}
+
+/** A frame around the classes of one app, like a UML package. Its classes must sit next to each other on the grid. */
+export interface UmlGroup {
+    name: string;
+    classIds: string[];
+}
+
 /** One box in a UML class diagram: a class, module, component, hook or interface. */
 export interface UmlClass {
     id: string;
@@ -95,7 +118,7 @@ export interface UmlSequence {
 /** Low-level design: UML class diagram + sequence diagrams + design decisions. */
 export interface Lld {
     intro: string;
-    classDiagram: { classes: UmlClass[]; relations: UmlRelation[] };
+    classDiagram: { classes: UmlClass[]; relations: UmlRelation[]; groups?: UmlGroup[] };
     sequences: UmlSequence[];
     /** Design decisions and the principle behind each one. */
     decisions: { principle: string; how: string }[];
@@ -160,6 +183,9 @@ export interface Lesson {
     // 4. HLD & scenarios
     hld: {
         intro: string;
+        serviceMap?: ServiceMapInfo;
+        /** Heading above the layers. Default: "High-level design". */
+        layersTitle?: string;
         layers: { name: string; description: string; items: string[] }[];
         scenarios: HldScenario[];
     };

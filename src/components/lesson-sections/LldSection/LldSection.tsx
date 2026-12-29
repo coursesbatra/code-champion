@@ -20,7 +20,7 @@ export function LldSection({ lesson }: { lesson: Lesson }) {
         functions. Arrows show who depends on whom. Drag to move around, hold Ctrl and scroll (or pinch) to zoom,
         and use ⛶ for fullscreen.
       </p>
-      <UmlClassDiagram classes={classDiagram.classes} relations={classDiagram.relations} />
+      <UmlClassDiagram {...classDiagram} />
 
       <h3>Sequence diagrams</h3>
       <p className={styles.hint}>

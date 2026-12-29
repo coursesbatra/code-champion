@@ -1,0 +1,11 @@
+{
+  "name": "micro-frontend",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix products install && npm --prefix cart install && npm --prefix layout install",
+    "dev": "concurrently -n products,cart,layout \"npm --prefix products run dev\" \"npm --prefix cart run dev\" \"npm --prefix layout run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

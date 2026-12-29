@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import type { UmlClass, UmlRelation } from "../../types/lesson";
+import type { UmlClass, UmlGroup, UmlRelation } from "../../types/lesson";
 import { cx } from "../../utils/cx";
 import { svgId } from "../../utils/svgId";
 import { labelWidth, layoutClasses, routeRelation } from "./layout";
@@ -9,13 +9,14 @@ import styles from "./UmlClassDiagram.module.css";
 interface UmlClassDiagramProps {
   classes: UmlClass[];
   relations: UmlRelation[];
+  groups?: UmlGroup[];
 }
 
 /** A UML class diagram drawn with SVG. Hover a class to highlight its relations. */
-export function UmlClassDiagram({ classes, relations }: UmlClassDiagramProps) {
+export function UmlClassDiagram({ classes, relations, groups }: UmlClassDiagramProps) {
   const ids = useId();
   const [hovered, setHovered] = useState<string | null>(null);
-  const layout = layoutClasses(classes, relations);
+  const layout = layoutClasses(classes, relations, groups);
   const openArrow = svgId(ids, "open");
   const triangle = svgId(ids, "triangle");
 
@@ -48,6 +49,15 @@ export function UmlClassDiagram({ classes, relations }: UmlClassDiagramProps) {
               <path d="M1,1 L13,7 L1,13 Z" className={styles.markerTriangle} />
             </marker>
           </defs>
+
+          {layout.frames.map((frame) => (
+            <g key={frame.name}>
+              <rect x={frame.x} y={frame.y} width={frame.width} height={frame.height} rx={10} className={styles.group} />
+              <text x={frame.x + 14} y={frame.y + 24} className={styles.groupName}>
+                {frame.name}
+              </text>
+            </g>
+          ))}
 
           {/* Lines first, boxes on top of them, labels last so nothing ever hides a label. */}
           {routed.map(({ relation, path }) => (

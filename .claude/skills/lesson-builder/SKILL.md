@@ -30,7 +30,7 @@ React / Node.js / Java / Python    CRUD, Auth, ...                What is it? ..
 | 5 | **Walkthrough**       | Step-by-step build: commands, folder structure, and the code for every file.         |
 | 6 | **How it flows**      | Animated, step-by-step flow diagram (GIF-style) for each operation.                  |
 | 7 | **HLD & scenarios**   | High-level design (layers and components) plus real scenarios from the problem.     |
-| 8 | **LLD** (optional)  | Low-level design as UML, drawn with code: a class diagram (`lld.classDiagram`: classes with «stereotype», attributes, methods, grid `col`/`row`; relations `uses` / `has` / `realizes`), sequence diagrams (`lld.sequences`: participants + messages, `reply: true` for returns) and design decisions. Use the real function names from the demo code. Every current project has one; skip it only for a tiny project with nothing to design. The tab appears only when `lld` is set. |
+| 8 | **LLD** (optional)  | Low-level design as UML, drawn with code: a class diagram (`lld.classDiagram`: classes with «stereotype», attributes, methods, grid `col`/`row`; relations `uses` / `has` / `realizes`), sequence diagrams (`lld.sequences`: participants + messages, `reply: true` for returns) and design decisions. Use the real function names from the demo code. Every current project has one; skip it only for a tiny project with nothing to design. The tab appears only when `lld` is set. For a project made of several separately running apps, also set `hld.serviceMap` and `lld.classDiagram.groups` (see `content/micro-frontend/react.tsx`). |
 
 ## Where things live in `src/`
 
@@ -127,6 +127,8 @@ asks how to get a database, it lists options (local install, a hosted service, D
 and pass both to `demo.skill` as an array, each with a `label` (see `crud-react-nodejs-postgressql-docker` and
 `crud-react-nodejs-postgressql-pgadmin`). Only a `-docker` skill may start a container, and it never removes, stops or
 renames an existing container or volume without asking. Sections 2 to 6 are the same in both files: change them together.
+The same pattern is used for the build tool: `micro-frontend-react-webpack` and `micro-frontend-react-vite`. Their demo keeps one
+`src/` per app, and only the set-up files are separate (`demos/micro-frontend/react/webpack/` and `vite/`).
 
 **Python: always uv.** `uv init`, `uv add`, `uv run`, `uv sync`; `pyproject.toml` + `uv.lock`.
 Never pip, `python -m venv`, `requirements.txt` or activating a virtual environment.
