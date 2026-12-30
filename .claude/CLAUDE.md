@@ -32,7 +32,9 @@ src/                        # The learning website (React + TypeScript + Vite), 
 └── modules/                # Self-contained features, separate from projects
     ├── status-codes/       # /status-code: HTTP status code reference
     ├── standards/          # /standards: coding standards per language and platform
+    ├── setup/              # /setup: database set-up guides (PostgreSQL and MongoDB, each installed locally or in Docker)
     ├── oops/               # /oops: OOP concepts with interactive visualizations + code in 4 languages
+    ├── feedback/           # /feedback (logged-in members), /admin/feedback: feedback and testimonials, saved in the Feedback tab
     └── auth/               # /login, /admin: members login (Apps Script backend), locked lessons, watermark
 ```
 
@@ -42,11 +44,11 @@ src/                        # The learning website (React + TypeScript + Vite), 
 - `npm run build`: type-check and build
 
 ## Members, login and encrypted lessons
-- Backend = `apps-script/Code.gs` on a Google Sheet (tabs Users, Plans, Discounts, Settings, AuditLog,
+- Backend = `apps-script/Code.gs` on a Google Sheet (tabs Users, Plans, Discounts, Settings, AuditLog, Feedback,
   plus read-only FILTER views Pending / Active / Expired / Rejected Users). Statuses: active, pending, rejected, blocked.
   No Node/serverless backend.
   The admin adds paid users (plans 3M / 6M / 1Y); one device per user; sessions last 7 days (8 h for admins).
-- `/signup`: visitors fill in their details (with phone and remarks), pick a plan (price from the Plans tab) and can
+- `/signup`: visitors fill in their details (with phone, optional remarks and a required "Tell me about yourself"), pick a plan (price from the Plans tab) and can
   apply a discount code (Discounts tab). "Continue to payment" opens a dialog (UPI QR, WhatsApp group); only Confirm
   saves the user, with status `pending`. They can log in once the admin sets it to `active` after checking the payment.
   Or they choose "Already bought <course> from Topmate" (`courseAccess`): no plan, 0 to pay, the admin checks Topmate.
@@ -56,7 +58,7 @@ src/                        # The learning website (React + TypeScript + Vite), 
 - `.env.local` (never committed): `VITE_APPS_SCRIPT_URL` (web app URL) and `LESSON_KEY` (32 bytes, base64).
   The same `LESSON_KEY` goes into the Apps Script's Script Properties.
 - Lessons load lazily from `src/content/index.ts`; each lesson file needs `export default`.
-  The members-only modules (oops, standards, status-codes) expose their pages through `members.ts`, loaded by
+  The members-only modules (oops, setup, standards, status-codes) expose their pages through `members.ts`, loaded by
   `<ProtectedView>` in their `routes.tsx`; only `routes.tsx` and `index.ts` of those modules are public.
 - `npm run build` encrypts every chunk with lesson, demo, skill or members-module code into `dist/lessons/*.bin`
   (decrypted by `src/protected/loader.ts`) and fails without `LESSON_KEY`. Never import those files from public

@@ -6,7 +6,7 @@ import type { Plugin } from "vite";
  * Build-time encryption of members-only code (only for `vite build`, never in dev).
  *
  * Paid content: lessons (src/content/<project>/<language>.tsx), the demo code they show (src/demos/**), the skill
- * files (.claude/skills/**) and the members-only modules (src/modules/oops|standards|status-codes, except their
+ * files (.claude/skills/**) and the members-only modules (src/modules/oops|setup|standards|status-codes, except their
  * public routes.tsx and index.ts). Lessons and each module's members.ts are loaded with import(), so Vite puts them
  * in their own chunks. This plugin then:
  *   1. encrypts every chunk that contains paid content with AES-256-GCM (key = LESSON_KEY from .env.local),
@@ -24,7 +24,7 @@ const PAID = [
   /[\\/]src[\\/]content[\\/]/,
   /[\\/]src[\\/]demos[\\/]/,
   /[\\/]\.claude[\\/]skills[\\/]/,
-  /[\\/]src[\\/]modules[\\/](oops|standards|status-codes)[\\/]/,
+  /[\\/]src[\\/]modules[\\/](oops|setup|standards|status-codes)[\\/]/,
 ];
 /** Public files inside paid folders: the list of lessons, and each module's routes and public API. */
 const PUBLIC = [

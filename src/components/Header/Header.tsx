@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { UserMenu } from "../../modules/auth";
+import { FeedbackLink } from "../../modules/feedback";
 import { ThemeToggle } from "../ThemeToggle";
 import styles from "./Header.module.css";
 
@@ -20,6 +21,7 @@ export function Header() {
         </span>
       </div>
       <div className={styles.actions}>
+        <FeedbackLink />
         <UserMenu />
         <ThemeToggle />
       </div>

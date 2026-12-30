@@ -6,7 +6,7 @@ import { Watermark } from "../Watermark";
 import styles from "./MembersOnly.module.css";
 
 /**
- * Layout route for members-only pages (OOP concepts, coding standards, HTTP status codes).
+ * Layout route for members-only pages (set-up guides, OOP concepts, coding standards, HTTP status codes).
  * Visitors see the lock screen; members see the page with the brand name as a watermark.
  */
 export function MembersOnly() {
@@ -17,7 +17,7 @@ export function MembersOnly() {
     return (
       <MembersLock
         heading="This page is for members"
-        message="Log in with your plan to open the OOP concepts, coding standards and the HTTP status codes reference."
+        message="Log in with your plan to open the database set-up guides, OOP concepts, coding standards and the HTTP status codes reference."
       />
     );
   }

@@ -1,5 +1,5 @@
 import type { DatabaseInstall } from "../../types/lesson";
-import { CodeBlock } from "../CodeBlock";
+import { InstallSteps } from "../InstallSteps";
 import { DataTable } from "../ui/DataTable";
 import styles from "./DatabaseInstallGuide.module.css";
 
@@ -16,30 +16,7 @@ export function DatabaseInstallGuide({ guide }: { guide: DatabaseInstall }) {
             <span className={styles.name}>{option.name}</span>
             <span className={styles.bestFor}>{option.bestFor}</span>
           </summary>
-          <ol className={styles.steps}>
-            {option.steps.map((step) => (
-              <li key={step.text}>
-                {step.title && <strong className={styles.stepTitle}>{step.title}</strong>}
-                {step.text}
-                {step.link && (
-                  <>
-                    {" "}
-                    <a href={step.link.url} target="_blank" rel="noreferrer">
-                      {step.link.label}
-                    </a>
-                  </>
-                )}
-                {step.command && <CodeBlock code={step.command} language={step.language ?? "terminal"} />}
-                {step.choices?.map((choice) => (
-                  <div key={choice.label} className={styles.choice}>
-                    <p className={styles.choiceLabel}>{choice.label}</p>
-                    <p className={styles.choiceText}>{choice.text}</p>
-                    <CodeBlock code={choice.command} language={choice.language ?? "terminal"} />
-                  </div>
-                ))}
-              </li>
-            ))}
-          </ol>
+          <InstallSteps steps={option.steps} />
         </details>
       ))}
 

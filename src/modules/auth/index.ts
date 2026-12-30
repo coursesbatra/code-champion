@@ -6,5 +6,5 @@ export { UserMenu } from "./components/UserMenu";
 export { MembersLock } from "./components/MembersLock";
 export { MembersOnly } from "./components/MembersOnly";
 export { Watermark } from "./components/Watermark";
-export { isSessionError } from "./data/api";
+export { callApi, isSessionError } from "./data/api";
 export type { User } from "./data/types";

@@ -1,0 +1,1 @@
+export { AdminFeedbackPage } from "./AdminFeedbackPage";
