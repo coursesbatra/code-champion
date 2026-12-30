@@ -70,7 +70,7 @@ export function LessonLayout() {
     content = (
       <div className={styles.protected}>
         <Outlet context={context} />
-        {user && <Watermark text="College to Corporate" />}
+        {user && <Watermark text="Manohar Batra" />}
       </div>
     );
   }

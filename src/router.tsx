@@ -6,6 +6,7 @@ import { feedbackRoutes } from "./modules/feedback";
 import { projectIdeasRoutes } from "./modules/project-ideas";
 import { oopsRoutes } from "./modules/oops";
 import { setupRoutes } from "./modules/setup";
+import { skillFilesPublicRoutes, skillFilesRoutes } from "./modules/skill-files";
 import { standardsRoutes } from "./modules/standards";
 import { statusCodeRoutes } from "./modules/status-codes";
 import { GenAiProjects } from "./pages/GenAiProjects";
@@ -33,6 +34,7 @@ import { SelectStackHint, StackProjects } from "./pages/StackProjects";
  * /standards, /standards/:standardId          → coding standards        (modules/standards); members only
  * /oops, /oops/:conceptId                     → OOP concepts            (modules/oops); members only
  * /setup, /setup/:guideId                     → database set-up guides  (modules/setup); members only
+ * /skill-files, /skill-files/:skillId         → ready-made SKILL files  (modules/skill-files): public list, each file members only
  * /projects/*                                 → old links, redirected to the same path without /projects
  */
 export const router = createBrowserRouter([
@@ -59,10 +61,11 @@ export const router = createBrowserRouter([
       ...authRoutes,
       ...feedbackRoutes,
       ...projectIdeasRoutes,
+      ...skillFilesPublicRoutes,
       {
         // Members only: visitors see the lock screen (modules/auth → MembersOnly).
         element: <MembersOnly />,
-        children: [...statusCodeRoutes, ...standardsRoutes, ...oopsRoutes, ...setupRoutes],
+        children: [...statusCodeRoutes, ...standardsRoutes, ...oopsRoutes, ...setupRoutes, ...skillFilesRoutes],
       },
       {
         path: "learn/:languageId/:projectId",

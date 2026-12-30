@@ -6,7 +6,7 @@ const PORT = 5174;
 const BASE_URL = `http://localhost:${PORT}`;
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./e2e/specs",
   fullyParallel: true,
   // On a build server (CI): fail if someone left test.only in the code, and retry twice.
   forbidOnly: !!process.env.CI,

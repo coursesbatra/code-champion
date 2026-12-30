@@ -1,0 +1,1 @@
+export { SkillFileDetailPage } from "./SkillFileDetailPage";

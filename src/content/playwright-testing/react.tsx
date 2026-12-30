@@ -25,11 +25,13 @@ import taskAppCssSrc from "../../demos/playwright-testing/react/src/components/T
 // Part 2: the Playwright tests.
 import configSrc from "../../demos/playwright-testing/react/playwright.config.ts?raw";
 import taskPageSrc from "../../demos/playwright-testing/react/e2e/pages/TaskPage.ts?raw";
-import fixturesSrc from "../../demos/playwright-testing/react/e2e/fixtures.ts?raw";
-import createSpecSrc from "../../demos/playwright-testing/react/e2e/create.spec.ts?raw";
-import readSpecSrc from "../../demos/playwright-testing/react/e2e/read.spec.ts?raw";
-import updateSpecSrc from "../../demos/playwright-testing/react/e2e/update.spec.ts?raw";
-import deleteSpecSrc from "../../demos/playwright-testing/react/e2e/delete.spec.ts?raw";
+import constantsSrc from "../../demos/playwright-testing/react/e2e/utils/constants.ts?raw";
+import fixturesSrc from "../../demos/playwright-testing/react/e2e/utils/fixtures.ts?raw";
+import taskStubsSrc from "../../demos/playwright-testing/react/e2e/stubs/tasks.ts?raw";
+import createSpecSrc from "../../demos/playwright-testing/react/e2e/specs/create.spec.ts?raw";
+import readSpecSrc from "../../demos/playwright-testing/react/e2e/specs/read.spec.ts?raw";
+import updateSpecSrc from "../../demos/playwright-testing/react/e2e/specs/update.spec.ts?raw";
+import deleteSpecSrc from "../../demos/playwright-testing/react/e2e/specs/delete.spec.ts?raw";
 
 const ADD_SCRIPTS = `npm pkg set scripts.test:e2e="playwright test"
 npm pkg set scripts.test:e2e:ui="playwright test --ui"
@@ -58,6 +60,7 @@ const playwrightReactLesson: Lesson = {
       { term: "Auto-waiting", meaning: "Playwright waits until an element is ready, so you don't add delays yourself." },
       { term: "Page object", meaning: "One class that knows where everything is on a page, shared by all tests." },
       { term: "Fixture", meaning: "Something prepared before each test, e.g. the app already open." },
+      { term: "Stub", meaning: "Ready-made data for a test, e.g. a list of invalid titles." },
     ],
     problemStatement:
       "Your Task Manager works today. But after every change you must add, edit, tick, delete and refresh by hand to be sure nothing broke, " +
@@ -149,8 +152,13 @@ const playwrightReactLesson: Lesson = {
       },
       {
         name: "Test helpers",
-        description: "Open the app and find things on the page.",
-        items: ["fixtures.ts: opens the app for each test", "TaskPage.ts: locators and actions"],
+        description: "Open the app, find things on the page and hold the test data.",
+        items: [
+          "pages/TaskPage.ts: locators and actions",
+          "stubs/tasks.ts: ready-made test data",
+          "utils/fixtures.ts: opens the app for each test",
+          "utils/constants.ts: messages, title limit, storage key",
+        ],
       },
       {
         name: "Playwright",
@@ -223,19 +231,37 @@ const playwrightReactLesson: Lesson = {
           id: "config",
           name: "playwright.config",
           stereotype: "module",
-          attributes: ["+ testDir = \"./e2e\"", "+ use.baseURL: string", "+ projects: 3 browsers", "+ webServer.command: string"],
+          attributes: ["+ testDir = \"./e2e/specs\"", "+ use.baseURL: string", "+ projects: 3 browsers", "+ webServer.command: string"],
           methods: [],
           col: 0,
           row: 1,
         },
         {
           id: "fixtures",
-          name: "fixtures",
+          name: "utils/fixtures",
           stereotype: "module",
           attributes: ["+ taskPage: TaskPage  (fixture)"],
           methods: ["+ test", "+ expect"],
           col: 1,
           row: 0,
+        },
+        {
+          id: "stubs",
+          name: "stubs/tasks",
+          stereotype: "module",
+          attributes: ["+ longestTitle: string", "+ invalidTitles: { name, title, message }[]", "+ brokenSavedTasks: string"],
+          methods: [],
+          col: 1,
+          row: 1,
+        },
+        {
+          id: "constants",
+          name: "utils/constants",
+          stereotype: "module",
+          attributes: ["+ STORAGE_KEY: string", "+ MAX_TITLE_LENGTH: number", "+ MESSAGES: object"],
+          methods: [],
+          col: 2,
+          row: 1,
         },
         {
           id: "taskPage",
@@ -282,6 +308,9 @@ const playwrightReactLesson: Lesson = {
       ],
       relations: [
         { from: "specs", to: "fixtures", kind: "uses", label: "imports test" },
+        { from: "specs", to: "stubs", kind: "uses", label: "test data" },
+        { from: "stubs", to: "constants", kind: "uses", label: "messages, limit" },
+        { from: "taskPage", to: "constants", kind: "uses", label: "messages" },
         { from: "fixtures", to: "taskPage", kind: "uses", label: "creates" },
         { from: "taskPage", to: "page", kind: "has", label: "page" },
         { from: "page", to: "app", kind: "uses", label: "opens in browser" },
@@ -330,6 +359,7 @@ const playwrightReactLesson: Lesson = {
     decisions: [
       { principle: "Test what the user sees", how: "Tests check text, buttons and checkboxes, never React state or CSS class names." },
       { principle: "Page object", how: "All locators are in TaskPage. If a button is renamed, you change one line, not every test." },
+      { principle: "One folder per job", how: "Tests are in specs, locators in pages, test data in stubs, shared helpers in utils. You always know where to look." },
       { principle: "Independent tests", how: "Each test gets an empty browser profile and adds its own tasks, so tests can run in any order and at the same time." },
       { principle: "No fixed delays", how: "expect() tries again until the result is right or the time is up. waitForTimeout() is never needed." },
       { principle: "Own port", how: "Tests use port 5174 with --strictPort, so they don't open another Vite app that is already on 5173." },
@@ -388,12 +418,18 @@ const playwrightReactLesson: Lesson = {
 │   ├── index.css
 │   └── main.tsx
 ├── e2e/                           # PART 2: the Playwright tests
-│   ├── pages/TaskPage.ts          # Page object: finds things on the page
-│   ├── fixtures.ts                # Opens the app before each test
-│   ├── create.spec.ts
-│   ├── read.spec.ts
-│   ├── update.spec.ts
-│   └── delete.spec.ts
+│   ├── pages/
+│   │   └── TaskPage.ts            # Page object: finds things on the page
+│   ├── specs/                     # The tests, one file per CRUD operation
+│   │   ├── create.spec.ts
+│   │   ├── read.spec.ts
+│   │   ├── update.spec.ts
+│   │   └── delete.spec.ts
+│   ├── stubs/
+│   │   └── tasks.ts               # Ready-made test data
+│   └── utils/
+│       ├── constants.ts           # Messages, title limit, storage key
+│       └── fixtures.ts            # Opens the app before each test
 ├── playwright.config.ts
 └── package.json`,
         },
@@ -455,6 +491,18 @@ const playwrightReactLesson: Lesson = {
       tip: "If you skipped the Playwright commands in Set-up, run them now: the package, the browsers and the scripts.",
     },
     {
+      title: "Part 2 · Playwright: constants and test data",
+      description:
+        "constants.ts holds the values that several files need: the messages, the title limit and the localStorage key. " +
+        "stubs/tasks.ts holds ready-made test data, so the spec files stay short and easy to read.",
+      files: [
+        { file: "e2e/utils/constants.ts", language: "ts", code: constantsSrc },
+        { file: "e2e/stubs/tasks.ts", language: "ts", code: taskStubsSrc },
+      ],
+      tip:
+        "The messages are written again here and not imported from the app. If someone changes a message in the app by mistake, a test fails and tells you.",
+    },
+    {
       title: "Part 2 · Playwright: write the page object",
       description:
         "TaskPage knows how to find everything on the page. Use getByRole, getByLabel and getByText: they find things the way a user does. " +
@@ -466,14 +514,14 @@ const playwrightReactLesson: Lesson = {
       title: "Part 2 · Playwright: open the app for every test",
       description:
         "A fixture prepares something before a test. Ours opens the app and gives the test a ready TaskPage, so no test repeats that code.",
-      files: [{ file: "e2e/fixtures.ts", language: "ts", code: fixturesSrc }],
+      files: [{ file: "e2e/utils/fixtures.ts", language: "ts", code: fixturesSrc }],
     },
     {
       title: "Part 2 · Playwright: test Create",
       description:
         "Your first tests! Each one does something, then checks the screen with expect(). " +
-        "The invalid titles are in a list, so one test body covers three cases. We also test the limit: 200 characters is fine, 201 is not.",
-      files: [{ file: "e2e/create.spec.ts", language: "ts", code: createSpecSrc }],
+        "The invalid titles come from stubs/tasks.ts, so one test body covers three cases. We also test the limit: 200 characters is fine, 201 is not.",
+      files: [{ file: "e2e/specs/create.spec.ts", language: "ts", code: createSpecSrc }],
       command: "npx playwright test create --project=chromium",
       tip: "Always write await before actions and before expect(). A missing await is the most common mistake in Playwright tests.",
     },
@@ -481,21 +529,21 @@ const playwrightReactLesson: Lesson = {
       title: "Part 2 · Playwright: test Read",
       description:
         "Check the empty message, the order, and that tasks are still there after page.reload(). " +
-        "The last test puts broken data in localStorage to prove that the app doesn't crash.",
-      files: [{ file: "e2e/read.spec.ts", language: "ts", code: readSpecSrc }],
+        "The last test puts the broken data from our stubs in localStorage to prove that the app doesn't crash.",
+      files: [{ file: "e2e/specs/read.spec.ts", language: "ts", code: readSpecSrc }],
       command: "npx playwright test read --project=chromium",
     },
     {
       title: "Part 2 · Playwright: test Update",
       description:
         "beforeEach adds one task before every test in the file. Then we test save, cancel, an empty title, and ticking the task on and off.",
-      files: [{ file: "e2e/update.spec.ts", language: "ts", code: updateSpecSrc }],
+      files: [{ file: "e2e/specs/update.spec.ts", language: "ts", code: updateSpecSrc }],
       command: "npx playwright test update --project=chromium",
     },
     {
       title: "Part 2 · Playwright: test Delete",
       description: "Start with two tasks, so the test can prove that only the chosen one is removed.",
-      files: [{ file: "e2e/delete.spec.ts", language: "ts", code: deleteSpecSrc }],
+      files: [{ file: "e2e/specs/delete.spec.ts", language: "ts", code: deleteSpecSrc }],
       command: "npx playwright test delete --project=chromium",
     },
     {

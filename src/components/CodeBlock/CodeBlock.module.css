@@ -99,6 +99,16 @@
   tab-size: 2;
 }
 
+.fullHeight {
+  max-height: none;
+}
+
+.fullHeight pre {
+  width: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .code pre:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;

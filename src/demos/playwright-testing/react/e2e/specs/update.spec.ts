@@ -1,4 +1,5 @@
-import { expect, test } from "./fixtures";
+import { MESSAGES } from "../utils/constants";
+import { expect, test } from "../utils/fixtures";
 
 test.describe("Update a task", () => {
   // Every test in this file starts with one task.
@@ -31,7 +32,7 @@ test.describe("Update a task", () => {
     await taskPage.editInput.fill("");
     await taskPage.saveButton.click();
 
-    await expect(taskPage.error).toHaveText("Title is required.");
+    await expect(taskPage.error).toHaveText(MESSAGES.titleRequired);
     await expect(taskPage.editInput).toBeVisible(); // still in edit mode
   });
 

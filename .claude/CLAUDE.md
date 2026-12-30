@@ -4,7 +4,7 @@
 A learning website that helps people learn programming languages and gain confidence
 through guided lessons, hints, practice exercises, and friendly code reviews.
 
-The home page (`/`) is **Learn by project**. The catalog (languages, stacks, project list) is public; lessons, OOP, standards and status codes
+The home page (`/`) is **Learn by project**. The catalog (languages, stacks, project list) is public; lessons, OOP, standards, status codes and the full SKILL files
 are for paying members (see "Members, login and encrypted lessons" below).
 
 In learn by project, the learner picks a **language** (parent: React, Angular, Next.js, Node.js, Java, Python), then a
@@ -34,6 +34,7 @@ src/                        # The learning website (React + TypeScript + Vite), 
     ├── standards/          # /standards: coding standards per language and platform
     ├── setup/              # /setup: database set-up guides (PostgreSQL and MongoDB, each installed locally or in Docker)
     ├── oops/               # /oops: OOP concepts with interactive visualizations + code in 4 languages
+    ├── skill-files/        # /skill-files (public list), /skill-files/:skillId (members): ready-made SKILL.md files in skills/<name>/, listed in data/index.ts (public) and data/contents.ts (members)
     ├── feedback/           # /feedback (logged-in members), /testimonials (public), /admin/feedback: feedback and testimonials, saved in the Feedback tab
     ├── project-ideas/      # /project-ideas (public), /admin/project-ideas: "More Project Ideas", saved in the ProjectIdeas tab
     └── auth/               # /login, /admin: members login (Apps Script backend), locked lessons, watermark
@@ -61,8 +62,9 @@ src/                        # The learning website (React + TypeScript + Vite), 
 - `.env.local` (never committed): `VITE_APPS_SCRIPT_URL` (web app URL) and `LESSON_KEY` (32 bytes, base64).
   The same `LESSON_KEY` goes into the Apps Script's Script Properties.
 - Lessons load lazily from `src/content/index.ts`; each lesson file needs `export default`.
-  The members-only modules (oops, setup, standards, status-codes) expose their pages through `members.ts`, loaded by
-  `<ProtectedView>` in their `routes.tsx`; only `routes.tsx` and `index.ts` of those modules are public.
+  The members-only modules (oops, setup, standards, status-codes, skill-files) expose their pages through `members.ts`, loaded by
+  `<ProtectedView>` in their `routes.tsx`; only `routes.tsx` and `index.ts` of those modules are public
+  (in skill-files, the list page and `data/index.ts` are public too).
 - `npm run build` encrypts every chunk with lesson, demo, skill or members-module code into `dist/lessons/*.bin`
   (decrypted by `src/protected/loader.ts`) and fails without `LESSON_KEY`. Never import those files from public
   code, or the build stops (that would ship them unencrypted).
