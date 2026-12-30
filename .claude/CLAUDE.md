@@ -34,7 +34,8 @@ src/                        # The learning website (React + TypeScript + Vite), 
     ├── standards/          # /standards: coding standards per language and platform
     ├── setup/              # /setup: database set-up guides (PostgreSQL and MongoDB, each installed locally or in Docker)
     ├── oops/               # /oops: OOP concepts with interactive visualizations + code in 4 languages
-    ├── feedback/           # /feedback (logged-in members), /admin/feedback: feedback and testimonials, saved in the Feedback tab
+    ├── feedback/           # /feedback (logged-in members), /testimonials (public), /admin/feedback: feedback and testimonials, saved in the Feedback tab
+    ├── project-ideas/      # /project-ideas (public), /admin/project-ideas: "More Project Ideas", saved in the ProjectIdeas tab
     └── auth/               # /login, /admin: members login (Apps Script backend), locked lessons, watermark
 ```
 
@@ -44,7 +45,7 @@ src/                        # The learning website (React + TypeScript + Vite), 
 - `npm run build`: type-check and build
 
 ## Members, login and encrypted lessons
-- Backend = `apps-script/Code.gs` on a Google Sheet (tabs Users, Plans, Discounts, Settings, AuditLog, Feedback,
+- Backend = `apps-script/Code.gs` on a Google Sheet (tabs Users, Plans, Discounts, Settings, AuditLog, Feedback, ProjectIdeas,
   plus read-only FILTER views Pending / Active / Expired / Rejected Users). Statuses: active, pending, rejected, blocked.
   No Node/serverless backend.
   The admin adds paid users (plans 3M / 6M / 1Y); one device per user; sessions last 7 days (8 h for admins).
@@ -55,6 +56,8 @@ src/                        # The learning website (React + TypeScript + Vite), 
   The course name is `topmate_course` in the Settings tab.
   Currency, sign-up on/off, UPI ID, QR image (`public/payment-qr.png` by default) and WhatsApp link are in the
   Settings tab. No payment provider is connected.
+- `/testimonials` (header button for visitors) shows the testimonials an admin chose: in `/admin/feedback`, or with the
+  `show` and `company` columns of the Feedback tab. The public `testimonials` action never returns emails.
 - `.env.local` (never committed): `VITE_APPS_SCRIPT_URL` (web app URL) and `LESSON_KEY` (32 bytes, base64).
   The same `LESSON_KEY` goes into the Apps Script's Script Properties.
 - Lessons load lazily from `src/content/index.ts`; each lesson file needs `export default`.
@@ -68,6 +71,7 @@ src/                        # The learning website (React + TypeScript + Vite), 
 - Every component lives in its own folder: `Name.tsx` + `Name.module.css` + `index.ts`.
 - Styling with CSS Modules only; `src/styles/global.css` holds just theme tokens, reset and base styles.
 - Reuse `components/ui/*` (Button, Badge, Card, Note, DataTable…) instead of repeating styles.
+- The menu bar under the header (`components/MainNav`) links the main sections; add new sections there.
 - Navigation with react-router-dom: routes in `src/router.tsx`, nested layouts with `<Outlet />`, `NavLink` for active states.
 - Features that are not projects (references, standards...) are modules: `src/modules/<name>/` with its own
   `data/`, `components/`, `pages/`, a `routes.tsx` exporting `RouteObject[]`, and an `index.ts` public API.

@@ -142,6 +142,11 @@ export function UserMenu() {
                 <span aria-hidden>💬</span> Feedback and testimonials
               </Link>
             )}
+            {isAdmin && (
+              <Link to="/admin/project-ideas" className={styles.item} role="menuitem">
+                <span aria-hidden>💡</span> Project ideas
+              </Link>
+            )}
             {!isAdmin && (
               <Link to="/change-password" className={styles.item} role="menuitem">
                 <span aria-hidden>🔑</span> Change password

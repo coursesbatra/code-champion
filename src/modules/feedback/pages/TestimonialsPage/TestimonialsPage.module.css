@@ -1,0 +1,76 @@
+.title {
+  margin: 0;
+}
+
+.lead {
+  margin: 4px 0 20px;
+  color: var(--muted);
+}
+
+.message {
+  padding: 40px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cards in a row are equally tall, with the name at the bottom. */
+.card.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  /* 3D look: a thick bottom edge and a deep shadow. */
+  border: 1px solid var(--chip-border);
+  border-bottom: 5px solid var(--primary);
+  box-shadow:
+    0 2px 4px var(--shadow),
+    0 14px 28px rgba(15, 23, 42, 0.18);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.card.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 4px 8px var(--shadow),
+    0 22px 40px rgba(15, 23, 42, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.card {
+    transition: none;
+  }
+
+  .card.card:hover {
+    transform: none;
+  }
+}
+
+.text {
+  flex: 1;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  display: grid;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.author span {
+  color: var(--muted);
+  font-size: 14px;
+}

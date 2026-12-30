@@ -40,7 +40,7 @@ Netlify (step 4). If the two values are different, members can log in but the le
    - (`SESSION_SECRET` is created for you in the next step.)
 4. Reload the Sheet. A **CodeConfidence** menu appears. Run **CodeConfidence → 1. Set up sheets**.
    Accept the permission prompt the first time.
-   This creates the tabs Users, Plans, Discounts, Settings, AuditLog and the read-only
+   This creates the tabs Users, Plans, Discounts, Settings, AuditLog, Feedback, ProjectIdeas and the read-only
    Pending / Active / Expired / Rejected Users views, plus `SESSION_SECRET`. You can run it again safely.
 5. **Add yourself as admin.** In the **Users** tab, add a row with your `email`, `status` = `active` and
    `role` = `admin`. Select a cell in that row and run **CodeConfidence → Set password for selected user**.
@@ -121,6 +121,8 @@ redirect only applies to paths where no file exists.
 | Approve a paid sign-up | Users tab: `status` → `active` (start/expiry dates are filled in automatically) |
 | Reject / block a user | Users tab: `status` → `rejected` / `blocked`, or use the admin panel |
 | Change prices, plans, discount codes | Plans / Discounts tabs (live, no redeploy) |
+| Choose public testimonials | Feedback tab: `show` / `company`, or the admin panel |
+| Add or change project ideas | ProjectIdeas tab, or the admin panel → Project ideas (live, no redeploy) |
 | Turn sign-up off | Settings: `signup_open` = FALSE |
 | Change the payment QR | replace `public/payment-qr.png` and push, or set `payment_qr_url` to an https:// image |
 | Change website code | push to `main`: Netlify rebuilds automatically |

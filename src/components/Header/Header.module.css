@@ -30,26 +30,6 @@
   flex-shrink: 0;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding-left: 16px;
-  border-left: 1px solid rgba(148, 163, 184, 0.3);
-  line-height: 1.35;
-}
-
-.headline {
-  color: #e2e8f0;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.description {
-  color: #94a3b8;
-  font-size: 13px;
-}
-
 .actions {
   flex-shrink: 0;
   white-space: nowrap;
@@ -57,19 +37,6 @@
   align-items: center;
   gap: 12px;
   margin-left: auto;
-}
-
-@media (max-width: 820px) {
-  .description {
-    display: none;
-  }
-}
-
-/* Below 768px there is only room for the brand and the buttons: hide "Learn to code by building real projects". */
-@media (max-width: 767.98px) {
-  .intro {
-    display: none;
-  }
 }
 
 /* Small phones: a tighter header, so the brand and the buttons fit on one line. */
@@ -85,5 +52,12 @@
 
   .actions {
     gap: 8px;
+  }
+}
+
+/* The smallest phones: only the logo, so Testimonials, Log in and Sign up fit. */
+@media (max-width: 400px) {
+  .brandName {
+    display: none;
   }
 }

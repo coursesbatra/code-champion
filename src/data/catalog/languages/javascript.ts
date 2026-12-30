@@ -8,6 +8,7 @@ export const javascript: LanguageDefinition = {
   tagline: "Frontend and backend: React, Angular, Next.js, Node.js.",
   logo: devicon("javascript/javascript-original.svg"),
   color: "#eab308",
+  // Stacks with the same frontend sit next to each other: this is the order of the cards.
   stacks: [
     {
       id: "react",
@@ -35,51 +36,6 @@ export const javascript: LanguageDefinition = {
           level: "Advanced",
           status: "ready",
           lessonPath: "/learn/react/micro-frontend",
-        },
-      ],
-    },
-    {
-      id: "angular",
-      frontend: tech.angular,
-      backend: null,
-      description: "Angular on its own: components, services and routing, data saved in the browser.",
-      projects: [
-        {
-          title: "CRUD Task Manager",
-          description: "Create, read, update and delete tasks in Angular. Data is saved in the browser.",
-          level: "Beginner",
-          status: "ready",
-          lessonPath: "/learn/angular/crud",
-        },
-      ],
-    },
-    {
-      id: "nextjs",
-      frontend: tech.nextjs,
-      backend: null,
-      description: "Next.js on its own: the React framework with server rendering, data saved in the browser.",
-      projects: [
-        {
-          title: "CRUD Task Manager",
-          description: "Create, read, update and delete tasks in Next.js. Data is saved in the browser, safely for server rendering.",
-          level: "Beginner",
-          status: "ready",
-          lessonPath: "/learn/nextjs/crud",
-        },
-      ],
-    },
-    {
-      id: "nextjs-fullstack",
-      frontend: tech.nextjs,
-      backend: tech.nextjsApi,
-      description: "Full-stack in one app: React pages and the API live in the same Next.js project.",
-      projects: [
-        {
-          title: "CRUD Task Manager + PostgreSQL",
-          description: "One Next.js app: route handlers for the API, Server Components for the page, PostgreSQL for the data.",
-          level: "Intermediate",
-          status: "ready",
-          lessonPath: "/learn/nextjs/crud-fullstack",
         },
       ],
     },
@@ -127,11 +83,56 @@ export const javascript: LanguageDefinition = {
       ],
     },
     {
+      id: "angular",
+      frontend: tech.angular,
+      backend: null,
+      description: "Angular on its own: components, services and routing, data saved in the browser.",
+      projects: [
+        {
+          title: "CRUD Task Manager",
+          description: "Create, read, update and delete tasks in Angular. Data is saved in the browser.",
+          level: "Beginner",
+          status: "ready",
+          lessonPath: "/learn/angular/crud",
+        },
+      ],
+    },
+    {
       id: "angular-node",
       frontend: tech.angular,
       backend: tech.node,
       description: "Angular UI with the same Express API.",
       projects: comingSoonProjects("Node.js (Express)"),
+    },
+    {
+      id: "nextjs",
+      frontend: tech.nextjs,
+      backend: null,
+      description: "Next.js on its own: the React framework with server rendering, data saved in the browser.",
+      projects: [
+        {
+          title: "CRUD Task Manager",
+          description: "Create, read, update and delete tasks in Next.js. Data is saved in the browser, safely for server rendering.",
+          level: "Beginner",
+          status: "ready",
+          lessonPath: "/learn/nextjs/crud",
+        },
+      ],
+    },
+    {
+      id: "nextjs-fullstack",
+      frontend: tech.nextjs,
+      backend: tech.nextjsApi,
+      description: "Full-stack in one app: React pages and the API live in the same Next.js project.",
+      projects: [
+        {
+          title: "CRUD Task Manager + PostgreSQL",
+          description: "One Next.js app: route handlers for the API, Server Components for the page, PostgreSQL for the data.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/nextjs/crud-fullstack",
+        },
+      ],
     },
   ],
 };

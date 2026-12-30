@@ -1,0 +1,1 @@
+export { AdminIdeasPage } from "./AdminIdeasPage";

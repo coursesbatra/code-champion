@@ -53,9 +53,8 @@ export function stackName(stack: Stack) {
   return stack.backend ? `${stack.frontend.name} + ${stack.backend.name}` : `${stack.frontend.name} (frontend only)`;
 }
 
-/** Counts for a language card: all projects of all its stacks and tabs. */
+/** Project count for a language card: all projects of all its stacks and tabs. */
 export function countProjects(languageId: string) {
   const groups = [...getStacks(languageId), ...(findCatalogLanguage(languageId)?.tabs ?? [])];
-  const projects = groups.flatMap((group) => group.projects);
-  return { total: projects.length, ready: projects.filter((project) => project.status === "ready").length };
+  return groups.flatMap((group) => group.projects).length;
 }

@@ -6,7 +6,7 @@ import styles from "./LanguageCard.module.css";
 
 /** A language you can select. Active when "/:languageId" (or one of its stacks) is open. */
 export function LanguageCard({ language }: { language: CatalogLanguage }) {
-  const { total, ready } = countProjects(language.id);
+  const total = countProjects(language.id);
 
   return (
     <NavLink
@@ -20,7 +20,7 @@ export function LanguageCard({ language }: { language: CatalogLanguage }) {
         <h3>{language.name}</h3>
         <p title={language.tagline}>{language.tagline}</p>
         <span className={styles.label}>
-          {total} project{total === 1 ? "" : "s"} · {ready} ready
+          {total} project{total === 1 ? "" : "s"}
         </span>
       </div>
     </NavLink>

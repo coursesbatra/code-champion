@@ -9,7 +9,9 @@
  *   Discounts  discount codes for the sign-up form (percent or fixed amount, plans, dates, max uses)
  *   Settings   currency, sign-up on/off, and the payment details (UPI ID, QR image, WhatsApp group) of the sign-up form
  *   AuditLog   every change made from the admin panel or the sign-up form
- *   Feedback   feedback and testimonials sent from the website's Feedback page (created with the first message)
+ *   Feedback   feedback and testimonials sent from the website's Feedback page (created with the first message).
+ *              Tick "show" on a testimonial to put it on the public Testimonials page (message, name and company)
+ *   ProjectIdeas  the public "More Project Ideas" page: category, difficulty, title, description (one idea per row)
  *
  * Read-only views of the Users tab (live formulas, made by "Set up sheets"; edit users in the Users tab):
  *   Pending Users   signed up, waiting for payment (status "pending")
@@ -36,6 +38,7 @@ const SHEET_AUDIT = "AuditLog"
 const SHEET_DISCOUNTS = "Discounts"
 const SHEET_SETTINGS = "Settings"
 const SHEET_FEEDBACK = "Feedback"
+const SHEET_IDEAS = "ProjectIdeas"
 
 /** status: active | pending (signed up, not paid yet) | rejected (sign-up turned down) | blocked */
 const STATUSES = ["active", "pending", "rejected", "blocked"]
@@ -150,7 +153,20 @@ const DEFAULT_SETTINGS = [
     ],
 ]
 const AUDIT_HEADERS = ["time", "admin", "action", "user", "details"]
-const FEEDBACK_HEADERS = ["time", "type", "name", "email", "message"]
+/** company and show are for testimonials: show = TRUE puts the message, name and company on the public Testimonials page. */
+const FEEDBACK_HEADERS = [
+    "time",
+    "type",
+    "name",
+    "email",
+    "message",
+    "company",
+    "show",
+]
+/** The row order is the order on the website. category is free text: a new name makes a new category. */
+const IDEA_HEADERS = ["category", "difficulty", "title", "description"]
+const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced"]
+const DEFAULT_IDEAS = []
 const FEEDBACK_TYPES = ["feedback", "testimonial"]
 
 const USER_SESSION_DAYS = 7 // a login lasts 7 days (never past the plan's expiry)
@@ -162,6 +178,10 @@ const MIN_PASSWORD_LENGTH = 8
 const MAX_REMARKS_LENGTH = 500
 const MAX_ABOUT_LENGTH = 1000
 const MAX_FEEDBACK_LENGTH = 2000
+const MAX_COMPANY_LENGTH = 100
+const MAX_IDEA_CATEGORY_LENGTH = 60
+const MAX_IDEA_TITLE_LENGTH = 120
+const MAX_IDEA_DESCRIPTION_LENGTH = 1000
 const MAX_FEEDBACK_PER_HOUR = 10 // each member, against spam
 const MAX_SIGNUPS_PER_HOUR = 30 // all sign-ups together, against spam
 const MAX_BAD_CODES = 20 // wrong discount codes (everyone together)…
@@ -211,10 +231,15 @@ const ACTIONS = {
     quote: quote_,
     signup: signup_,
     sendFeedback: sendFeedback_,
+    testimonials: testimonials_,
+    projectIdeas: projectIdeas_,
     adminListUsers: adminListUsers_,
     adminSaveUser: adminSaveUser_,
     adminLogoutUser: adminLogoutUser_,
     adminListFeedback: adminListFeedback_,
+    adminSaveTestimonial: adminSaveTestimonial_,
+    adminSaveIdea: adminSaveIdea_,
+    adminDeleteIdea: adminDeleteIdea_,
 }
 
 // ───────────────────────────── User actions ─────────────────────────────
@@ -642,7 +667,8 @@ function changePassword_(body) {
 // ───────────────────────────── Feedback ─────────────────────────────
 
 /**
- * { token, type: "feedback" | "testimonial", message } → {}. Adds a row to the Feedback tab.
+ * { token, type: "feedback" | "testimonial", message, company? } → {}. Adds a row to the Feedback tab.
+ * company is kept for testimonials only. A new testimonial is hidden until an admin shows it.
  * Only for logged-in members: the name and email come from their account.
  */
 function sendFeedback_(body) {
@@ -678,30 +704,60 @@ function sendFeedback_(body) {
             email: asText_(user.email),
             message: asText_(message),
         }
+        if (type === "testimonial")
+            values.company = asText_(cleanCompany_(body.company))
         const row = new Array(sheet.getLastColumn()).fill("")
         Object.keys(values).forEach(function (key) {
             if (index[key]) row[index[key] - 1] = values[key]
         })
         sheet.appendRow(row)
+        if (type === "testimonial" && index.show)
+            sheet.getRange(sheet.getLastRow(), index.show).insertCheckboxes()
         cache.put(countKey, String(sent + 1), 3600)
     })
     return {}
 }
 
-/** { token } → { items: [{ id, time, type, name, email, message }] }, newest first. */
+/**
+ * {} → { items: [{ name, company, message }] }, newest first. Public: only testimonials with "show" ticked,
+ * and never the email.
+ */
+function testimonials_() {
+    const items = readTable_(SHEET_FEEDBACK, FEEDBACK_HEADERS, [])
+        .filter(function (r) {
+            return (
+                isTestimonial_(r.type) &&
+                asBoolean_(r.show, false) &&
+                String(r.message || "").trim()
+            )
+        })
+        .map(function (r) {
+            return {
+                name: String(r.name || "").trim(),
+                company: String(r.company || "").trim(),
+                message: String(r.message).trim(),
+            }
+        })
+        .reverse()
+    return { items: items }
+}
+
+/** { token } → { items: [{ id, time, type, name, email, message, company, show }] }, newest first. */
 function adminListFeedback_(body) {
     requireSession_(body.token, { admin: true })
     const items = readTable_(SHEET_FEEDBACK, FEEDBACK_HEADERS, [])
         .map(function (r, i) {
             return {
                 id: i + 2, // the sheet row
-                time: r.time instanceof Date ? r.time.toISOString() : "",
+                time: isoTime_(r.time),
                 type: String(r.type || "")
                     .trim()
                     .toLowerCase(),
                 name: String(r.name || ""),
                 email: String(r.email || ""),
                 message: String(r.message || ""),
+                company: String(r.company || ""),
+                show: isTestimonial_(r.type) && asBoolean_(r.show, false),
             }
         })
         .filter(function (item) {
@@ -711,11 +767,81 @@ function adminListFeedback_(body) {
     return { items: items }
 }
 
-/** The Feedback tab, created when it is missing, so an existing sheet needs no set-up step. */
+/**
+ * { token, id, time, email, company, show } → {}. Shows or hides a testimonial on the public page and saves its company.
+ * time and email must match the row, so rows sorted or deleted in the sheet meanwhile can't publish another message.
+ */
+function adminSaveTestimonial_(body) {
+    const admin = requireSession_(body.token, { admin: true })
+    const id = Number(body.id)
+    const company = cleanCompany_(body.company)
+    const show = body.show === true
+    let email = ""
+    withLock_(function () {
+        const sheet = feedbackSheet_()
+        const index = headerIndex_(sheet)
+        const row = readTable_(SHEET_FEEDBACK, FEEDBACK_HEADERS, [])[id - 2]
+        if (
+            !row ||
+            !isTestimonial_(row.type) ||
+            isoTime_(row.time) !== String(body.time || "") ||
+            String(row.email || "") !== String(body.email || "")
+        )
+            throw new ApiError(
+                "NOT_FOUND",
+                "The Feedback tab has changed. Press Refresh and try again.",
+            )
+        email = String(row.email || "")
+        sheet.getRange(id, index.company).setValue(asText_(company))
+        sheet.getRange(id, index.show).setValue(show)
+    })
+    audit_(
+        admin.email,
+        show ? "show testimonial" : "hide testimonial",
+        email,
+        company ? "company: " + company : "",
+    )
+    return {}
+}
+
+function isTestimonial_(type) {
+    return (
+        String(type || "")
+            .trim()
+            .toLowerCase() === "testimonial"
+    )
+}
+
+function isoTime_(value) {
+    return value instanceof Date ? value.toISOString() : ""
+}
+
+function cleanCompany_(company) {
+    return String(company || "")
+        .trim()
+        .slice(0, MAX_COMPANY_LENGTH)
+}
+
+/**
+ * The Feedback tab, created when it is missing, so an existing sheet needs no set-up step.
+ * A tab made before the company and show columns existed gets them, with a checkbox for each testimonial.
+ */
 function feedbackSheet_() {
     const book = SpreadsheetApp.getActiveSpreadsheet()
     const existing = book.getSheetByName(SHEET_FEEDBACK)
-    if (existing && existing.getLastRow() > 0) return existing
+    if (existing && existing.getLastRow() > 0) {
+        const added = ensureHeaders_(existing, FEEDBACK_HEADERS)
+        if (added.indexOf("show") !== -1) {
+            const showColumn = headerIndex_(existing).show
+            readTable_(SHEET_FEEDBACK, FEEDBACK_HEADERS, []).forEach(
+                function (r, i) {
+                    if (isTestimonial_(r.type))
+                        existing.getRange(i + 2, showColumn).insertCheckboxes()
+                },
+            )
+        }
+        return existing
+    }
     const sheet = existing || book.insertSheet(SHEET_FEEDBACK)
     ensureHeaders_(sheet, FEEDBACK_HEADERS)
     const index = headerIndex_(sheet)
@@ -724,6 +850,144 @@ function feedbackSheet_() {
         .setNumberFormat("yyyy-mm-dd hh:mm")
     sheet.setColumnWidth(index.message, 480)
     sheet.getRange(2, index.message, sheet.getMaxRows() - 1).setWrap(true)
+    return sheet
+}
+
+// ───────────────────────────── Project ideas ─────────────────────────────
+
+/** {} → { items: [{ id, category, difficulty, title, description }] }, in sheet order. Public. Rows without a title are skipped. */
+function projectIdeas_() {
+    const items = readTable_(SHEET_IDEAS, IDEA_HEADERS, DEFAULT_IDEAS)
+        .map(function (r, i) {
+            return {
+                id: i + 2, // the sheet row
+                category: String(r.category || "").trim() || "Other",
+                difficulty: difficultyOf_(r.difficulty),
+                title: String(r.title || "").trim(),
+                description: String(r.description || "").trim(),
+            }
+        })
+        .filter(function (item) {
+            return item.title
+        })
+    return { items: items }
+}
+
+/**
+ * { token, original?: { id, title }, idea: { category, difficulty, title, description } } → {}.
+ * With original: changes that row. Without: adds a row at the end.
+ */
+function adminSaveIdea_(body) {
+    const admin = requireSession_(body.token, { admin: true })
+    const input = body.idea || {}
+    const category = String(input.category || "")
+        .trim()
+        .slice(0, MAX_IDEA_CATEGORY_LENGTH)
+    const difficulty = difficultyOf_(input.difficulty)
+    const title = String(input.title || "")
+        .trim()
+        .slice(0, MAX_IDEA_TITLE_LENGTH)
+    const description = String(input.description || "")
+        .trim()
+        .slice(0, MAX_IDEA_DESCRIPTION_LENGTH)
+    if (!category || !difficulty || !title || !description)
+        throw new ApiError(
+            "VALIDATION",
+            "Category, difficulty, title and description are required.",
+        )
+
+    const values = {
+        category: asText_(category),
+        difficulty: difficulty,
+        title: asText_(title),
+        description: asText_(description),
+    }
+    withLock_(function () {
+        const sheet = ideasSheet_()
+        const index = headerIndex_(sheet)
+        if (body.original) {
+            const row = ideaRow_(body.original)
+            Object.keys(values).forEach(function (key) {
+                sheet.getRange(row, index[key]).setValue(values[key])
+            })
+            return
+        }
+        const cells = new Array(sheet.getLastColumn()).fill("")
+        Object.keys(values).forEach(function (key) {
+            cells[index[key] - 1] = values[key]
+        })
+        sheet.appendRow(cells)
+    })
+    audit_(
+        admin.email,
+        body.original ? "update project idea" : "add project idea",
+        "",
+        category + ": " + title,
+    )
+    return {}
+}
+
+/** { token, original: { id, title } } → {}. Deletes the row. */
+function adminDeleteIdea_(body) {
+    const admin = requireSession_(body.token, { admin: true })
+    const original = body.original || {}
+    withLock_(function () {
+        const sheet = ideasSheet_()
+        sheet.deleteRow(ideaRow_(original))
+    })
+    audit_(admin.email, "delete project idea", "", String(original.title || ""))
+    return {}
+}
+
+/** The row of an idea. The title must still match, so rows moved in the sheet meanwhile aren't changed by mistake. */
+function ideaRow_(original) {
+    const id = Number(original.id)
+    const found = projectIdeas_().items.some(function (item) {
+        return item.id === id && item.title === String(original.title || "")
+    })
+    if (!found)
+        throw new ApiError(
+            "NOT_FOUND",
+            "The ProjectIdeas tab has changed. Press Refresh and try again.",
+        )
+    return id
+}
+
+/** "beginner" → "Beginner"; "" if it isn't one of DIFFICULTIES. */
+function difficultyOf_(value) {
+    const text = String(value || "")
+        .trim()
+        .toLowerCase()
+    return (
+        DIFFICULTIES.filter(function (d) {
+            return d.toLowerCase() === text
+        })[0] || ""
+    )
+}
+
+/** The ProjectIdeas tab, created with the default ideas when it is missing. */
+function ideasSheet_() {
+    const book = SpreadsheetApp.getActiveSpreadsheet()
+    const sheet =
+        book.getSheetByName(SHEET_IDEAS) || book.insertSheet(SHEET_IDEAS)
+    const isNew = sheet.getLastRow() === 0
+    ensureHeaders_(sheet, IDEA_HEADERS)
+    if (!isNew) return sheet
+    DEFAULT_IDEAS.forEach(function (idea) {
+        sheet.appendRow(idea)
+    })
+    const index = headerIndex_(sheet)
+    const rows = sheet.getMaxRows() - 1
+    sheet
+        .getRange(2, index.difficulty, rows)
+        .setDataValidation(
+            SpreadsheetApp.newDataValidation()
+                .requireValueInList(DIFFICULTIES, true)
+                .build(),
+        )
+    sheet.setColumnWidth(index.title, 280)
+    sheet.setColumnWidth(index.description, 480)
+    sheet.getRange(2, index.description, rows).setWrap(true)
     return sheet
 }
 
@@ -1530,6 +1794,7 @@ function setupSheets() {
     }
 
     feedbackSheet_()
+    ideasSheet_()
     setupStatusTabs_(book, users)
 
     const props = PropertiesService.getScriptProperties()
@@ -1550,7 +1815,7 @@ function setupSheets() {
         : "\n\nStill to do: add LESSON_KEY in Project Settings → Script Properties."
     ui.alert(
         "Sheets are ready.",
-        "Users, Plans, Discounts, Settings, AuditLog, Feedback and the Pending / Active / Expired / " +
+        "Users, Plans, Discounts, Settings, AuditLog, Feedback, ProjectIdeas and the Pending / Active / Expired / " +
             "Rejected Users tabs are set up and SESSION_SECRET was created." +
             missingKey,
         ui.ButtonSet.OK,

@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { ProjectCard } from "../../components/ProjectCard";
-import { findStack, stackName } from "../../data/catalog";
+import { findStack } from "../../data/catalog";
 import styles from "./StackProjects.module.css";
 
 /** Route "/:languageId": no stack selected yet. */
@@ -18,13 +18,10 @@ export function StackProjects() {
   }
 
   return (
-    <>
-      <p className={styles.caption}>Projects built with {stackName(stack)}</p>
-      <div className={styles.grid}>
-        {stack.projects.map((project) => (
-          <ProjectCard key={project.title} project={project} to={project.lessonPath} />
-        ))}
-      </div>
-    </>
+    <div className={styles.grid}>
+      {stack.projects.map((project) => (
+        <ProjectCard key={project.title} project={project} to={project.lessonPath} />
+      ))}
+    </div>
   );
 }

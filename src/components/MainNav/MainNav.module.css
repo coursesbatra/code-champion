@@ -1,0 +1,57 @@
+.nav {
+  padding: 0 5%;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* One line: on phones the row scrolls sideways. */
+.list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 14px 9px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+
+.link:hover {
+  background: var(--subtle);
+  color: var(--text);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.active,
+.active:hover {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding: 0 3%;
+  }
+
+  .link {
+    padding: 10px 10px 8px;
+    font-size: 13px;
+  }
+}

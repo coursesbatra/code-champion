@@ -8,7 +8,7 @@
 }
 
 /* Small phones: only the icon, so the header stays on one line. */
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .link.link {
     width: 32px;
     height: 32px;

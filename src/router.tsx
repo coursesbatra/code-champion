@@ -3,6 +3,7 @@ import { LessonLayout } from "./layouts/LessonLayout";
 import { RootLayout } from "./layouts/RootLayout";
 import { authRoutes, MembersOnly } from "./modules/auth";
 import { feedbackRoutes } from "./modules/feedback";
+import { projectIdeasRoutes } from "./modules/project-ideas";
 import { oopsRoutes } from "./modules/oops";
 import { setupRoutes } from "./modules/setup";
 import { standardsRoutes } from "./modules/standards";
@@ -26,6 +27,8 @@ import { SelectStackHint, StackProjects } from "./pages/StackProjects";
  * /learn/:languageId/:projectId/:stepId       → one lesson step (what, prerequisites, flow, ...); members only
  * /login, /signup, /change-password, /admin  → log in, sign up, change password, manage users (modules/auth)
  * /feedback, /admin/feedback                 → send feedback or a testimonial, read them (modules/feedback)
+ * /testimonials                               → testimonials chosen by an admin (modules/feedback); public
+ * /project-ideas, /admin/project-ideas        → more project ideas (public), manage them (modules/project-ideas)
  * /status-code                                → HTTP status codes       (modules/status-codes); members only
  * /standards, /standards/:standardId          → coding standards        (modules/standards); members only
  * /oops, /oops/:conceptId                     → OOP concepts            (modules/oops); members only
@@ -55,6 +58,7 @@ export const router = createBrowserRouter([
       },
       ...authRoutes,
       ...feedbackRoutes,
+      ...projectIdeasRoutes,
       {
         // Members only: visitors see the lock screen (modules/auth → MembersOnly).
         element: <MembersOnly />,

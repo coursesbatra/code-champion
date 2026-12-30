@@ -6,6 +6,8 @@ import styles from "./FeedbackForm.module.css";
 
 /** Same limit as MAX_FEEDBACK_LENGTH in apps-script/Code.gs. */
 const MAX_LENGTH = 2000;
+/** Same limit as MAX_COMPANY_LENGTH in apps-script/Code.gs. */
+const MAX_COMPANY_LENGTH = 100;
 
 interface FeedbackFormProps {
   option: FeedbackOption;
@@ -16,6 +18,7 @@ interface FeedbackFormProps {
 export function FeedbackForm({ option, onSent }: FeedbackFormProps) {
   const { user, token, handleError } = useAuth();
   const [message, setMessage] = useState("");
+  const [company, setCompany] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -28,7 +31,7 @@ export function FeedbackForm({ option, onSent }: FeedbackFormProps) {
     setBusy(true);
     setError(null);
     try {
-      await callApi("sendFeedback", { token: token(), type: option.type, message });
+      await callApi("sendFeedback", { token: token(), type: option.type, message, company });
       onSent();
     } catch (err) {
       handleError(err);
@@ -64,6 +67,23 @@ export function FeedbackForm({ option, onSent }: FeedbackFormProps) {
           {message.length} / {MAX_LENGTH}
         </span>
       </label>
+      {option.type === "testimonial" && (
+        <>
+          <label>
+            Company (optional)
+            <input
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="Where you work"
+              maxLength={MAX_COMPANY_LENGTH}
+              autoComplete="organization"
+            />
+          </label>
+          <p className={styles.sender}>
+            We may show your testimonial, name and company on our public Testimonials page. Your email is never shown.
+          </p>
+        </>
+      )}
       {error && (
         <p className={styles.error} role="alert">
           {error}
