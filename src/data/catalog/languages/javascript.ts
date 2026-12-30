@@ -23,6 +23,13 @@ export const javascript: LanguageDefinition = {
           lessonPath: "/learn/react/crud",
         },
         {
+          title: "Playwright Testing",
+          description: "The CRUD Task Manager, now tested in real browsers with Playwright: add, edit, tick, delete and refresh.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/react/playwright-testing",
+        },
+        {
           title: "Micro-frontend Shop",
           description: "A layout, a product list and a cart as three separate React apps, joined with Module Federation. Set up with Webpack or Vite.",
           level: "Advanced",

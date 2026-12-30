@@ -28,6 +28,14 @@ export const projects: Project[] = [
     status: "ready",
   },
   {
+    id: "playwright-testing",
+    languageId: "react",
+    title: "Playwright Testing",
+    description: "The CRUD Task Manager, now tested in real browsers with Playwright: add, edit, tick, delete and refresh.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
     id: "micro-frontend",
     languageId: "react",
     title: "Micro-frontend Shop",

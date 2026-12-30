@@ -17,5 +17,12 @@
   "include": ["src"],
   // Angular, Next.js and micro-frontend Vite config files need packages not installed here (@angular/*, next, pg, @module-federation/vite).
   // Lessons show them as text through ?raw imports.
-  "exclude": ["src/demos/**/angular", "src/demos/**/nextjs", "src/demos/micro-frontend/react/vite"]
+  // The same goes for the Playwright config and tests (@playwright/test).
+  "exclude": [
+    "src/demos/**/angular",
+    "src/demos/**/nextjs",
+    "src/demos/micro-frontend/react/vite",
+    "src/demos/playwright-testing/react/e2e",
+    "src/demos/playwright-testing/react/playwright.config.ts"
+  ]
 }
