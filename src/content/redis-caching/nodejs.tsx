@@ -5,7 +5,7 @@ import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
 
 // The whole project on one page.
-import overviewDiagram from "../../assets/diagrams/redis-caching/overview.svg";
+import overviewDiagram from "../../assets/diagrams/redis-caching/nodejs.svg";
 
 // The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/redis-caching-nodejs/SKILL.md?raw";
@@ -71,8 +71,7 @@ export const nodejsRedisCachingLesson: Lesson = {
     },
     overview: {
       src: overviewDiagram,
-      alt: "Diagram of the project: React calls the Express API, which checks Redis first and reads MongoDB on a miss. Writes go to MongoDB and then delete the old copies from Redis.",
-      caption: "The whole project on one page. Click to open it full size.",
+      alt: "Redis Caching in a CRUD API: User, then React, then Express API, then Redis and MongoDB. Below: the steps for read: hit, read: miss, create, update, delete.",
     },
     terms: [
       { term: "Cache", meaning: "A fast place for copies of data. You can empty it at any time without losing anything." },

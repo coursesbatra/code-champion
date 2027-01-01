@@ -1,7 +1,7 @@
 import type { Lesson } from "../../types/lesson";
 
 // The whole project on one page.
-import overviewDiagram from "../../assets/diagrams/tanstack-query/overview.svg";
+import overviewDiagram from "../../assets/diagrams/tanstack-query/react.svg";
 
 // The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/tanstack-query-react/SKILL.md?raw";
@@ -74,8 +74,7 @@ export const reactTanstackQueryLesson: Lesson = {
     },
     overview: {
       src: overviewDiagram,
-      alt: "Diagram of the project: React components call useQuery, TanStack Query answers from its cache or sends a request to FreeAPI.",
-      caption: "The whole project on one page. Click to open it full size.",
+      alt: "API Calling with TanStack Query: User, then React, then TanStack Query, then FreeAPI. Below: the steps for first load, seen before, next page, api is down.",
     },
     terms: [
       { term: "API", meaning: "A URL that answers with data, here as JSON." },

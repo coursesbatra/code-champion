@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/auth-rbac/python.svg";
+
 import { AUTH_FRONTEND_TREE, authCurlTests, authFrontendClasses, authFrontendSteps, authScenarios } from "./shared";
 
 // The one skill file that builds this project (read from .claude/skills/).
@@ -66,6 +69,10 @@ export const pythonAuthRbacLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
       alt: "FastAPI logo",
       caption: "FastAPI: dependencies make auth checks reusable and visible in the route signature",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "Authentication & RBAC: FastAPI: User, then React, then FastAPI, then PostgreSQL. Below: the steps for login, protected call, silent refresh, logout.",
     },
     terms: [
       { term: "Authentication", meaning: "Proving who you are, e.g. with email + password. Fails with 401 Unauthorized." },

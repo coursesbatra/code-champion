@@ -1,4 +1,7 @@
 import type { Lesson } from "../../types/lesson";
+
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud/react.svg";
 import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import errorScreenshot from "../../assets/screenshots/crud/react/error.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
@@ -35,6 +38,10 @@ export const reactCrudLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
       alt: "React logo",
       caption: "React: a JavaScript library for building user interfaces",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "CRUD Task Manager in React: User, then Components, then useTasks, then localStorage. Below: the steps for create, read, update, delete.",
     },
     terms: [
       { term: "Create", meaning: "Add a new task (the \"Add task\" button)." },

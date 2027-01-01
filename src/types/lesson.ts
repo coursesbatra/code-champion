@@ -193,7 +193,7 @@ export interface Lesson {
     whatIs: {
         summary: string
         image?: Image
-        /** A wide diagram that explains the whole project on one page. Shown full width under the summary. */
+        /** A wide diagram that explains the whole project on one page. Shown under the summary. */
         overview?: Image
         terms: { term: string; meaning: string }[]
         problemStatement: string

@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/weather-chat/nodejs.svg";
+
 import chatScreenshot from "../../assets/screenshots/weather-chat/nodejs/chat.png";
 import startScreenshot from "../../assets/screenshots/weather-chat/nodejs/start.png";
 import toolCallScreenshot from "../../assets/screenshots/weather-chat/nodejs/tool-call.png";
@@ -82,6 +85,10 @@ export const nodejsWeatherChatLesson: Lesson = {
       "Ask it for the weather right now and it can only guess. The fix is called tool calling: you tell the LLM about a function you have, " +
       "it asks you to run it, and it uses the result in its answer. " +
       "In this lesson you build a chat that does exactly that. It's a small project, and the same idea is behind most AI assistants and agents.",
+    overview: {
+      src: overviewDiagram,
+      alt: "Weather Chat with Tool Calling: User, then React, then Express API, then Groq LLM and Open-Meteo. Below: the steps for one city, two cities, unknown city.",
+    },
     terms: [
       { term: "LLM", meaning: "Large language model: a program that reads text and writes the next text. ChatGPT is built on one." },
       { term: "Groq", meaning: "A cloud service that runs open LLMs very fast, with a free plan. We send it messages, it sends back an answer." },

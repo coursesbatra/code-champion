@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud/java.svg";
+
 import { CRUD_FRONTEND_ENV, crudCurlTests, crudFrontendClasses, crudScenarios, crudScreenshots } from "./shared";
 
 // The one skill file that builds this project (read from .claude/skills/).
@@ -58,6 +61,10 @@ export const javaCrudLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
       alt: "Spring logo",
       caption: "Spring Boot: the most popular framework for Java backends",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "CRUD API: React + Spring Boot: User, then React, then Spring Boot, then PostgreSQL. Below: the steps for create, read, update, delete.",
     },
     terms: [
       { term: "API", meaning: "A set of URLs your frontend calls to read or change data on the server." },

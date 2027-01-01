@@ -1,4 +1,7 @@
 import type { Lesson } from "../../types/lesson";
+
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/micro-frontend/react.svg";
 import cartScreenshot from "../../assets/screenshots/micro-frontend/react/cart.png";
 import productsScreenshot from "../../assets/screenshots/micro-frontend/react/products.png";
 import remoteDownScreenshot from "../../assets/screenshots/micro-frontend/react/remote-down.png";
@@ -74,6 +77,10 @@ export const reactMicroFrontendLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
       alt: "React logo",
       caption: "One website made of three separate React apps",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "Micro-frontend Shop: User, then layout, then products and cart. Below: the steps for open the shop, add to cart, open the cart, an app is down.",
     },
     terms: [
       { term: "Micro-frontend", meaning: "A small frontend app that is one part of a bigger website." },

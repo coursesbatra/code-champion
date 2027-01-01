@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud/nodejs.svg";
+
 import { DOCKER_DATABASE_URL, PGADMIN_DATABASE_URL, postgresInstall } from "./postgresInstall";
 import { crudCurlTests, crudFrontendClasses, crudFrontendSteps, crudScenarios, crudScreenshots } from "./shared";
 
@@ -55,6 +58,10 @@ export const nodejsCrudLesson: Lesson = {
             src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
             alt: "Express logo",
             caption: "Express: a minimal web framework for Node.js",
+        },
+        overview: {
+            src: overviewDiagram,
+            alt: "CRUD API: React + Express: User, then React, then Express API, then PostgreSQL. Below: the steps for create, read, update, delete.",
         },
         terms: [
             { term: "API", meaning: "A set of URLs your frontend calls to read or change data on the server." },

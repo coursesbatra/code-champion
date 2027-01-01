@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud/angular.svg";
+
 // The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/crud-angular-only/SKILL.md?raw";
 
@@ -36,6 +39,10 @@ export const angularCrudLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg",
       alt: "Angular logo",
       caption: "Angular: a framework for building structured web apps",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "CRUD Task Manager in Angular: User, then Components, then TaskStore, then localStorage. Below: the steps for create, read, update, delete.",
     },
     terms: [
       { term: "Create / Read / Update / Delete", meaning: "Add a task, show the list, edit or tick a task, remove a task." },

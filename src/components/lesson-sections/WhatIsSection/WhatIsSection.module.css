@@ -28,22 +28,11 @@
 }
 
 .overview {
-  margin: 24px 0;
-  text-align: center;
-}
-
-.overview img {
   display: block;
   width: 100%;
+  max-width: 760px;
   height: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.overview figcaption {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 13px;
+  margin: 24px auto;
 }
 
 .terms {

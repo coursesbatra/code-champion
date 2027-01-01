@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud-fullstack/nextjs.svg";
+
 // The UI is the same as the React-only lesson, so its screenshots show this app too.
 import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
@@ -79,6 +82,10 @@ export const nextjsCrudLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
       alt: "Next.js logo",
       caption: "Next.js: a React framework for full-stack web apps",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "Next.js + PostgreSQL: User, then TaskApp, then Route handlers, then PostgreSQL. Below: the steps for first load, create, update, delete.",
     },
     terms: [
       { term: "Next.js", meaning: "A framework on top of React that adds routing, server rendering and API routes." },

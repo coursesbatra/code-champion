@@ -81,6 +81,8 @@ React / Node.js / Java / Python    CRUD, Auth, ...                What is it? ..
    (see `.claude/skills/crud-python/SKILL.md` as the example). Follow "How to write a project skill" below.
 3. Create `content/<project>/<language>.tsx` exporting a `Lesson`. Import demo files with
    `?raw` so the walkthrough always shows the exact code that runs.
+   Add the overview image: describe the project in `scripts/overview-diagrams/projects.py`, run
+   `python scripts/overview-diagrams/draw.py`, and set `whatIs.overview` to `assets/diagrams/<project>/<language>.svg`.
 4. Register it in `content/index.ts`.
 5. Run `npm run build` in the project root to type-check.
 

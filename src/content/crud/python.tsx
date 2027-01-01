@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud/python.svg";
+
 import { crudCurlTests, crudFrontendClasses, crudFrontendSteps, crudScenarios, crudScreenshots } from "./shared";
 
 // The one skill file that builds this project (read from .claude/skills/).
@@ -38,6 +41,10 @@ export const pythonCrudLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
       alt: "FastAPI logo",
       caption: "FastAPI: a modern, fast Python framework for building APIs",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "CRUD API: React + FastAPI: User, then React, then FastAPI, then PostgreSQL. Below: the steps for create, read, update, delete.",
     },
     terms: [
       { term: "API", meaning: "A set of URLs your frontend calls to read or change data on the server." },

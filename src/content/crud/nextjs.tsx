@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud/nextjs.svg";
+
 // The UI is the same as the React-only lesson, so its screenshots show this app too.
 import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import errorScreenshot from "../../assets/screenshots/crud/react/error.png";
@@ -49,6 +52,10 @@ export const nextjsCrudLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
       alt: "Next.js logo",
       caption: "Next.js: the React framework",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "CRUD Task Manager in Next.js: User, then Next.js server, then TaskApp, then localStorage. Below: the steps for first load, create, update, delete.",
     },
     terms: [
       { term: "Create / Read / Update / Delete", meaning: "Add a task, show the list, edit or tick a task, remove a task." },

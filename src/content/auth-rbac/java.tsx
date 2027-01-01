@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/auth-rbac/java.svg";
+
 import { AUTH_FRONTEND_TREE, authCurlTests, authFrontendClasses, authFrontendSteps, authScenarios } from "./shared";
 
 // The one skill file that builds this project (read from .claude/skills/).
@@ -77,6 +80,10 @@ export const javaAuthRbacLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
       alt: "Spring logo",
       caption: "Spring Security: authentication and access control for Spring apps",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "Authentication & RBAC: Spring Boot: User, then React, then Spring Security, then PostgreSQL. Below: the steps for login, protected call, silent refresh, logout.",
     },
     terms: [
       { term: "Authentication", meaning: "Proving who you are, e.g. with email + password. Fails with 401 Unauthorized." },

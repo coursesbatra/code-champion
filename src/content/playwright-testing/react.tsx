@@ -1,4 +1,7 @@
 import type { Lesson } from "../../types/lesson";
+
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/playwright-testing/react.svg";
 import editScreenshot from "../../assets/screenshots/playwright-testing/react/edit.png";
 import errorScreenshot from "../../assets/screenshots/playwright-testing/react/error.png";
 import listScreenshot from "../../assets/screenshots/playwright-testing/react/list.png";
@@ -51,6 +54,10 @@ const playwrightReactLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg",
       alt: "Playwright logo",
       caption: "Playwright: automated tests in Chromium, Firefox and WebKit",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "Playwright Testing in React: Test file, then Playwright, then Real browsers, then Task Manager. Below: the steps for create, update, delete, refresh.",
     },
     terms: [
       { term: "End-to-end (E2E) test", meaning: "A test that uses the whole app through the browser, like a real user." },

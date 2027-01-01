@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/crud-mongodb/nodejs.svg";
+
 // The frontend looks exactly like the React-only lesson (same components and styles).
 import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
@@ -58,6 +61,10 @@ export const nodejsMongodbCrudLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
       alt: "MongoDB logo",
       caption: "MongoDB: a document database",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "CRUD API: Express + MongoDB: User, then React, then Express API, then MongoDB. Below: the steps for create, read, update, delete.",
     },
     terms: [
       { term: "Document", meaning: "One record, stored like a JSON object. One task = one document." },

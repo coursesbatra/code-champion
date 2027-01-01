@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/weather-chatbot/nodejs.svg";
+
 // The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/weather-chatbot-nodejs/SKILL.md?raw";
 
@@ -51,6 +54,10 @@ export const nodejsWeatherChatbotLesson: Lesson = {
       "An LLM (large language model) is a program that writes text, like ChatGPT. It's very good with words, but it doesn't know what is happening right now. " +
       "Ask for today's weather and it can only guess. In this project you fix that with one simple idea: your code gets the live weather first and " +
       "adds it to the conversation, so the LLM can read it and answer. No website and no server, just one JavaScript file in the terminal.",
+    overview: {
+      src: overviewDiagram,
+      alt: "Weather Chatbot in the Terminal: You, then index.js, then OpenWeather and Groq LLM. Below: the steps for weather, other question, unknown city.",
+    },
     terms: [
       { term: "LLM", meaning: "Large language model: a program that reads text and writes the next text." },
       { term: "Groq", meaning: "A cloud service that runs LLMs very fast, with a free plan. We send it messages, it sends back an answer." },

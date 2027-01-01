@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/auth-rbac/nodejs.svg";
+
 import { AUTH_FRONTEND_TREE, authCurlTests, authFrontendClasses, authFrontendSteps, authScenarios } from "./shared";
 
 // The one skill file that builds this project (read from .claude/skills/).
@@ -68,6 +71,10 @@ export const nodejsAuthRbacLesson: Lesson = {
       "In this lesson you build both with the stack most Node.js teams use today: Express + MongoDB on the server and React on the client. " +
       "Passwords are hashed with bcrypt, users get a short-lived JWT access token plus a refresh token in an httpOnly cookie, " +
       "and RBAC (role-based access control) decides what a user, a manager and an admin can do.",
+    overview: {
+      src: overviewDiagram,
+      alt: "Authentication & RBAC: Express: User, then React, then Express API, then MongoDB. Below: the steps for login, protected call, silent refresh, logout.",
+    },
     terms: [
       { term: "Authentication", meaning: "Proving who you are, e.g. with email + password. Fails with 401 Unauthorized." },
       { term: "Authorization", meaning: "Deciding what you may do once we know who you are. Fails with 403 Forbidden." },

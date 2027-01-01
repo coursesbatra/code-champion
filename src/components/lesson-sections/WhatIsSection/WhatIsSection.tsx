@@ -19,14 +19,7 @@ export function WhatIsSection({ lesson }: { lesson: Lesson }) {
         )}
       </div>
 
-      {overview && (
-        <figure className={styles.overview}>
-          <a href={overview.src} target="_blank" rel="noreferrer" title="Open full size">
-            <img src={overview.src} alt={overview.alt} />
-          </a>
-          {overview.caption && <figcaption>{overview.caption}</figcaption>}
-        </figure>
-      )}
+      {overview && <img className={styles.overview} src={overview.src} alt={overview.alt} />}
 
       <h3>Key terms</h3>
       <div className={styles.terms}>

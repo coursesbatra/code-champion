@@ -1,5 +1,8 @@
 import type { Lesson } from "../../types/lesson";
 
+// The whole project on one page (drawn by scripts/overview-diagrams/draw.py).
+import overviewDiagram from "../../assets/diagrams/fashion-store/nodejs.svg";
+
 // The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/fashion-store-nodejs/SKILL.md?raw";
 
@@ -120,6 +123,10 @@ export const nodejsFashionStoreLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
       alt: "MongoDB logo",
       caption: "Products with sizes and stock, and orders, stored in MongoDB",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "Fashion Store: Shopper, then React, then Express API, then MongoDB. Below: the steps for filter, add to bag, order, sold out.",
     },
     terms: [
       { term: "Catalog", meaning: "How the store is organised: categories (Men), sub-categories (Shirts), sizes and delivery rules." },
