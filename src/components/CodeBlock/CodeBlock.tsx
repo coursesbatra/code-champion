@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { cx } from "../../utils/cx";
 import styles from "./CodeBlock.module.css";
 import { highlight } from "./highlighter";
 
@@ -7,9 +8,11 @@ interface CodeBlockProps {
   file?: string;
   /** Any Shiki language: ts, tsx, css, java, python, sql, json, yaml, bash ("terminal")... */
   language?: string;
+  /** Show every line (long lines wrap) instead of scrolling inside a fixed height. */
+  fullHeight?: boolean;
 }
 
-export function CodeBlock({ code, file, language }: CodeBlockProps) {
+export function CodeBlock({ code, file, language, fullHeight = false }: CodeBlockProps) {
   const text = code.trimEnd();
   const [html, setHtml] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -35,6 +38,8 @@ export function CodeBlock({ code, file, language }: CodeBlockProps) {
     setTimeout(() => setCopied(false), 1500);
   }
 
+  const codeClass = cx(styles.code, fullHeight && styles.fullHeight);
+
   return (
     <div className={styles.block}>
       <div className={styles.header}>
@@ -48,9 +53,9 @@ export function CodeBlock({ code, file, language }: CodeBlockProps) {
       </div>
 
       {html ? (
-        <div className={styles.code} dangerouslySetInnerHTML={{ __html: html }} />
+        <div className={codeClass} dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
-        <div className={styles.code}>
+        <div className={codeClass}>
           <pre>
             <code>{text}</code>
           </pre>

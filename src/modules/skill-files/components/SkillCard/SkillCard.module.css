@@ -1,0 +1,48 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--card-hover-border);
+  border-top-color: var(--accent);
+  box-shadow: 0 10px 24px var(--shadow);
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  margin: 0 0 4px;
+}
+
+.card p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.icon {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.text {
+  min-width: 0;
+}
+
+.command {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

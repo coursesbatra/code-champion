@@ -6,11 +6,21 @@ import { CodeBlock } from "../CodeBlock";
 import { Button } from "../ui/Button";
 import styles from "./SkillFile.module.css";
 
+interface SkillFileProps {
+    skills: SkillInfo[];
+    /** Text before the tool's name on the buttons. */
+    toolLabel?: string;
+    /** What the tool does after the command is typed (shown after "Claude" / "Copilot"). */
+    result?: string;
+    /** Show the whole file instead of a scrolling box. */
+    fullHeight?: boolean;
+}
+
 /**
- * The project's skill: pick Claude Code or Copilot, how to install it, and the file itself (copy from the code block).
+ * A skill: pick Claude Code or Copilot, how to install it, and the file itself (copy from the code block).
  * With several versions of the skill (e.g. Docker / pgAdmin), the learner also picks one of them.
  */
-export function SkillFile({ skills }: { skills: SkillInfo[] }) {
+export function SkillFile({ skills, toolLabel = "Build with", result = "builds the project step by step and checks that it works", fullHeight }: SkillFileProps) {
     const { tool, setTool } = useAiTool();
     const [selected, setSelected] = useState(0);
     const skill = skills[selected];
@@ -21,7 +31,7 @@ export function SkillFile({ skills }: { skills: SkillInfo[] }) {
             <div className={styles.tools} role="group" aria-label="AI coding tool">
                 {AI_TOOLS.map((item) => (
                     <Button key={item.id} aria-pressed={item.id === tool.id} variant={item.id === tool.id ? "primary" : "secondary"} onClick={() => setTool(item)}>
-                        Build with {item.name}
+                        {toolLabel} {item.name}
                     </Button>
                 ))}
             </div>
@@ -38,7 +48,7 @@ export function SkillFile({ skills }: { skills: SkillInfo[] }) {
 
             <span className={styles.label}>{tool.name} skill</span>
             <h4 className={styles.name}>/{skill.name}</h4>
-            <p className={styles.description}>{skill.description}</p>
+            {skill.description && <p className={styles.description}>{skill.description}</p>}
 
             <ol className={styles.steps}>
                 <li>
@@ -47,10 +57,10 @@ export function SkillFile({ skills }: { skills: SkillInfo[] }) {
                 <li>
                     {tool.openStep} and type <code>/{skill.name}</code>.
                 </li>
-                <li>{tool.shortName} builds the project step by step and checks that it works.</li>
+                <li>{tool.shortName} {result}.</li>
             </ol>
 
-            <CodeBlock code={skill.content} file={filePath} language="markdown" />
+            <CodeBlock code={skill.content} file={filePath} language="markdown" fullHeight={fullHeight} />
         </div>
     );
 }

@@ -60,6 +60,7 @@ React / Node.js / Java / Python    CRUD, Auth, ...                What is it? ..
 | `/:languageId`                             | Languages + that language's projects         |
 | `/status-code`                             | HTTP status codes reference (`modules/status-codes/`) |
 | `/standards`, `/standards/:standardId`     | Coding standards per language/platform (`modules/standards/`) |
+| `/skill-files`, `/skill-files/:skillId`    | Ready-made SKILL files, public list, each file members only (`modules/skill-files/`) |
 | `/learn/:languageId/:projectId/:stepId`    | One lesson step (`what`, `prerequisites`, `flow`, `hld`, `lld` (if set), `setup`, `walkthrough`, `demo`) |
 
 ## Code rules (must follow)

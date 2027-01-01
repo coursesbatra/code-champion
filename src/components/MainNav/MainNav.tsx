@@ -10,6 +10,7 @@ const ITEMS = [
   { to: "/standards", icon: "📐", label: "Standards" },
   { to: "/oops", icon: "🧩", label: "OOP" },
   { to: "/status-code", icon: "📘", label: "Status codes" },
+  { to: "/skill-files", icon: "🤖", label: "SKILL Files" },
 ];
 
 /** The menu bar under the header, on every page. "Projects" covers the catalog (/javascript/react) and the lessons (/learn/…). */

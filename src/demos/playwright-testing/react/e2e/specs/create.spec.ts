@@ -1,4 +1,5 @@
-import { expect, test } from "./fixtures";
+import { invalidTitles, longestTitle } from "../stubs/tasks";
+import { expect, test } from "../utils/fixtures";
 
 test.describe("Create a task", () => {
   test("adds a task to the list", async ({ taskPage }) => {
@@ -26,12 +27,6 @@ test.describe("Create a task", () => {
   });
 
   // The same test runs once for every invalid title.
-  const invalidTitles = [
-    { name: "an empty title", title: "", message: "Title is required." },
-    { name: "a title with only spaces", title: "   ", message: "Title is required." },
-    { name: "a title over 200 characters", title: "a".repeat(201), message: "Title must be 200 characters or less." },
-  ];
-
   for (const { name, title, message } of invalidTitles) {
     test(`shows an error for ${name}`, async ({ taskPage }) => {
       await taskPage.addTask(title);
@@ -42,10 +37,9 @@ test.describe("Create a task", () => {
   }
 
   test("accepts a title of exactly 200 characters", async ({ taskPage }) => {
-    const longTitle = "a".repeat(200);
-    await taskPage.addTask(longTitle);
+    await taskPage.addTask(longestTitle);
 
-    await expect(taskPage.task(longTitle)).toBeVisible();
+    await expect(taskPage.task(longestTitle)).toBeVisible();
     await expect(taskPage.error).toBeHidden();
   });
 

@@ -1,4 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
+import { MESSAGES } from "../utils/constants";
 
 /**
  * Page object: the only file that knows how to find things on the Task Manager page.
@@ -26,7 +27,7 @@ export class TaskPage {
     this.saveButton = page.getByRole("button", { name: "Save" });
     this.cancelButton = page.getByRole("button", { name: "Cancel" });
     this.error = page.getByRole("alert");
-    this.emptyMessage = page.getByText("No tasks yet. Add your first one above!");
+    this.emptyMessage = page.getByText(MESSAGES.noTasks);
     this.counter = page.getByText(/^\d+ of \d+ done$/);
   }
 

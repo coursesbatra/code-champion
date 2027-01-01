@@ -7,7 +7,7 @@ import type { Plugin } from "vite";
  *
  * Paid content: lessons (src/content/<project>/<language>.tsx), the demo code they show (src/demos/**), the skill
  * files (.claude/skills/**) and the members-only modules (src/modules/oops|setup|standards|status-codes, except their
- * public routes.tsx and index.ts). Lessons and each module's members.ts are loaded with import(), so Vite puts them
+ * public routes.tsx and index.ts), and the full texts in src/modules/skill-files (its list page is public). Lessons and each module's members.ts are loaded with import(), so Vite puts them
  * in their own chunks. This plugin then:
  *   1. encrypts every chunk that contains paid content with AES-256-GCM (key = LESSON_KEY from .env.local),
  *   2. writes it as lessons/<name>.bin (12-byte IV + ciphertext + auth tag) and deletes the readable .js file,
@@ -25,6 +25,8 @@ const PAID = [
   /[\\/]src[\\/]demos[\\/]/,
   /[\\/]\.claude[\\/]skills[\\/]/,
   /[\\/]src[\\/]modules[\\/](oops|setup|standards|status-codes)[\\/]/,
+  // The list of SKILL files is public; the files themselves are paid.
+  /[\\/]src[\\/]modules[\\/]skill-files[\\/](skills[\\/]|pages[\\/]SkillFileDetailPage[\\/]|data[\\/]contents\.ts|members\.ts)/,
 ];
 /** Public files inside paid folders: the list of lessons, and each module's routes and public API. */
 const PUBLIC = [

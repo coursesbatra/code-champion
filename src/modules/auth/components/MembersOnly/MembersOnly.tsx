@@ -6,8 +6,8 @@ import { Watermark } from "../Watermark";
 import styles from "./MembersOnly.module.css";
 
 /**
- * Layout route for members-only pages (set-up guides, OOP concepts, coding standards, HTTP status codes).
- * Visitors see the lock screen; members see the page with the brand name as a watermark.
+ * Layout route for members-only pages (set-up guides, OOP concepts, coding standards, HTTP status codes, SKILL files).
+ * Visitors see the lock screen; members see the page with the owner's name as a watermark.
  */
 export function MembersOnly() {
   const { status, user } = useAuth();
@@ -17,7 +17,7 @@ export function MembersOnly() {
     return (
       <MembersLock
         heading="This page is for members"
-        message="Log in with your plan to open the database set-up guides, OOP concepts, coding standards and the HTTP status codes reference."
+        message="Log in with your plan to open the database set-up guides, OOP concepts, coding standards, the HTTP status codes reference and the SKILL files."
       />
     );
   }
@@ -25,7 +25,7 @@ export function MembersOnly() {
   return (
     <div className={styles.protected}>
       <Outlet />
-      <Watermark text="College to Corporate" />
+      <Watermark text="Manohar Batra" />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { test as base } from "@playwright/test";
-import { TaskPage } from "./pages/TaskPage";
+import { TaskPage } from "../pages/TaskPage";
 
 /**
  * Our own `test`: every test that asks for `taskPage` gets the app already open.

@@ -33,7 +33,8 @@ export interface Flow {
 export interface SkillInfo {
     /** Also the folder name: SKILL.md goes in ".claude/skills/<name>/" or ".github/skills/<name>/". */
     name: string
-    description: string
+    /** Leave out when the page already describes the skill. */
+    description?: string
     /** Full content of SKILL.md. */
     content: string
     /** Button text when the project has several skills, e.g. "Database in Docker". */

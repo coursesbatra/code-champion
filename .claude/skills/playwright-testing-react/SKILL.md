@@ -57,8 +57,11 @@ without asking.
 ├── playwright.config.ts           # browsers, baseURL, webServer, screenshot and trace on failure
 ├── e2e/
 │   ├── pages/TaskPage.ts          # page object: all locators and actions
-│   ├── fixtures.ts                # test with a `taskPage` fixture that has the app open; re-exports expect
-│   ├── create.spec.ts, read.spec.ts, update.spec.ts, delete.spec.ts
+│   ├── specs/                     # create.spec.ts, read.spec.ts, update.spec.ts, delete.spec.ts (testDir)
+│   ├── stubs/tasks.ts             # test data: longestTitle, invalidTitles, brokenSavedTasks
+│   └── utils/
+│       ├── constants.ts           # STORAGE_KEY, MAX_TITLE_LENGTH, MESSAGES
+│       └── fixtures.ts            # test with a `taskPage` fixture that has the app open; re-exports expect
 └── src/
     ├── main.tsx, App.tsx, index.css
     ├── types/task.ts              # Task, TaskInput
@@ -77,6 +80,8 @@ Scripts: `test:e2e` = `playwright test`, `test:e2e:ui` = `playwright test --ui`,
 - Find a row by its checkbox name with `exact: true`, so "Buy milk" never matches "Buy milk and eggs".
 - In edit mode there are two "Task title" inputs: look for the edit input inside the list item.
 - Only `TaskPage.ts` contains locators. Spec files read like a user's steps.
+- Shared messages, limits and keys are in `utils/constants.ts`, and test data is in `stubs/`. Never import them from `src`:
+  the tests must notice when the app changes.
 - Every test is independent: it adds its own tasks and never relies on another test.
 - Use auto-retrying assertions (`await expect(locator)...`). Never `waitForTimeout`.
 - `webServer` runs `npm run dev -- --port 5174 --strictPort`, and `baseURL` uses the same port, so the tests never
@@ -93,7 +98,7 @@ Scripts: `test:e2e` = `playwright test`, `test:e2e:ui` = `playwright test --ui`,
 6. `npm install -D @playwright/test`, then `npx playwright install` (only the chosen browsers, e.g. `npx playwright install chromium`).
    On Linux, missing system libraries need `--with-deps`, which uses sudo: ask first.
 7. Add the scripts to `package.json`, and `test-results` and `playwright-report` to `.gitignore`.
-8. Test files in this order: `playwright.config.ts` → `TaskPage.ts` → `fixtures.ts` → create → read → update → delete.
+8. Test files in this order: `playwright.config.ts` → `constants.ts` → `stubs/tasks.ts` → `TaskPage.ts` → `fixtures.ts` → create → read → update → delete.
 
 ## 7. Verify
 
@@ -108,7 +113,7 @@ If a test fails, find out whether the app or the test is wrong. Never delete a t
 
 ## 8. Teaching mode
 
-First build the app and let the learner use it by hand. Then add Playwright: config → page object → fixture → one
+First build the app and let the learner use it by hand. Then add Playwright: config → constants and stubs → page object → fixture → one
 spec file at a time, running each one before the next. Explain locator, action, assertion and auto-waiting when they
 first appear. Let the learner write the delete tests alone, with hints before full solutions.
 The lesson at `/learn/react/playwright-testing` is the reference design.

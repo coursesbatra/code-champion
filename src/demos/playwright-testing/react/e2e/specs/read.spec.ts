@@ -1,4 +1,6 @@
-import { expect, test } from "./fixtures";
+import { brokenSavedTasks } from "../stubs/tasks";
+import { STORAGE_KEY } from "../utils/constants";
+import { expect, test } from "../utils/fixtures";
 
 test.describe("Read tasks", () => {
   test("shows a message when there are no tasks", async ({ taskPage }) => {
@@ -27,7 +29,8 @@ test.describe("Read tasks", () => {
   });
 
   test("starts with an empty list when the saved data is broken", async ({ taskPage, page }) => {
-    await page.evaluate(() => localStorage.setItem("crud-tasks", "not valid JSON"));
+    // This function runs in the browser, so we pass our values to it as an argument.
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, brokenSavedTasks]);
 
     await page.reload();
 
