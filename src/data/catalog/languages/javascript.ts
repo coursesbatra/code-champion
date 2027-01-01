@@ -31,6 +31,13 @@ export const javascript: LanguageDefinition = {
           lessonPath: "/learn/react/tanstack-query",
         },
         {
+          title: "Redux Toolkit + TanStack Query",
+          description: "A Cart Store: the cart and filters in Redux Toolkit, products from FreeAPI with TanStack Query. Learn which data goes where.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/react/redux-toolkit",
+        },
+        {
           title: "Playwright Testing",
           description: "The CRUD Task Manager, now tested in real browsers with Playwright: add, edit, tick, delete and refresh.",
           level: "Intermediate",

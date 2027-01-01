@@ -36,6 +36,14 @@ export const projects: Project[] = [
     status: "ready",
   },
   {
+    id: "redux-toolkit",
+    languageId: "react",
+    title: "Cart Store: Redux Toolkit + TanStack Query",
+    description: "A shop where Redux Toolkit holds the cart and filters, and TanStack Query gets the products from FreeAPI.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
     id: "playwright-testing",
     languageId: "react",
     title: "Playwright Testing",

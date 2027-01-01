@@ -160,6 +160,18 @@ PROJECTS = {
         ],
         code_title="A query key", code=["queryKey: [", '  "meals", "page",', "  {", "    page: 2,", '    searchText: "dal"', "  }", "]"],
         ideas=["No useEffect for fetching", "Same key, same cached data", "Retries when a request fails", "Loading and error states included"]),
+    "redux-toolkit/react": dict(
+        title="Redux Toolkit + TanStack Query", accent="Redux Toolkit", sub="Redux holds what the user chose. TanStack Query holds what the server sent.",
+        nodes=[USER, ("react", "React", "products and cart"), [("redux", "Redux Toolkit", "cart and filters"), ("layers", "TanStack Query", "products, FreeAPI")]],
+        links=["clicks", ("user choices", "server data")],
+        flows=[
+            ("Show products", "blue", ["Read page and search from Redux", "Put them in the query key", "Get products from FreeAPI"]),
+            ("Search", "purple", ["searchText|Changed()", "Redux: page 1, new text", "The query key changes", "New products load"]),
+            ("Add to cart", "green", ["productAdded|ToCart()", "Redux adds one piece", "Header: Cart (1)", "Save in localStorage"]),
+            ("Open the cart", "red", ["Ids and quantities from Redux", "Prices from TanStack Query", "Show the total"]),
+        ],
+        code_title="What is in Redux", code=["cart: {", "  items: [", "    { productId: 1, quantity: 2 }", "  ]", "},", 'productFilters: { page: 1, …', "}"],
+        ideas=["Products are never copied to Redux", "No props through many components", "Prices always come from the server", "The cart survives a refresh"]),
     "playwright-testing/react": dict(
         title="Playwright Testing in React", accent="Playwright", sub="Tests use the app like a person does: type, click and check the screen.",
         nodes=[("file", "Test file", "one per operation"), ("playwright", "Playwright", "TaskPage"), ("browser", "Real browsers", "3 engines"), ("react", "Task Manager", "the app")],
