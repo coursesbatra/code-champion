@@ -1,51 +1,61 @@
 import { Task } from "../models/task.model.js";
 import { HttpError } from "../utils/HttpError.js";
-import { getOrLoad, invalidate } from "./cache.service.js";
+import { deleteFromCache, getFromCacheOrDatabase } from "./cache.service.js";
 
-const notFound = (id) => new HttpError(404, `Task ${id} not found.`);
+const taskNotFoundError = (id) => new HttpError(404, `Task ${id} not found.`);
 
-/** Every cache key in one place, so reads and writes always use the same name. */
-const keys = {
-  all: "tasks:all",
-  one: (id) => `tasks:${id.toLowerCase()}`, // "ABC…" and "abc…" are the same ObjectId
-};
+/** The Redis key of the full task list. */
+const TASK_LIST_KEY = "tasks:all";
 
-/** READ all (oldest first), from the cache when possible. Returns { data, cache }. */
-export async function findAll() {
-  return getOrLoad(keys.all, () => Task.find().sort({ createdAt: 1 }));
+/** The Redis key of one task. Lowercase, because "ABC…" and "abc…" are the same ObjectId. */
+const getTaskKey = (id) => `tasks:${id.toLowerCase()}`;
+
+/** Deletes the saved task list. Call it after a create: the saved list doesn't have the new task. */
+async function deleteTaskListFromCache() {
+  await deleteFromCache([TASK_LIST_KEY]);
 }
 
-/** READ one, from the cache when possible. Returns { data, cache }. */
+/** Deletes one saved task and the saved list. Call it after an update or delete: both show the old task. */
+async function deleteTaskAndListFromCache(id) {
+  await deleteFromCache([getTaskKey(id), TASK_LIST_KEY]);
+}
+
+/** READ all (oldest first), from Redis when possible. Returns { data, cache }. */
+export async function findAll() {
+  return getFromCacheOrDatabase(TASK_LIST_KEY, () => Task.find().sort({ createdAt: 1 }));
+}
+
+/** READ one, from Redis when possible. Returns { data, cache }. */
 export async function findById(id) {
-  return getOrLoad(keys.one(id), async () => {
+  return getFromCacheOrDatabase(getTaskKey(id), async () => {
     const task = await Task.findById(id);
-    if (!task) throw notFound(id);
+    if (!task) throw taskNotFoundError(id);
     return task;
   });
 }
 
-/** CREATE: save in MongoDB first, then clear the list, because it has a new task. */
+/** CREATE: save in MongoDB first, then delete the old list from Redis. */
 export async function create({ title, completed }) {
   const task = await Task.create({ title, completed });
-  await invalidate(keys.all);
+  await deleteTaskListFromCache();
   return task;
 }
 
-/** UPDATE: the list and this task are both out of date now. */
+/** UPDATE: save in MongoDB first, then delete the old task and the old list from Redis. */
 export async function update(id, { title, completed }) {
   const task = await Task.findByIdAndUpdate(
     id,
     { title, completed },
     { returnDocument: "after", runValidators: true },
   );
-  if (!task) throw notFound(id);
-  await invalidate(keys.all, keys.one(id));
+  if (!task) throw taskNotFoundError(id);
+  await deleteTaskAndListFromCache(id);
   return task;
 }
 
-/** DELETE: also remove the task from the cache, or it would still be readable there. */
+/** DELETE: remove from MongoDB first, then from Redis, or it would still be readable there. */
 export async function remove(id) {
   const task = await Task.findByIdAndDelete(id);
-  if (!task) throw notFound(id);
-  await invalidate(keys.all, keys.one(id));
+  if (!task) throw taskNotFoundError(id);
+  await deleteTaskAndListFromCache(id);
 }

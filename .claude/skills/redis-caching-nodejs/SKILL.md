@@ -92,8 +92,8 @@ redis-caching-app/
 │       ├── config/redis.js         # one shared client, error listener, connect in the background
 │       ├── models/task.model.js    # schema = validation + JSON shape
 │       ├── utils/HttpError.js
-│       ├── services/cache.service.js       # getOrLoad + invalidate: the only file that reads and writes Redis
-│       ├── services/task.service.js        # Mongoose calls + cache keys
+│       ├── services/cache.service.js       # getFromCacheOrDatabase(key, loadFromDatabase), deleteFromCache(cacheKeys): the only file that reads and writes Redis
+│       ├── services/task.service.js        # Mongoose calls + cache keys; deleteTaskListFromCache(), deleteTaskAndListFromCache(id)
 │       ├── middlewares/validateId.js       # mongoose.isObjectIdOrHexString
 │       ├── middlewares/errorHandler.js     # notFound + Mongoose errors → 400
 │       ├── controllers/task.controller.js  # sets the X-Cache header
@@ -115,6 +115,7 @@ The `.gitignore` must contain `node_modules` and `.env`.
 ## 5. Rules
 
 - Create the Redis client with `disableOfflineQueue: true`. Otherwise requests wait while Redis is down.
+- Function names say what they do. Don't use generic names such as `invalidate`, `load` or `read`.
 - Always add an `error` listener to the client, or a lost connection stops Node.js.
 - Don't `await` the Redis connection at start-up: the client keeps retrying in the background.
 - `cache.service.js` catches every Redis error. Errors from the database must still reach `errorHandler`.
@@ -154,8 +155,8 @@ Use `curl -i` to see the `X-Cache` header. On Windows PowerShell, use `curl.exe`
 ## 8. Teaching mode
 
 1. Build the API with MongoDB only and test it with curl.
-2. Explain cache-aside, then add `redis.js` and `getOrLoad` to the GET routes. Look at `X-Cache`.
-3. Before adding invalidation, update a task and read the list: the old title is still there. Then add `invalidate`.
+2. Explain cache-aside, then add `redis.js` and `getFromCacheOrDatabase` to the GET routes. Look at `X-Cache`.
+3. Before deleting old copies, update a task and read the list: the old title is still there. Then add `deleteTaskAndListFromCache`.
 4. Explain the TTL as the safety net, and stop Redis to show the fallback.
 5. Then build the frontend: types → taskApi → useTasks → CacheStatusBar → TaskApp.
 

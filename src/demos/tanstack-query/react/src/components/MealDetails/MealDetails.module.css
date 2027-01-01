@@ -1,0 +1,14 @@
+.info {
+  color: #64748b;
+}
+
+.photo {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+}
+
+.instructions {
+  line-height: 1.6;
+  white-space: pre-line; /* keep the line breaks from the API */
+}

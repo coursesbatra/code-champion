@@ -10,16 +10,16 @@ function readTask(body) {
 }
 
 /** Sends the data, and says in the X-Cache header where it came from: HIT, MISS or BYPASS. */
-function sendCached(res, { data, cache }) {
+function sendWithCacheHeader(res, { data, cache }) {
   res.set("X-Cache", cache).json(data);
 }
 
 export async function getAll(req, res) {
-  sendCached(res, await taskService.findAll());
+  sendWithCacheHeader(res, await taskService.findAll());
 }
 
 export async function getOne(req, res) {
-  sendCached(res, await taskService.findById(req.params.id));
+  sendWithCacheHeader(res, await taskService.findById(req.params.id));
 }
 
 export async function create(req, res) {

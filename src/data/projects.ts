@@ -28,6 +28,14 @@ export const projects: Project[] = [
     status: "ready",
   },
   {
+    id: "tanstack-query",
+    languageId: "react",
+    title: "Recipe Finder: API Calling with TanStack Query",
+    description: "Call a real public API (FreeAPI) from React: search, pages, recipe details, caching, loading and error states.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
     id: "playwright-testing",
     languageId: "react",
     title: "Playwright Testing",

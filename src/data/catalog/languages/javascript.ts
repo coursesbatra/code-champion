@@ -24,6 +24,13 @@ export const javascript: LanguageDefinition = {
           lessonPath: "/learn/react/crud",
         },
         {
+          title: "API Calling with TanStack Query",
+          description: "A Recipe Finder on Hitesh Choudhary's FreeAPI: search, pages and details, with caching, retries and loading states.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/react/tanstack-query",
+        },
+        {
           title: "Playwright Testing",
           description: "The CRUD Task Manager, now tested in real browsers with Playwright: add, edit, tick, delete and refresh.",
           level: "Intermediate",

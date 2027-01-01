@@ -1,0 +1,18 @@
+.form {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.input:focus {
+  border-color: #c2410c;
+  outline: 2px solid #fed7aa;
+}

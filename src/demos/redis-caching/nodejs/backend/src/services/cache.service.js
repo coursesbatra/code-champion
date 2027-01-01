@@ -3,49 +3,67 @@ import { redis } from "../config/redis.js";
 
 // The only file that reads and writes Redis. A Redis problem is logged, never sent to the user.
 
-/** Reads a value. Returns null when the key doesn't exist or has expired. */
-async function read(key) {
+/**
+ * Reads one saved value from Redis.
+ * @param {string} key - e.g. "tasks:all"
+ * @returns the saved value, or null when the key doesn't exist or has expired
+ */
+async function getFromCache(key) {
   const text = await redis.get(key);
   return text === null ? null : JSON.parse(text);
 }
 
 /**
- * Cache-aside: look in Redis first, and call load() (the database) only when the key isn't there.
- * `cache` tells where the data came from:
+ * Saves one value in Redis. Redis deletes it by itself after CACHE_TTL_SECONDS.
+ * @param {string} key - e.g. "tasks:all"
+ * @param value - the data to save; Redis stores text, so it is turned into JSON
+ */
+async function saveToCache(key, value) {
+  await redis.setEx(key, env.cacheTtlSeconds, JSON.stringify(value));
+}
+
+/**
+ * Gets data from Redis. Only when it isn't there, gets it from the database and saves a copy in Redis.
+ * This pattern is called cache-aside.
+ * @param {string} key - the Redis key, e.g. "tasks:all"
+ * @param {Function} loadFromDatabase - runs the database query; called only when Redis has no copy
+ * @returns {Promise<{ data, cache: "HIT" | "MISS" | "BYPASS" }>} the data and where it came from:
  *   HIT    = from Redis
  *   MISS   = from the database, and now saved in Redis
  *   BYPASS = Redis is not available, so straight from the database
  */
-export async function getOrLoad(key, load) {
+export async function getFromCacheOrDatabase(key, loadFromDatabase) {
   let cache = "MISS";
 
   try {
-    const cached = await read(key);
-    if (cached !== null) return { data: cached, cache: "HIT" };
+    const cachedData = await getFromCache(key);
+    if (cachedData !== null) return { data: cachedData, cache: "HIT" };
   } catch (err) {
-    console.error(`⚠️ Cache read failed for "${key}":`, err.message);
+    console.error(`⚠️ Could not read "${key}" from Redis:`, err.message);
     cache = "BYPASS";
   }
 
-  const data = await load(); // errors like 404 go to the error handler and are never cached
+  const data = await loadFromDatabase(); // errors like 404 go to the error handler and are never cached
 
   if (cache === "MISS") {
     try {
-      // Redis stores text, so save JSON. The key deletes itself after the TTL.
-      await redis.setEx(key, env.cacheTtlSeconds, JSON.stringify(data));
+      await saveToCache(key, data);
     } catch (err) {
-      console.error(`⚠️ Cache write failed for "${key}":`, err.message);
+      console.error(`⚠️ Could not save "${key}" in Redis:`, err.message);
     }
   }
 
   return { data, cache };
 }
 
-/** Invalidation: delete keys whose data has changed. The next read loads fresh data. */
-export async function invalidate(...keys) {
+/**
+ * Deletes saved copies from Redis. The database is not touched.
+ * @param {string[]} cacheKeys - the exact keys to delete, e.g. ["tasks:all"]
+ */
+export async function deleteFromCache(cacheKeys) {
   try {
-    await redis.del(keys);
+    await redis.del(cacheKeys);
   } catch (err) {
-    console.error(`⚠️ Could not clear ${keys.join(", ")}:`, err.message);
+    console.error(`⚠️ Could not delete ${cacheKeys.join(", ")} from Redis:`, err.message);
   }
 }

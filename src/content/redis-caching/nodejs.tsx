@@ -4,6 +4,9 @@ import type { Lesson } from "../../types/lesson";
 import editScreenshot from "../../assets/screenshots/crud/react/edit.png";
 import listScreenshot from "../../assets/screenshots/crud/react/list.png";
 
+// The whole project on one page.
+import overviewDiagram from "../../assets/diagrams/redis-caching/overview.svg";
+
 // The one skill file that builds this project (read from .claude/skills/).
 import skillSrc from "../../../.claude/skills/redis-caching-nodejs/SKILL.md?raw";
 
@@ -65,6 +68,11 @@ export const nodejsRedisCachingLesson: Lesson = {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg",
       alt: "Redis logo",
       caption: "Redis: an in-memory data store",
+    },
+    overview: {
+      src: overviewDiagram,
+      alt: "Diagram of the project: React calls the Express API, which checks Redis first and reads MongoDB on a miss. Writes go to MongoDB and then delete the old copies from Redis.",
+      caption: "The whole project on one page. Click to open it full size.",
     },
     terms: [
       { term: "Cache", meaning: "A fast place for copies of data. You can empty it at any time without losing anything." },
@@ -366,7 +374,7 @@ export const nodejsRedisCachingLesson: Lesson = {
           attributes: [],
           methods: [
             "- readTask(body): { title, completed }",
-            "- sendCached(res, { data, cache })",
+            "- sendWithCacheHeader(res, { data, cache })",
             "+ getAll(req, res): Promise<void>",
             "+ getOne(req, res): Promise<void>",
             "+ create(req, res): Promise<void>",
@@ -380,8 +388,11 @@ export const nodejsRedisCachingLesson: Lesson = {
           id: "service",
           name: "taskService",
           stereotype: "service",
-          attributes: ["- keys: { all, one(id) }"],
+          attributes: ["- TASK_LIST_KEY = \"tasks:all\""],
           methods: [
+            "- getTaskKey(id): string",
+            "- deleteTaskListFromCache()",
+            "- deleteTaskAndListFromCache(id)",
             "+ findAll(): Promise<{ data, cache }>",
             "+ findById(id): Promise<{ data, cache }>",
             "+ create(input): Promise<Task>",
@@ -397,9 +408,10 @@ export const nodejsRedisCachingLesson: Lesson = {
           stereotype: "service",
           attributes: [],
           methods: [
-            "- read(key): Promise<value | null>",
-            "+ getOrLoad(key, load): Promise<{ data, cache }>",
-            "+ invalidate(...keys): Promise<void>",
+            "- getFromCache(key): Promise<value | null>",
+            "- saveToCache(key, value): Promise<void>",
+            "+ getFromCacheOrDatabase(key, loadFromDatabase)",
+            "+ deleteFromCache(cacheKeys): Promise<void>",
           ],
           col: 3,
           row: 2,
@@ -450,10 +462,10 @@ export const nodejsRedisCachingLesson: Lesson = {
         messages: [
           { from: "api", to: "controller", label: "GET /api/tasks" },
           { from: "controller", to: "service", label: "findAll()" },
-          { from: "service", to: "cache", label: "getOrLoad(\"tasks:all\", load)" },
+          { from: "service", to: "cache", label: "getFromCacheOrDatabase(\"tasks:all\", …)" },
           { from: "cache", to: "redis", label: "get(\"tasks:all\")" },
           { from: "redis", to: "cache", label: "null", reply: true },
-          { from: "cache", to: "db", label: "load() → Task.find()" },
+          { from: "cache", to: "db", label: "loadFromDatabase() → Task.find()" },
           { from: "db", to: "cache", label: "tasks", reply: true },
           { from: "cache", to: "redis", label: "setEx(\"tasks:all\", 60, json)" },
           { from: "redis", to: "cache", label: "OK", reply: true },
@@ -474,7 +486,7 @@ export const nodejsRedisCachingLesson: Lesson = {
         messages: [
           { from: "api", to: "controller", label: "GET /api/tasks" },
           { from: "controller", to: "service", label: "findAll()" },
-          { from: "service", to: "cache", label: "getOrLoad(\"tasks:all\", load)" },
+          { from: "service", to: "cache", label: "getFromCacheOrDatabase(\"tasks:all\", …)" },
           { from: "cache", to: "redis", label: "get(\"tasks:all\")" },
           { from: "redis", to: "cache", label: "JSON text", reply: true },
           { from: "cache", to: "cache", label: "JSON.parse(text)" },
@@ -484,7 +496,7 @@ export const nodejsRedisCachingLesson: Lesson = {
         ],
       },
       {
-        name: "Update and invalidate",
+        name: "Update and delete old copies",
         participants: [
           { id: "api", label: "taskApi" },
           { id: "controller", label: "taskController" },
@@ -498,8 +510,8 @@ export const nodejsRedisCachingLesson: Lesson = {
           { from: "controller", to: "service", label: "update(id, { title, completed })" },
           { from: "service", to: "db", label: "findByIdAndUpdate(id, data, options)" },
           { from: "db", to: "service", label: "updated task", reply: true },
-          { from: "service", to: "cache", label: "invalidate(\"tasks:all\", \"tasks:<id>\")" },
-          { from: "cache", to: "redis", label: "del([\"tasks:all\", \"tasks:<id>\"])" },
+          { from: "service", to: "cache", label: "deleteFromCache([\"tasks:<id>\", \"tasks:all\"])" },
+          { from: "cache", to: "redis", label: "del([\"tasks:<id>\", \"tasks:all\"])" },
           { from: "redis", to: "cache", label: "number of deleted keys", reply: true },
           { from: "service", to: "controller", label: "task", reply: true },
           { from: "controller", to: "api", label: "200 updated task", reply: true },
@@ -579,7 +591,7 @@ export const nodejsRedisCachingLesson: Lesson = {
 │   │   ├── models/task.model.js    # Schema + model
 │   │   ├── utils/HttpError.js
 │   │   ├── services/
-│   │   │   ├── cache.service.js    # getOrLoad + invalidate
+│   │   │   ├── cache.service.js    # Read, save and delete in Redis
 │   │   │   └── task.service.js     # CRUD + cache keys
 │   │   ├── middlewares/
 │   │   │   ├── validateId.js
@@ -640,21 +652,21 @@ export const nodejsRedisCachingLesson: Lesson = {
     {
       title: "Backend: the cache service (the heart of this lesson)",
       description:
-        "getOrLoad() is cache-aside in one function: look in Redis, load from the database on a miss, save a copy with a TTL. " +
-        "invalidate() deletes copies that are out of date. Both catch Redis errors, so a broken cache never breaks the app.",
+        "Each function name says what it does. getFromCacheOrDatabase() is cache-aside: look in Redis, load from the database on a miss, and save a copy with a TTL. " +
+        "deleteFromCache() deletes the exact keys you give it. Both catch Redis errors, so a broken cache never breaks the app.",
       files: [{ file: "backend/src/services/cache.service.js", language: "js", code: cacheServiceSrc }],
-      tip: "load() is outside the try blocks. A database error or a 404 must reach the error handler, not be hidden as a cache problem.",
+      tip: "loadFromDatabase() is called outside the try blocks. A database error or a 404 must reach the error handler, not be hidden as a cache problem.",
     },
     {
       title: "Backend: CRUD with caching",
       description:
-        "Reads are wrapped in getOrLoad(). Writes save in MongoDB first and then call invalidate(). " +
+        "Reads use getFromCacheOrDatabase(). A create saves in MongoDB and then calls deleteTaskListFromCache(). An update or delete calls deleteTaskAndListFromCache(id). " +
         "Ask yourself for each write: which saved copies are wrong now? After a create it is the list. After an update or delete it is the list and that task.",
       files: [
         { file: "backend/src/utils/HttpError.js", language: "js", code: httpErrorSrc },
         { file: "backend/src/services/task.service.js", language: "js", code: taskServiceSrc },
       ],
-      tip: "Try it: comment out invalidate() in update(), change a title and read the list again. You get the old title. That is stale data.",
+      tip: "Try it: comment out deleteTaskAndListFromCache(id) in update(), change a title and read the list again. You get the old title. That is stale data.",
     },
     {
       title: "Backend: check ids and handle errors",
@@ -666,7 +678,7 @@ export const nodejsRedisCachingLesson: Lesson = {
     },
     {
       title: "Backend: controller and routes",
-      description: "sendCached() puts HIT, MISS or BYPASS in the X-Cache header. The JSON body stays the same in all three cases.",
+      description: "sendWithCacheHeader() puts HIT, MISS or BYPASS in the X-Cache header. The JSON body stays the same in all three cases.",
       files: [
         { file: "backend/src/controllers/task.controller.js", language: "js", code: controllerSrc },
         { file: "backend/src/routes/task.routes.js", language: "js", code: routesSrc },

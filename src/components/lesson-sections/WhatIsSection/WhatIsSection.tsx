@@ -5,7 +5,7 @@ import { Note } from "../../ui/Note";
 import styles from "./WhatIsSection.module.css";
 
 export function WhatIsSection({ lesson }: { lesson: Lesson }) {
-  const { summary, image, terms, problemStatement, goals, statusCodes } = lesson.whatIs;
+  const { summary, image, overview, terms, problemStatement, goals, statusCodes } = lesson.whatIs;
 
   return (
     <>
@@ -18,6 +18,15 @@ export function WhatIsSection({ lesson }: { lesson: Lesson }) {
           </figure>
         )}
       </div>
+
+      {overview && (
+        <figure className={styles.overview}>
+          <a href={overview.src} target="_blank" rel="noreferrer" title="Open full size">
+            <img src={overview.src} alt={overview.alt} />
+          </a>
+          {overview.caption && <figcaption>{overview.caption}</figcaption>}
+        </figure>
+      )}
 
       <h3>Key terms</h3>
       <div className={styles.terms}>
