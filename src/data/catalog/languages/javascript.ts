@@ -60,6 +60,13 @@ export const javascript: LanguageDefinition = {
           lessonPath: "/learn/nodejs/crud-mongodb",
         },
         {
+          title: "Redis Caching",
+          description: "A task API that answers repeated reads from Redis, with MongoDB as the database: hits, misses, TTL and invalidation.",
+          level: "Intermediate",
+          status: "ready",
+          lessonPath: "/learn/nodejs/redis-caching",
+        },
+        {
           title: "Fashion Store (E-commerce)",
           description: "A clothing shop for Men, Women and Kids: filters, sizes with stock, a bag, checkout and orders on MongoDB.",
           level: "Intermediate",

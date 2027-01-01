@@ -84,6 +84,14 @@ export const projects: Project[] = [
     status: "ready",
   },
   {
+    id: "redis-caching",
+    languageId: "nodejs",
+    title: "Redis Caching: React + Express + MongoDB",
+    description: "Speed up a CRUD API with Redis: cache-aside reads, a TTL, clearing the cache on every write, and a fallback to MongoDB.",
+    level: "Intermediate",
+    status: "ready",
+  },
+  {
     id: "fashion-store",
     languageId: "nodejs",
     title: "Fashion Store: React + Express + MongoDB",
